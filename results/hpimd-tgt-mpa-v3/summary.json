@@ -1,0 +1,96 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "hpimd-tgt-mpa-v3",
+ "id": "1917d8b28a7f",
+ "field": "science",
+ "run": "20261202T063359Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "tango",
+ "image": "python:3.12",
+ "started_at": "2026-12-02T08:29:03.014729+00:00",
+ "finished_at": "2026-12-02T13:46:56.148937+00:00",
+ "duration_seconds": 19073,
+ "limits": {
+  "cpu": 2.0,
+  "memory_gb": 4.0,
+  "timeout_minutes": 320.0
+ },
+ "peak_memory_gb": 2.1,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q --index-url https://download.pytorch.org/whl/cpu torch",
+   "exit": 0,
+   "seconds": 35
+  },
+  {
+   "step": "setup-02-pip",
+   "cmd": "pip install -q mace-torch ase numpy",
+   "exit": 0,
+   "seconds": 35
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python fetch_hpimd.py --dest /work > /out/fetch.txt 2>&1; rc=$?; cat /out/fetch.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python pin_hpimd.py --dest /work/src > /out/pin.txt 2>&1; rc=$?; cat /out/pin.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && cp hpimd_sim.py grade_hpimd.py test_hpimd_split.py AMENDMENT-HPIMD-0.2.md src/ && cd src && python -m py_compile hpimd_core.py hpimd_sim.py grade_hpimd.py test_hpimd_core.py test_hpimd_split.py > /out/compile.txt 2>&1; rc=$?; cat /out/compile.txt; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work/src && python -m unittest -v test_hpimd_core test_hpimd_split > /out/tests.txt 2>&1; rc=$?; cat /out/tests.txt; exit $rc",
+   "exit": 0,
+   "seconds": 11
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work/src && sha256sum hpimd_core.py hpimd_sim.py grade_hpimd.py test_hpimd_core.py test_hpimd_split.py PREREG-v0.1.md AMENDMENT-HPIMD-0.2.md | tee /out/sha256.txt",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-06-cd",
+   "cmd": "cd /work/src && python hpimd_sim.py --model mace-mpa-0 --kind tgt --runs 1 --out /out --budget-s 17000 --workers 2 > /out/run.txt 2>&1; rc=$?; grep -E '^HPIMD_' /out/run.txt; tail -n 40 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 18649
+  }
+ ],
+ "out_files": [
+  "compile.txt",
+  "fetch.txt",
+  "hpimd.json",
+  "pimd-Mg2IrH6-80K.npz",
+  "pimd-Mg2IrH6-80K_frames.csv",
+  "pin.txt",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt"
+ ],
+ "out_files_total": 9,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-06-cd stdout] ization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.\n  warnings.warn(\n/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.\n  warnings.warn(\nWARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.\nWARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.\nHPIMD_PREP Mg2IrH6 a_dft=6.6600 x_best=0.25887 edge=False B-H=1.7241 a_mlip=6.6198 (-0.60% vs DFT) a_edge=False\nHPIMD_MEM workers_seen=2 worker_peak_mb=[1187, 1189] main_peak_mb=47\nHPIMD_PLAN {\"avail_s\": 14423.976469993591, \"estimate_s\": 14.79037602742513, \"fits\": true, \"include_secondary\": true, \"md_cost_s\": 0, \"pimd_fs\": 1000.0, \"setup_s\": 26.02353000640869, \"t_md_call_s\": 0.0, \"t_pimd_step_s\": 0.007395188013712565}\nHPIMD_RUN pimd-Mg2IrH6-80K P=16 planned_fs=1000 achieved_fs=53.5 stop=budget class=NOT GRADABLE D=NA W=NA F=NA clusters=NA min_hh=2.058 min_heavy=1.638 T_kin=78.1 h_rg=0.216 secs=18617\nHPIMD_CLASSES model=mace-mpa-0 kind=tgt {\"pimd-Mg2IrH6-80K\": \"NOT GRADABLE\"}\nHPIMD_DONE total_s=18647 exit=0\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261202T063359Z-science\\hpimd3)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-hpimd-tgt-mpa, kept for later jobs)"
+ },
+ "note": ""
+}
