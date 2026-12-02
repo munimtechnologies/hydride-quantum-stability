@@ -1,0 +1,15 @@
+{
+  "name": "hpimd-tmd-msim-v2",
+  "kind": "compete",
+  "workdir": "E:/MV2-Pursuit/work/20261202T120522Z-science/hpimd4",
+  "image": "python:3.12",
+  "setup": [],
+  "run": [
+    "echo 'HPIMD_SUPERSEDED hpimd-tmd-msim-v1 is not run: tgt run 0 (classical MD of Mg2IrH6 at 80 K, MatterSim) already completed 1000 fs in hpimd-tgt-msim-v2 with byte-identical code; AMENDMENT-HPIMD-0.4 grades that entry' | tee /out/superseded.txt"
+  ],
+  "network": false,
+  "data_urls": [],
+  "cpu": 1,
+  "memory_gb": 1,
+  "timeout_minutes": 5
+}
