@@ -1,0 +1,89 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "hpimd-pau-mpa-v1",
+ "id": "17e0b075e68a",
+ "field": "science",
+ "run": "20261124T140950Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "tango",
+ "image": "python:3.12",
+ "started_at": "2026-12-02T07:42:32.031848+00:00",
+ "finished_at": "2026-12-02T12:59:52.619988+00:00",
+ "duration_seconds": 19040,
+ "limits": {
+  "cpu": 2.0,
+  "memory_gb": 4.0,
+  "timeout_minutes": 320.0
+ },
+ "peak_memory_gb": 1.83,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q --index-url https://download.pytorch.org/whl/cpu torch",
+   "exit": 0,
+   "seconds": 29
+  },
+  {
+   "step": "setup-02-pip",
+   "cmd": "pip install -q mace-torch ase numpy",
+   "exit": 0,
+   "seconds": 26
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python pin_hpimd.py --dest /work/src > /out/pin.txt 2>&1; rc=$?; cat /out/pin.txt; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && cp hpimd_sim.py grade_hpimd.py test_hpimd_split.py AMENDMENT-HPIMD-0.2.md src/ && cd src && python -m py_compile hpimd_core.py hpimd_sim.py grade_hpimd.py test_hpimd_core.py test_hpimd_split.py > /out/compile.txt 2>&1; rc=$?; cat /out/compile.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work/src && python -m unittest -v test_hpimd_core test_hpimd_split > /out/tests.txt 2>&1; rc=$?; cat /out/tests.txt; exit $rc",
+   "exit": 0,
+   "seconds": 12
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work/src && sha256sum hpimd_core.py hpimd_sim.py grade_hpimd.py test_hpimd_core.py test_hpimd_split.py PREREG-v0.1.md AMENDMENT-HPIMD-0.2.md | tee /out/sha256.txt",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work/src && python hpimd_sim.py --model mace-mpa-0 --kind ctrl --runs 2 --out /out --budget-s 17000 --workers 2 > /out/run.txt 2>&1; rc=$?; grep -E '^HPIMD_' /out/run.txt; tail -n 40 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 18552
+  }
+ ],
+ "out_files": [
+  "compile.txt",
+  "hpimd.json",
+  "pimd-Li2AuH6-80K.npz",
+  "pimd-Li2AuH6-80K_frames.csv",
+  "pin.txt",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt"
+ ],
+ "out_files_total": 8,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-05-cd stdout] el dtype float64, converting models to float32.\n/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.\n  warnings.warn(\n/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.\n  warnings.warn(\nWARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.\nHPIMD_PREP Li2AuH6 a_dft=6.6609 x_best=0.25965 edge=False B-H=1.7295 a_mlip=6.6905 (0.44% vs DFT) a_edge=False\nHPIMD_MEM workers_seen=2 worker_peak_mb=[1198, 1201] main_peak_mb=47\nHPIMD_PLAN {\"avail_s\": 14430.090070962906, \"estimate_s\": 9.307861328125, \"fits\": true, \"include_secondary\": true, \"md_cost_s\": 0, \"pimd_fs\": 1000.0, \"setup_s\": 19.909929037094116, \"t_md_call_s\": 0.0, \"t_pimd_step_s\": 0.0046539306640625}\nHPIMD_RUN pimd-Li2AuH6-80K P=16 planned_fs=1000 achieved_fs=92.5 stop=budget class=NOT GRADABLE D=NA W=NA F=NA clusters=NA min_hh=1.928 min_heavy=1.637 T_kin=79.6 h_rg=0.237 secs=18526\nHPIMD_CLASSES model=mace-mpa-0 kind=ctrl {\"pimd-Li2AuH6-80K\": \"NOT GRADABLE\"}\nHPIMD_DONE total_s=18552 exit=0\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261124T140950Z-science\\hpimd)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-hpimd-pau-mpa, kept for later jobs)"
+ },
+ "note": ""
+}
