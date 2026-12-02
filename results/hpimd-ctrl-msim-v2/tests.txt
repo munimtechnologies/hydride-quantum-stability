@@ -1,0 +1,31 @@
+test_free_ring_energy_conserved (test_hpimd_core.TestIntegrator.test_free_ring_energy_conserved) ... ok
+test_harmonic_classical (test_hpimd_core.TestIntegrator.test_harmonic_classical) ... ok
+test_harmonic_quantum (test_hpimd_core.TestIntegrator.test_harmonic_quantum) ... ok
+test_classes (test_hpimd_core.TestMetrics.test_classes) ... ok
+test_gate_and_verdicts (test_hpimd_core.TestMetrics.test_gate_and_verdicts) ... ok
+test_ideal_frame (test_hpimd_core.TestMetrics.test_ideal_frame) ... ok
+test_one_dimer (test_hpimd_core.TestMetrics.test_one_dimer) ... ok
+test_summarize_window_and_length (test_hpimd_core.TestMetrics.test_summarize_window_and_length) ... ok
+test_diagonalises_ring (test_hpimd_core.TestNormalModes.test_diagonalises_ring) ... ok
+test_exact_limits (test_hpimd_core.TestNormalModes.test_exact_limits) ... ok
+test_orthogonal (test_hpimd_core.TestNormalModes.test_orthogonal) ... ok
+test_counts_and_distances (test_hpimd_core.TestStructures.test_counts_and_distances) ... ok
+test_parabola (test_hpimd_core.TestStructures.test_parabola) ... ok
+test_duplicate_tag_fatal (test_hpimd_split.TestMerge.test_duplicate_tag_fatal) ... ok
+test_missing_job_not_gradable (test_hpimd_split.TestMerge.test_missing_job_not_gradable) ... ok
+test_no_files (test_hpimd_split.TestMerge.test_no_files) ... ok
+test_three_ctrl_jobs_pass (test_hpimd_split.TestMerge.test_three_ctrl_jobs_pass) ... ok
+test_md_only (test_hpimd_split.TestPlan.test_md_only) ... ok
+test_md_plus_pimd_shortens (test_hpimd_split.TestPlan.test_md_plus_pimd_shortens) ... ok
+test_same_as_010_rule_for_full_target (test_hpimd_split.TestPlan.test_same_as_010_rule_for_full_target) ... ok
+test_secondary_dropped_first (test_hpimd_split.TestPlan.test_secondary_dropped_first) ... ok
+test_too_slow_does_not_fit (test_hpimd_split.TestPlan.test_too_slow_does_not_fit) ... ok
+test_runs_unchanged_from_010 (test_hpimd_split.TestSelect.test_runs_unchanged_from_010) ... ok
+test_select_keeps_indices (test_hpimd_split.TestSelect.test_select_keeps_indices) ... ok
+test_select_rejects (test_hpimd_split.TestSelect.test_select_rejects) ... ok
+test_versions (test_hpimd_split.TestSelect.test_versions) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 9.073s
+
+OK
