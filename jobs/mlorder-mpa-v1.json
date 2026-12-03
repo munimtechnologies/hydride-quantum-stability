@@ -1,0 +1,22 @@
+{
+ "name": "mlorder-mpa-v1",
+ "kind": "compete",
+ "workdir": "E:/MV2-Pursuit/work/20261203T002122Z-science/mlorder",
+ "image": "python:3.12",
+ "setup": [
+  "pip install -q --index-url https://download.pytorch.org/whl/cpu torch",
+  "pip install -q mace-torch ase numpy"
+ ],
+ "run": [
+  "cd /work && python check_prereg.py > /out/prereg.txt 2>&1; rc=$?; cat /out/prereg.txt; exit $rc",
+  "cd /work && python -m unittest -v test_mlorder_core > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tests.txt; fi; exit $rc",
+  "cd /work && sha256sum mlorder_core.py mlip_order.py test_mlorder_core.py check_prereg.py AMENDMENT-HPIMD-0.6.md | tee /out/sha256.txt",
+  "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python mlip_order.py --model mace-mpa-0 --out /out --budget-s 25000 > /out/run.txt 2>&1; rc=$?; grep -E '^MLORDER_' /out/run.txt; tail -n 30 /out/run.txt; exit $rc"
+ ],
+ "network": true,
+ "data_urls": [],
+ "data_key": "mlorder-mpa",
+ "cpu": 1,
+ "memory_gb": 3,
+ "timeout_minutes": 480
+}

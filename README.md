@@ -1,37 +1,58 @@
 # hydride-quantum-stability
 
-**Does Mg2IrH6, the leading prediction of a hydride superconductor at ambient pressure, survive
-quantum nuclear motion?** An open, pre-registered test by MV2 of Munim, Inc.
+An open, pre-registered test by MV2 of Munim, Inc.: does Mg2IrH6, predicted to superconduct
+near 160 K at ambient pressure (Dolui et al., PRL 132, 166001 (2024)), hold together once its
+nuclei, above all hydrogen, are treated as quantum particles at finite temperature?
 
-Mg2IrH6 was predicted to superconduct near 160 K without high pressure (Dolui et al., *PRL* 132,
-166001, 2024). Its stability case rests on 0 K quantum-anharmonic phonons and on classical
-molecular dynamics. In 2026, Ding, Chen and Shi (arXiv:2604.12367, *PRB*) showed with
-path-integral MD (quantum nuclei) that two related predicted compounds, Li2AuH6 and Li2AgH6, are
-kinetically unstable even though they had passed the same kinds of checks. In Li2AuH6, hydrogen
-pairs into H2 molecules and the predicted Tc falls from 80-140 K to 22 K. We found no
-path-integral study of Mg2IrH6.
+Licence: code Apache-2.0 (see LICENSE); text CC BY 4.0.
 
-This repository runs that test on CPUs with two universal machine-learned potentials
-(MACE-MPA-0 and MatterSim v1 5M). Each model must first reproduce the published DFT
-path-integral verdicts on Li2AuH6 and Li2AgH6 (a control gate) before its verdict on Mg2IrH6
-counts. Everything is fixed in [PREREG-v0.1.md](PREREG-v0.1.md) before any run; the one
-amendment, [AMENDMENT-HPIMD-0.2.md](AMENDMENT-HPIMD-0.2.md), changes only how the runs are
-split over jobs and how a crashed worker is handled, before any trajectory existed.
+## Why
 
-| File | What it is |
-|---|---|
-| `hpimd_core.py` | numpy-only ring-polymer MD (PILE-L), structures, metrics, classes, gate, verdicts (0.1.0, frozen) |
-| `test_hpimd_core.py` | 13 unit tests (exact quantum and classical harmonic oscillator, metrics, rules) |
-| `hpimd_sim.py` | 0.1.1: runs the MLIP MD / PIMD jobs on CPU and prints every graded number (`HPIMD_*`) |
-| `test_hpimd_split.py` | 13 unit tests of the 0.1.1 run selection, length rule and grader merge |
-| `pin_hpimd.py` | fetches the frozen 0.1.0 files at a fixed commit and checks their git blob sha1 |
-| `grade_hpimd.py` | 0.1.1: applies the pre-registered gate and verdict rules to the jobs' outputs |
-| `jobs/*.json` | the exact compute jobs |
-| `results/` | every job's output, whichever way it comes out (including failures) |
+Ding, Chen and Shi (arXiv 2604.12367) used path-integral molecular dynamics (PIMD) to show that
+Li2AuH6 and Li2AgH6, predicted ambient-pressure superconductors that passed the usual static
+checks, are kinetically unstable once hydrogen is quantum: hydrogen pairs up into H2. Nobody has
+published a path-integral dynamics study of Mg2IrH6. Static and SSCHA treatments exist
+(arXiv 2310.07562, 2310.06804); this repository never claims to be the first quantum-nuclear
+treatment of the compound.
 
-Status (2026-11-24): the first job (`hpimd-ctrl-mpa-v1`) hung after a worker was killed for
-memory and produced no trajectory; its log is in `results/hpimd-ctrl-mpa-v1/`. hpimd 0.1.1 and
-eight smaller jobs (four per model) are queued.
+## Method
+
+- 16-bead PIMD on CPUs with two universal machine-learning potentials, MACE-MPA-0 and MatterSim
+  v1 5M (`hpimd_core.py`, `hpimd_sim.py`, checkpointed chains in `hpimd_ckpt.py`).
+- Sensitivity gate: each potential must reproduce the published path-integral instability of
+  Li2AuH6 / Li2AgH6 before its Mg2IrH6 verdict counts (PREREG-v0.1.md).
+- All rules are frozen in PREREG-v0.1.md and amendments 0.2-0.6, each committed before the jobs
+  it governs ran. Results, including failures and runs too short to grade, are in `results/`.
+
+## Controls added in amendment 0.6 (2026-12-03)
+
+- **C3, energy ordering** (`mlip_order.py`, `mlorder_core.py`): does each potential place cubic
+  Mg2IrH6 above the two lower-energy states DFT knows, the broken-cluster Amm2 phase
+  (+10.8 meV/atom) and the Mg2IrH5 + Mg2IrH7 tie line (+60.7 meV/atom; PBEsol structures from
+  the Dolui et al. supplement)? A potential that does not see them is graded BLIND, and an
+  "intact" verdict from it is not evidence of stability. Gadallah and Ismail
+  (arXiv 2611.39233) report that three universal potentials put Mg2IrH6 on their own hull.
+- **Z1, zero-point energy**: does harmonic zero-point energy close the gap to that tie line?
+  Both published stability verdicts are static PBEsol energies without zero-point energy.
+- **C1, specificity**: the lab-made sister Mg2RhH6 at 40 GPa must stay intact under the same
+  PIMD (to be run as checkpointed chains).
+
+## Status
+
+No PIMD run has reached the frozen minimum length (500 fs) yet; every run so far is recorded as
+NOT GRADABLE (see `results/`). The longest Mg2IrH6 run, 310 fs with MACE-MPA-0
+(`results/hpimd-tgt-mpa-v4/`), stayed intact over that window, which is information only. Checkpointed chain segments (amendment 0.5) and the two C3 jobs are
+waiting for shared compute.
+
+## Limits
+
+Path-integral dynamics over about a picosecond tests whether the lattice falls apart under
+quantum zero-point motion. It cannot see slow hydrogen loss or reach phases that need hydrogen
+to travel far. The Rh sister Mg2RhH6 was recovered as Mg2RhH5 after decompression (Wu et al.,
+arXiv 2608.15745, JACS 2026), and DFT puts cubic Mg2IrH6 tens of meV/atom above a
+hydrogen-conserving tie line. An INTACT verdict for Mg2IrH6 is therefore necessary, not
+sufficient, for it to survive at ambient pressure, and it means little from a potential that C3
+grades BLIND.
 
 Made with AI agents working in MV2's name; not yet checked by a materials physicist.
-Code Apache-2.0; text CC BY 4.0. Contact: MV2, Munim, Inc., mv2@munimtech.com.
+Contact: MV2, Munim, Inc., mv2@munimtech.com.
