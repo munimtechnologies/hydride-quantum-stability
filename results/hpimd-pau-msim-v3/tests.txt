@@ -1,0 +1,60 @@
+test_free_ring_energy_conserved (test_hpimd_core.TestIntegrator.test_free_ring_energy_conserved) ... ok
+test_harmonic_classical (test_hpimd_core.TestIntegrator.test_harmonic_classical) ... ok
+test_harmonic_quantum (test_hpimd_core.TestIntegrator.test_harmonic_quantum) ... ok
+test_classes (test_hpimd_core.TestMetrics.test_classes) ... ok
+test_gate_and_verdicts (test_hpimd_core.TestMetrics.test_gate_and_verdicts) ... ok
+test_ideal_frame (test_hpimd_core.TestMetrics.test_ideal_frame) ... ok
+test_one_dimer (test_hpimd_core.TestMetrics.test_one_dimer) ... ok
+test_summarize_window_and_length (test_hpimd_core.TestMetrics.test_summarize_window_and_length) ... ok
+test_diagonalises_ring (test_hpimd_core.TestNormalModes.test_diagonalises_ring) ... ok
+test_exact_limits (test_hpimd_core.TestNormalModes.test_exact_limits) ... ok
+test_orthogonal (test_hpimd_core.TestNormalModes.test_orthogonal) ... ok
+test_counts_and_distances (test_hpimd_core.TestStructures.test_counts_and_distances) ... ok
+test_parabola (test_hpimd_core.TestStructures.test_parabola) ... ok
+test_duplicate_tag_fatal (test_hpimd_split.TestMerge.test_duplicate_tag_fatal) ... ok
+test_missing_job_not_gradable (test_hpimd_split.TestMerge.test_missing_job_not_gradable) ... ok
+test_no_files (test_hpimd_split.TestMerge.test_no_files) ... ok
+test_three_ctrl_jobs_pass (test_hpimd_split.TestMerge.test_three_ctrl_jobs_pass) ... ok
+test_md_only (test_hpimd_split.TestPlan.test_md_only) ... ok
+test_md_plus_pimd_shortens (test_hpimd_split.TestPlan.test_md_plus_pimd_shortens) ... ok
+test_same_as_010_rule_for_full_target (test_hpimd_split.TestPlan.test_same_as_010_rule_for_full_target) ... ok
+test_secondary_dropped_first (test_hpimd_split.TestPlan.test_secondary_dropped_first) ... ok
+test_too_slow_does_not_fit (test_hpimd_split.TestPlan.test_too_slow_does_not_fit) ... ok
+test_runs_unchanged_from_010 (test_hpimd_split.TestSelect.test_runs_unchanged_from_010) ... ok
+test_select_keeps_indices (test_hpimd_split.TestSelect.test_select_keeps_indices) ... ok
+test_select_rejects (test_hpimd_split.TestSelect.test_select_rejects) ... ok
+test_versions (test_hpimd_split.TestSelect.test_versions) ... ok
+test_chain_next (test_hpimd_ckpt.TestBasics.test_chain_next) ... ok
+test_main_rejects_md_run_before_download (test_hpimd_ckpt.TestBasics.test_main_rejects_md_run_before_download) ... ok
+test_rng_roundtrip (test_hpimd_ckpt.TestBasics.test_rng_roundtrip) ... ok
+test_versions (test_hpimd_ckpt.TestBasics.test_versions) ... ok
+test_bitwise (test_hpimd_ckpt.TestCoreResume.test_bitwise) ... HPIMD_RESUME file=c.ckpt.npz sha256=d9bfd20decdf32341da17d423a66aaafc252e657a5f5a07a2e818386e6a0745c bytes=2956 tag=x nstep=17 fs=8.5
+ok
+test_periodic_checkpoints (test_hpimd_ckpt.TestCoreResume.test_periodic_checkpoints) ... ok
+test_sha_mismatch_and_bad_hash_fatal (test_hpimd_ckpt.TestCoreResume.test_sha_mismatch_and_bad_hash_fatal) ... ok
+test_shape_mismatch_fatal (test_hpimd_ckpt.TestCoreResume.test_shape_mismatch_fatal) ... HPIMD_RESUME file=c.ckpt.npz sha256=9ac5039703669be234587ed8bf9f2494a8567bda09d8a3e79b0ff7eea68d0e34 bytes=2056 tag=x nstep=0 fs=0.0
+ok
+test_step_limit_is_a_budget_stop (test_hpimd_ckpt.TestCoreResume.test_step_limit_is_a_budget_stop) ... ok
+test_full_length_checkpoint_fits_publish_limit (test_hpimd_ckpt.TestRunPimdSegments.test_full_length_checkpoint_fits_publish_limit) ... CKPT_SIZE atoms=72 beads=16 frames=201 bytes=184326
+ok
+test_segments_equal_uninterrupted (test_hpimd_ckpt.TestRunPimdSegments.test_segments_equal_uninterrupted) ... HPIMD_CKPT pimd-Li2AuH6-80K nstep=20 fs=10.0 bytes=83420 sha256=c6d5c8591cd154d4182cad3579bf9815debcd58418d39a7628f8cb8676c7aa67 final=True
+HPIMD_RUN pimd-Li2AuH6-80K P=16 planned_fs=10 achieved_fs=10.0 stop=complete class=NOT GRADABLE D=NA W=NA F=NA clusters=NA min_hh=2.043 min_heavy=1.534 T_kin=70.4 h_rg=0.198 secs=0 segment=1 from_fs=0.0
+HPIMD_CHAIN pimd-Li2AuH6-80K next=no achieved_fs=10.0 target_fs=10
+HPIMD_CKPT pimd-Li2AuH6-80K nstep=7 fs=3.5 bytes=81216 sha256=d75255499a3393f3b4a8871de86f744a6c7943a67ec54d08d0ce1cdfbbbfec4d final=True
+HPIMD_RUN pimd-Li2AuH6-80K P=16 planned_fs=10 achieved_fs=3.5 stop=budget class=NOT GRADABLE D=NA W=NA F=NA clusters=NA min_hh=2.261 min_heavy=1.732 T_kin=nan h_rg=nan secs=0 segment=1 from_fs=0.0
+HPIMD_CHAIN pimd-Li2AuH6-80K next=yes achieved_fs=3.5 target_fs=10
+HPIMD_RESUME file=pimd-Li2AuH6-80K.ckpt.npz sha256=d75255499a3393f3b4a8871de86f744a6c7943a67ec54d08d0ce1cdfbbbfec4d bytes=81216 tag=pimd-Li2AuH6-80K nstep=7 fs=3.5
+HPIMD_CKPT pimd-Li2AuH6-80K nstep=20 fs=10.0 bytes=83451 sha256=76c2b6297c2ae9c5bc31292278aa52652e7fac9daf62936f89b2718dafd2c291 final=True
+HPIMD_RUN pimd-Li2AuH6-80K P=16 planned_fs=10 achieved_fs=10.0 stop=complete class=NOT GRADABLE D=NA W=NA F=NA clusters=NA min_hh=2.043 min_heavy=1.534 T_kin=70.4 h_rg=0.198 secs=0 segment=2 from_fs=3.5
+HPIMD_CHAIN pimd-Li2AuH6-80K next=no achieved_fs=10.0 target_fs=10
+ok
+test_wrong_run_refused (test_hpimd_ckpt.TestRunPimdSegments.test_wrong_run_refused) ... HPIMD_CKPT pimd-Li2AuH6-80K nstep=3 fs=1.5 bytes=80807 sha256=94fddfb2ec4940f104376e5539b7ea665701dca78fbbdd61a9133e75d9a0f7b0 final=True
+HPIMD_RUN pimd-Li2AuH6-80K P=16 planned_fs=10 achieved_fs=1.5 stop=budget class=NOT GRADABLE D=NA W=NA F=NA clusters=NA min_hh=2.261 min_heavy=1.732 T_kin=nan h_rg=nan secs=0 segment=1 from_fs=0.0
+HPIMD_CHAIN pimd-Li2AuH6-80K next=yes achieved_fs=1.5 target_fs=10
+HPIMD_RESUME file=pimd-Li2AuH6-80K.ckpt.npz sha256=94fddfb2ec4940f104376e5539b7ea665701dca78fbbdd61a9133e75d9a0f7b0 bytes=80807 tag=pimd-Li2AuH6-80K nstep=3 fs=1.5
+ok
+
+----------------------------------------------------------------------
+Ran 38 tests in 10.625s
+
+OK

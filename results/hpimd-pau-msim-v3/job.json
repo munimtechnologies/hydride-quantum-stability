@@ -1,0 +1,64 @@
+{
+ "source": "E:\\MV2-Pursuit\\work\\20261202T141106Z-science\\compete\\hpimd-pau-msim\\job.json",
+ "normalized": {
+  "id": "6e8466ebcadd",
+  "name": "hpimd-pau-msim-v3",
+  "job_path": "E:\\MV2-Pursuit\\work\\20261202T141106Z-science\\compete\\hpimd-pau-msim\\job.json",
+  "run": "20261202T141106Z-science",
+  "field": "science",
+  "kind": "compete",
+  "workdir": "E:\\MV2-Pursuit\\work\\20261202T141106Z-science\\hpimd6",
+  "image": "python:3.12",
+  "run_network": true,
+  "network": true,
+  "setup": [
+   {
+    "name": "setup-01-pip",
+    "cmd": "pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision torchaudio",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "setup-02-pip",
+    "cmd": "pip install -q mattersim ase numpy",
+    "timeout_seconds": 0
+   }
+  ],
+  "run_steps": [
+   {
+    "name": "run-01-cd",
+    "cmd": "cd /work && python fetch_hpimd.py --dest /work > /out/fetch.txt 2>&1; rc=$?; cat /out/fetch.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-02-cd",
+    "cmd": "cd /work && python pin_hpimd.py --dest /work/src > /out/pin.txt 2>&1; rc=$?; cat /out/pin.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-03-cd",
+    "cmd": "cd /work && cp hpimd_sim.py grade_hpimd.py test_hpimd_split.py AMENDMENT-HPIMD-0.2.md hpimd_ckpt.py test_hpimd_ckpt.py AMENDMENT-HPIMD-0.5.md src/ && cd src && python -m py_compile hpimd_core.py hpimd_sim.py grade_hpimd.py hpimd_ckpt.py test_hpimd_core.py test_hpimd_split.py test_hpimd_ckpt.py > /out/compile.txt 2>&1; rc=$?; cat /out/compile.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-04-cd",
+    "cmd": "cd /work/src && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python -m unittest -v test_hpimd_core test_hpimd_split test_hpimd_ckpt > /out/tests.txt 2>&1; rc=$?; grep -E 'CKPT_SIZE|^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then echo CKPT_GATE FAIL tests; tail -n 60 /out/tests.txt; exit $rc; fi; if grep -q skipped /out/tests.txt; then echo CKPT_GATE FAIL skipped; exit 9; fi; echo CKPT_GATE OK",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-05-cd",
+    "cmd": "cd /work/src && sha256sum hpimd_core.py hpimd_sim.py grade_hpimd.py hpimd_ckpt.py test_hpimd_core.py test_hpimd_split.py test_hpimd_ckpt.py PREREG-v0.1.md AMENDMENT-HPIMD-0.2.md AMENDMENT-HPIMD-0.5.md | tee /out/sha256.txt",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-06-cd",
+    "cmd": "cd /work/src && python hpimd_ckpt.py --model mattersim-5m --kind ctrl --run 2 --out /out --budget-s 40500 --workers 2 > /out/run.txt 2>&1; rc=$?; grep -E '^HPIMD_' /out/run.txt; tail -n 40 /out/run.txt; exit $rc",
+    "timeout_seconds": 0
+   }
+  ],
+  "data_urls": [],
+  "data_key": "hpimd-pau-msim",
+  "cpu": 2.0,
+  "memory_gb": 4.0,
+  "timeout_minutes": 715.0
+ }
+}

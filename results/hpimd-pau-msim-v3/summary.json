@@ -1,0 +1,97 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "hpimd-pau-msim-v3",
+ "id": "6e8466ebcadd",
+ "field": "science",
+ "run": "20261202T141106Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "dell",
+ "image": "python:3.12",
+ "started_at": "2026-12-03T07:21:35.965188+00:00",
+ "finished_at": "2026-12-03T12:00:19.749571+00:00",
+ "duration_seconds": 16723,
+ "limits": {
+  "cpu": 2.0,
+  "memory_gb": 4.0,
+  "timeout_minutes": 715.0
+ },
+ "peak_memory_gb": 2.69,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision torchaudio",
+   "exit": 0,
+   "seconds": 43
+  },
+  {
+   "step": "setup-02-pip",
+   "cmd": "pip install -q mattersim ase numpy",
+   "exit": 0,
+   "seconds": 299
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python fetch_hpimd.py --dest /work > /out/fetch.txt 2>&1; rc=$?; cat /out/fetch.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python pin_hpimd.py --dest /work/src > /out/pin.txt 2>&1; rc=$?; cat /out/pin.txt; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && cp hpimd_sim.py grade_hpimd.py test_hpimd_split.py AMENDMENT-HPIMD-0.2.md hpimd_ckpt.py test_hpimd_ckpt.py AMENDMENT-HPIMD-0.5.md src/ && cd src && python -m py_compile hpimd_core.py hpimd_sim.py grade_hpimd.py hpimd_ckpt.py test_hpimd_core.py test_hpimd_split.py test_hpimd_ckpt.py > /out/compile.txt 2>&1; rc=$?; cat /out/compile.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work/src && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python -m unittest -v test_hpimd_core test_hpimd_split test_hpimd_ckpt > /out/tests.txt 2>&1; rc=$?; grep -E 'CKPT_SIZE|^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then echo CKPT_GATE FAIL tests; tail -n 60 /out/tests.txt; exit $rc; fi; if grep -q skipped /out/tests.txt; then echo CKPT_GATE FAIL skipped; e",
+   "exit": 0,
+   "seconds": 14
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work/src && sha256sum hpimd_core.py hpimd_sim.py grade_hpimd.py hpimd_ckpt.py test_hpimd_core.py test_hpimd_split.py test_hpimd_ckpt.py PREREG-v0.1.md AMENDMENT-HPIMD-0.2.md AMENDMENT-HPIMD-0.5.md | tee /out/sha256.txt",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-06-cd",
+   "cmd": "cd /work/src && python hpimd_ckpt.py --model mattersim-5m --kind ctrl --run 2 --out /out --budget-s 40500 --workers 2 > /out/run.txt 2>&1; rc=$?; grep -E '^HPIMD_' /out/run.txt; tail -n 40 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 15751
+  }
+ ],
+ "out_files": [
+  "compile.txt",
+  "fetch.txt",
+  "hpimd.json",
+  "pimd-Li2AuH6-80K.ckpt.npz",
+  "pimd-Li2AuH6-80K.npz",
+  "pimd-Li2AuH6-80K_frames.csv",
+  "pin.txt",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt"
+ ],
+ "out_files_total": 10,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-06-cd stdout] 62d528903062fb6fcef25ae7766c7e267ffcc8edc8db07e50ed467fa1f64fe final=False\nHPIMD_CKPT pimd-Li2AuH6-80K nstep=379 fs=189.5 bytes=105021 sha256=5d8ca925c1514d340e1ab7ccd4e81f22d1cfa5697db58d3a355c81230bdfc5e5 final=False\nHPIMD_CKPT pimd-Li2AuH6-80K nstep=399 fs=199.5 bytes=106757 sha256=6a95e32fe1bd7bd5340b4528d70e71035796af0ec175c732caff97fcb1e009ad final=False\n  pimd-Li2AuH6-80K t=200 fs  T_kin=79.0 K  epot/atom=-3.0165 eV  D=0.167 W=0.104 F=0.000 clusters=0.500 min_hh=0.643 h_rg=0.242  13845 s\nHPIMD_CKPT pimd-Li2AuH6-80K nstep=475 fs=237.5 bytes=113904 sha256=b376ab4f44bf5b14534751538d69ea11910083520e78b53b07cf94dd944f1e82 final=False\nHPIMD_CKPT pimd-Li2AuH6-80K nstep=480 fs=240.0 bytes=114747 sha256=6c961792f1d759e922a7455001d02f64b5877743e07f5da87078e5002f575123 final=True\nHPIMD_RUN pimd-Li2AuH6-80K P=16 planned_fs=1000 achieved_fs=240.0 stop=unphysical contact class=UNPHYSICAL D=0.1083 W=0.0683 F=0.0000 clusters=0.5300 min_hh=0.391 min_heavy=1.588 T_kin=80.6 h_rg=0.252 secs=15716 segment=1 from_fs=0.0\nHPIMD_CHAIN pimd-Li2AuH6-80K next=no achieved_fs=240.0 target_fs=1000\nHPIMD_CLASSES model=mattersim-5m kind=ctrl {\"pimd-Li2AuH6-80K\": \"UNPHYSICAL\"}\nHPIMD_DONE total_s=15750 exit=0\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261202T141106Z-science\\hpimd6)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-hpimd-pau-msim, kept for later jobs)"
+ },
+ "note": ""
+}

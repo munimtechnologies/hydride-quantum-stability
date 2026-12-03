@@ -1,0 +1,80 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "hpimd-ckpt-tests-v1",
+ "id": "e24316a9ae75",
+ "field": "science",
+ "run": "20261202T130742Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "tango",
+ "image": "python:3.12",
+ "started_at": "2026-12-03T15:07:54.392901+00:00",
+ "finished_at": "2026-12-03T15:14:06.551534+00:00",
+ "duration_seconds": 372,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.0,
+  "timeout_minutes": 30.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q numpy ase",
+   "exit": 0,
+   "seconds": 15
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python fetch_hpimd.py --dest /work > /out/fetch.txt 2>&1; rc=$?; cat /out/fetch.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python pin_hpimd.py --dest /work/src > /out/pin.txt 2>&1; rc=$?; cat /out/pin.txt; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && cp hpimd_sim.py grade_hpimd.py test_hpimd_split.py hpimd_ckpt.py test_hpimd_ckpt.py src/ && cd src && python -m py_compile hpimd_core.py hpimd_sim.py grade_hpimd.py hpimd_ckpt.py test_hpimd_core.py test_hpimd_split.py test_hpimd_ckpt.py > /out/compile.txt 2>&1; rc=$?; cat /out/compile.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work/src && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python -m unittest -v test_hpimd_core test_hpimd_split test_hpimd_ckpt > /out/tests.txt 2>&1; rc=$?; grep -E 'CKPT_SIZE|^Ran |^OK|FAILED|Error' /out/tests.txt; tail -n 60 /out/tests.txt; exit $rc",
+   "exit": 0,
+   "seconds": 7
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work/src && sha256sum hpimd_core.py hpimd_sim.py grade_hpimd.py hpimd_ckpt.py test_hpimd_core.py test_hpimd_split.py test_hpimd_ckpt.py PREREG-v0.1.md | tee /out/sha256.txt",
+   "exit": 0,
+   "seconds": 0
+  }
+ ],
+ "out_files": [
+  "compile.txt",
+  "fetch.txt",
+  "pin.txt",
+  "sha256.txt",
+  "tests.txt"
+ ],
+ "out_files_total": 5,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-05-cd stdout] 0b9814951a557707e29f205ebc44227e0d7577eb3678bcce08f626ddc09f2154  hpimd_core.py\n39c3b514391fbb802db9fed751bd24653650319a6e212f7422ab1dddb5d9b5af  hpimd_sim.py\ne76ec3f499ba1a59ca047f737bed58b064ef8c97962094ae26d8d1d56384b396  grade_hpimd.py\n6b4b500510efbdb424d78fddc449ccf644948f5c0c45041af94dcf17d051a2c9  hpimd_ckpt.py\n9d57432281626a1a94e65c298b1ac7790b9a204ea1b761317aecafd39dee6c70  test_hpimd_core.py\n0107a829cab6b4c4b55ae2391b6e0ae1b265913832f1cb443045f836d99c9b6b  test_hpimd_split.py\n6099c701bd2395ecc3d47bcca8ab7e291303d8923f6243aaa975195f29a442b1  test_hpimd_ckpt.py\nfaeb193ef3ff99ffbba8dfc31c19666d1207bcc76664f8fefbd8e1a501daa275  PREREG-v0.1.md\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261202T130742Z-science\\hpimd5)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-hpimd-ckpt-tests, kept for later jobs)"
+ },
+ "note": ""
+}

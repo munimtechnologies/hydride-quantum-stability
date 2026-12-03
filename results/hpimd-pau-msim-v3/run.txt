@@ -1,0 +1,38 @@
+hpimd_ckpt 0.1.0, hpimd_sim 0.1.1, hpimd_core 0.1.0, model mattersim-5m, kind ctrl, run 2, workers 2, budget 40500 s, target 1000 fs, resume no
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[32m2026-12-03 07:33:30.466 +00:00[0m | [1mINFO    [0m | [36mmattersim.forcefield.potential[0m:[36mfrom_checkpoint[0m:[36m929[0m - [1mThe pre-trained model is not found locally, attempting to download it from the server.[0m
+[32m2026-12-03 07:33:30.466 +00:00[0m | [1mINFO    [0m | [36mmattersim.utils.download_utils[0m:[36mdownload_file[0m:[36m22[0m - [1mDownloading file from https://raw.githubusercontent.com/microsoft/mattersim/main/pretrained_models/mattersim-v1.0.0-5M.pth[0m
+mattersim-v1.0.0-5M.pth:   0%|          | 0.00/87.0M [00:00<?, ?B/s]mattersim-v1.0.0-5M.pth:   3%|▎         | 2.67M/87.0M [00:00<00:03, 28.0MB/s]mattersim-v1.0.0-5M.pth:   8%|▊         | 6.94M/87.0M [00:00<00:02, 36.7MB/s]mattersim-v1.0.0-5M.pth:  13%|█▎        | 11.1M/87.0M [00:00<00:02, 39.7MB/s]mattersim-v1.0.0-5M.pth:  17%|█▋        | 15.1M/87.0M [00:00<00:01, 40.2MB/s]mattersim-v1.0.0-5M.pth:  22%|██▏       | 19.2M/87.0M [00:00<00:01, 41.2MB/s]mattersim-v1.0.0-5M.pth:  27%|██▋       | 23.2M/87.0M [00:00<00:01, 39.9MB/s]mattersim-v1.0.0-5M.pth:  31%|███       | 27.0M/87.0M [00:00<00:01, 39.2MB/s]mattersim-v1.0.0-5M.pth:  35%|███▌      | 30.8M/87.0M [00:00<00:01, 39.4MB/s]mattersim-v1.0.0-5M.pth:  40%|████      | 34.8M/87.0M [00:00<00:01, 40.2MB/s]mattersim-v1.0.0-5M.pth:  45%|████▍     | 38.9M/87.0M [00:01<00:01, 40.8MB/s]mattersim-v1.0.0-5M.pth:  50%|████▉     | 43.3M/87.0M [00:01<00:01, 42.3MB/s]mattersim-v1.0.0-5M.pth:  54%|█████▍    | 47.4M/87.0M [00:01<00:01, 41.1MB/s]mattersim-v1.0.0-5M.pth:  59%|█████▉    | 51.4M/87.0M [00:01<00:00, 41.3MB/s]mattersim-v1.0.0-5M.pth:  64%|██████▎   | 55.3M/87.0M [00:01<00:00, 41.2MB/s]mattersim-v1.0.0-5M.pth:  68%|██████▊   | 59.4M/87.0M [00:01<00:00, 41.7MB/s]mattersim-v1.0.0-5M.pth:  73%|███████▎  | 63.6M/87.0M [00:01<00:00, 42.2MB/s]mattersim-v1.0.0-5M.pth:  78%|███████▊  | 67.6M/87.0M [00:01<00:00, 41.8MB/s]mattersim-v1.0.0-5M.pth:  82%|████████▏ | 71.6M/87.0M [00:01<00:00, 41.0MB/s]mattersim-v1.0.0-5M.pth:  87%|████████▋ | 75.5M/87.0M [00:01<00:00, 40.9MB/s]mattersim-v1.0.0-5M.pth:  91%|█████████▏| 79.5M/87.0M [00:02<00:00, 41.1MB/s]mattersim-v1.0.0-5M.pth:  96%|█████████▋| 83.9M/87.0M [00:02<00:00, 42.2MB/s]mattersim-v1.0.0-5M.pth: 100%|██████████| 87.0M/87.0M [00:02<00:00, 40.1MB/s]
+[32m2026-12-03 07:33:34.054 +00:00[0m | [1mINFO    [0m | [36mmattersim.utils.download_utils[0m:[36mdownload_file[0m:[36m44[0m - [1mFile downloaded to /root/.local/mattersim/pretrained_models/mattersim-v1.0.0-5M.pth[0m
+[32m2026-12-03 07:33:34.055 +00:00[0m | [1mINFO    [0m | [36mmattersim.forcefield.potential[0m:[36mfrom_checkpoint[0m:[36m936[0m - [1mLoading the pre-trained mattersim-v1.0.0-5M.pth model[0m
+HPIMD_VERSIONS {"ase": "3.30.0", "e3nn": "0.6.0", "mattersim": "1.2.5", "numpy": "2.5.4", "python": "3.12.15", "torch": "2.15.0+cpu", "torch_geometric": "2.8.1"}
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[32m2026-12-03 07:33:43.003 +00:00[0m | [1mINFO    [0m | [36mmattersim.forcefield.potential[0m:[36mfrom_checkpoint[0m:[36m936[0m - [1mLoading the pre-trained mattersim-v1.0.0-5M.pth model[0m
+[32m2026-12-03 07:33:43.005 +00:00[0m | [1mINFO    [0m | [36mmattersim.forcefield.potential[0m:[36mfrom_checkpoint[0m:[36m936[0m - [1mLoading the pre-trained mattersim-v1.0.0-5M.pth model[0m
+HPIMD_PREP Li2AuH6 a_dft=6.6609 x_best=0.25713 edge=False B-H=1.7127 a_mlip=6.7102 (0.74% vs DFT) a_edge=False
+HPIMD_PLAN {"budget_s": 40500.0, "ckpt_every_s": 1800.0, "mode": "checkpointed", "target_fs": 1000.0}
+HPIMD_CKPT pimd-Li2AuH6-80K nstep=81 fs=40.5 bytes=79432 sha256=106b0a6bba9affec8ea0b57e8bebd33268665ff1bfa9d3bb33c1b9020b99eb90 final=False
+HPIMD_CKPT pimd-Li2AuH6-80K nstep=154 fs=77.0 bytes=85587 sha256=7092084e0f3696d7f6e48b911651e50e57ca4f8a1209c4e609a22cd7e0d6ec8d final=False
+  pimd-Li2AuH6-80K t=100 fs  T_kin=76.6 K  epot/atom=-2.9786 eV  D=0.000 W=0.000 F=0.000 clusters=0.750 min_hh=1.349 h_rg=0.249  4835 s
+HPIMD_CKPT pimd-Li2AuH6-80K nstep=228 fs=114.0 bytes=91801 sha256=a423fadfec3d13b7d8d0a3512e46f52b78a3d907f80211056885fdbda481a9b9 final=False
+HPIMD_CKPT pimd-Li2AuH6-80K nstep=308 fs=154.0 bytes=98851 sha256=a39327c1aa560b8d97e199cf1cf34ed924c76759c34da5c4f88e05c71eef364a final=False
+HPIMD_CKPT pimd-Li2AuH6-80K nstep=350 fs=175.0 bytes=103269 sha256=be62d528903062fb6fcef25ae7766c7e267ffcc8edc8db07e50ed467fa1f64fe final=False
+HPIMD_CKPT pimd-Li2AuH6-80K nstep=379 fs=189.5 bytes=105021 sha256=5d8ca925c1514d340e1ab7ccd4e81f22d1cfa5697db58d3a355c81230bdfc5e5 final=False
+HPIMD_CKPT pimd-Li2AuH6-80K nstep=399 fs=199.5 bytes=106757 sha256=6a95e32fe1bd7bd5340b4528d70e71035796af0ec175c732caff97fcb1e009ad final=False
+  pimd-Li2AuH6-80K t=200 fs  T_kin=79.0 K  epot/atom=-3.0165 eV  D=0.167 W=0.104 F=0.000 clusters=0.500 min_hh=0.643 h_rg=0.242  13845 s
+HPIMD_CKPT pimd-Li2AuH6-80K nstep=475 fs=237.5 bytes=113904 sha256=b376ab4f44bf5b14534751538d69ea11910083520e78b53b07cf94dd944f1e82 final=False
+HPIMD_CKPT pimd-Li2AuH6-80K nstep=480 fs=240.0 bytes=114747 sha256=6c961792f1d759e922a7455001d02f64b5877743e07f5da87078e5002f575123 final=True
+HPIMD_RUN pimd-Li2AuH6-80K P=16 planned_fs=1000 achieved_fs=240.0 stop=unphysical contact class=UNPHYSICAL D=0.1083 W=0.0683 F=0.0000 clusters=0.5300 min_hh=0.391 min_heavy=1.588 T_kin=80.6 h_rg=0.252 secs=15716 segment=1 from_fs=0.0
+HPIMD_CHAIN pimd-Li2AuH6-80K next=no achieved_fs=240.0 target_fs=1000
+HPIMD_CLASSES model=mattersim-5m kind=ctrl {"pimd-Li2AuH6-80K": "UNPHYSICAL"}
+HPIMD_DONE total_s=15750 exit=0
