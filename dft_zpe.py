@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""dft_zpe 0.1.0 -- replication R1 and question Z2 of AMENDMENT-HPIMD-0.7.
+"""dft_zpe 0.1.1 -- replication R1 and question Z2 of AMENDMENT-HPIMD-0.7.
 
-    python dft_zpe.py --out /out --budget-s 40500
+    python dft_zpe.py --out /out --budget-s 40800
 
 Needs Quantum ESPRESSO (pw.x, ph.x) on PATH; in the job it comes from Debian's quantum-espresso
 package, installed at run time inside the container (QE is GPL; none of its code is in this
@@ -11,6 +11,10 @@ from it (hashes printed). For each of cubic Mg2IrH6, Mg2IrH5 (Cc) and Mg2IrH7 (R
 (one serial lane each): vc-relax from the Dolui et al. PBEsol structure, a dense-k scf for the
 energy, an scf + ph.x at Gamma for the zero-point energy. Writes /out/dftzpe.json and prints
 DFTZPE_* lines.
+
+0.1.1 (NOTE-HPIMD-0.7.1): cells are written with dftzpe_core.qe_cell, an orientation in which QE
+finds each crystal's full point group (predicted and reported counts are printed as DFTZPE_SYM).
+Nothing else changes.
 """
 import argparse
 import hashlib
@@ -32,7 +36,7 @@ sys.path.insert(0, HERE)
 import mlorder_core as mc  # noqa: E402
 import dftzpe_core as dz  # noqa: E402
 
-VERSION = "0.1.0"
+VERSION = "0.1.1"
 PSEUDO_URL = "https://www.pseudo-dojo.org/pseudos/nc-sr-04_pbesol_standard_upf.tgz"
 UA = {"User-Agent": "dftzpe/0.1 (open research)"}
 NAMES = {"H": ("h.upf", "h-sp.upf"), "Mg": ("mg.upf", "mg-sp.upf"), "Ir": ("ir.upf", "ir-sp.upf")}
@@ -175,10 +179,26 @@ def lane(name, root, out_dir, res, deadline):
                                                           time.time() - t0), flush=True)
         return rc, out
 
+    # 0. Orientation (0.1.1): same metric and crystal coordinates, symmetry-friendly axes.
+    cell0 = dz.qe_cell(name, s["cellpar"])
+    r["orientation"] = {"rows_angstrom": [list(x) for x in cell0],
+                        "cellpar_check": dz.cellpar(cell0),
+                        "point_group_order": dz.POINT_GROUP_ORDER[name]}
+    try:                                   # diagnostics only; never stop the lane for them
+        r["orientation"]["pred_sym_ops"] = dz.count_sym_ops(cell0, s["atoms"])
+        r["orientation"]["pred_sym_ops_ase_orientation"] = dz.count_sym_ops(
+            mc.cell_from_par(*s["cellpar"]), s["atoms"])
+    except Exception as exc:
+        r["orientation"]["pred_error"] = str(exc)
+        r["orientation"]["pred_sym_ops"] = r["orientation"]["pred_sym_ops_ase_orientation"] = None
+
     # 1. vc-relax at the phonon k-mesh, from the DFT coordinates.
-    cell0 = mc.cell_from_par(*s["cellpar"])
     rc, out = step("relax", "pw.x", dz.pw_input("vc-relax", cell0, s["atoms"], dz.K_PH[name],
                                                  "rx", pf))
+    r["orientation"]["qe_sym_ops_relax"] = dz.qe_sym_ops(out)
+    print("DFTZPE_SYM %s predicted=%s (ASE orientation %s, point group %s) qe_reported=%s" % (
+        name, r["orientation"]["pred_sym_ops"], r["orientation"]["pred_sym_ops_ase_orientation"],
+        dz.POINT_GROUP_ORDER[name], r["orientation"]["qe_sym_ops_relax"]), flush=True)
     r["relax"] = {"rc": rc, "converged": dz.relax_converged(out), "job_done": dz.job_done(out),
                   "final_pressure_kbar": dz.pressure_kbar(out)}
     try:
@@ -203,13 +223,14 @@ def lane(name, root, out_dir, res, deadline):
     e = dz.energy_ry(out)
     r["energy"] = {"rc": rc, "job_done": dz.job_done(out), "energy_ry": e,
                    "energy_ev": None if e is None else e * dz.RY_EV,
-                   "pressure_kbar": dz.pressure_kbar(out)}
+                   "pressure_kbar": dz.pressure_kbar(out), "qe_sym_ops": dz.qe_sym_ops(out)}
     shutil.rmtree(os.path.join(d, "tmp", "en.save"), ignore_errors=True)
     save(res, out_dir)
 
     # 3. scf + ph.x at Gamma for the zero-point energy (Z2).
     rc, out = step("scf_ph", "pw.x", dz.pw_input("scf", cell, atoms, dz.K_PH[name], "ph", pf))
-    r["scf_ph"] = {"rc": rc, "job_done": dz.job_done(out), "energy_ry": dz.energy_ry(out)}
+    r["scf_ph"] = {"rc": rc, "job_done": dz.job_done(out), "energy_ry": dz.energy_ry(out),
+                   "qe_sym_ops": dz.qe_sym_ops(out)}
     if rc != 0 or not dz.job_done(out):
         r["status"] = "scf_ph failed"
         save(res, out_dir)
@@ -247,7 +268,8 @@ def main(argv=None):
            "settings": {"ecutwfc_ry": dz.ECUTWFC, "ecutrho_ry": dz.ECUTRHO,
                         "smearing": "mv", "degauss_ry": dz.DEGAUSS, "k_ph": dz.K_PH, "k_e": dz.K_E,
                         "forc_conv_thr": dz.FORC_CONV, "press_conv_thr_kbar": dz.PRESS_CONV,
-                        "tr2_ph": dz.TR2_PH, "functional": "PBEsol (from the pseudopotentials)"},
+                        "tr2_ph": dz.TR2_PH, "functional": "PBEsol (from the pseudopotentials)",
+                        "cell_orientation": "dftzpe_core.qe_cell (NOTE-HPIMD-0.7.1)"},
            "lanes": {}}
     with tempfile.TemporaryDirectory(prefix="dftzpe-") as root:
         pdir = os.path.join(root, "pseudo")

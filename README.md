@@ -47,6 +47,9 @@ treatment of the compound.
   same rule as Z1 (does it rescue the cubic phase?).
 - No Quantum ESPRESSO (GPL) code is in this repository; the job installs Debian's package inside
   its container.
+- **NOTE-HPIMD-0.7.1** (implementation only, before any 0.7 job ran): the cells are now written
+  in an orientation in which QE can see each crystal's full point group (48, 12 and 2
+  operations), which makes the run several times cheaper without changing any frozen setting.
 
 ## Status
 
@@ -54,7 +57,7 @@ No PIMD run has reached the frozen minimum length (500 fs) yet; every run so far
 NOT GRADABLE (see `results/`). The longest Mg2IrH6 run, 310 fs with MACE-MPA-0
 (`results/hpimd-tgt-mpa-v4/`), stayed intact over that window, which is information only.
 Checkpointed chain segments (amendment 0.5), the two C3 / Z1 jobs (0.6) and the DFT job
-dftzpe-v1 (0.7) are waiting for shared compute.
+dftzpe-v2 (0.7 with note 0.7.1) are waiting for shared compute.
 
 ## Limits
 

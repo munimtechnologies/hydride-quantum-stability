@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
-"""Standard-library tests for dftzpe_core (AMENDMENT-HPIMD-0.7, R1 and Z2)."""
+"""Standard-library tests for dftzpe_core (AMENDMENT-HPIMD-0.7, R1 and Z2; NOTE-HPIMD-0.7.1)."""
 import math
 import unittest
 
@@ -24,7 +24,7 @@ def freq_block(freqs):
 class InputTests(unittest.TestCase):
     def setUp(self):
         s = mc.structures()["Mg2IrH6-Fm-3m"]
-        self.cell = mc.cell_from_par(*s["cellpar"])
+        self.cell = dz.qe_cell("Mg2IrH6-Fm-3m", s["cellpar"])
         self.atoms = s["atoms"]
 
     def test_vc_relax_input(self):
@@ -60,6 +60,70 @@ class InputTests(unittest.TestCase):
             self.assertEqual(len(dz.K_PH[k]), 3)
             self.assertEqual(len(dz.K_E[k]), 3)
         self.assertEqual(tuple(dz.STRUCTS), tuple(mc.ZPE_SET))
+
+
+class OrientationTests(unittest.TestCase):
+    """0.1.1: same metric and handedness as mlorder_core's cell, symmetry-friendly axes."""
+
+    def test_metric_volume_handedness_kept(self):
+        for k in dz.STRUCTS:
+            cp = mc.structures()[k]["cellpar"]
+            rows = dz.qe_cell(k, cp)
+            for x, y in zip(dz.cellpar(rows), cp):
+                self.assertAlmostEqual(x, y, places=6, msg=k)
+            self.assertGreater(dz.det3(rows), 0.0, msg=k)
+            self.assertAlmostEqual(dz.det3(rows), mc.volume(mc.cell_from_par(*cp)), places=6,
+                                   msg=k)
+
+    def test_patterns_used_not_fallback(self):
+        s = mc.structures()
+        f = dz.qe_cell("Mg2IrH6-Fm-3m", s["Mg2IrH6-Fm-3m"]["cellpar"])
+        for i in range(3):
+            self.assertEqual(f[i][i], 0.0)
+        r = dz.qe_cell("Mg2IrH7-R-3m", s["Mg2IrH7-R-3m"]["cellpar"])
+        self.assertAlmostEqual(sum(v[0] for v in r), 0.0, places=9)   # three-fold axis along z
+        self.assertAlmostEqual(sum(v[1] for v in r), 0.0, places=9)
+        c = dz.qe_cell("Mg2IrH5-Cc", s["Mg2IrH5-Cc"]["cellpar"])
+        self.assertAlmostEqual(c[0][1], -c[1][1], places=12)          # a <-> b under y -> -y
+        self.assertAlmostEqual(c[0][0], c[1][0], places=12)
+        self.assertEqual(c[2][1], 0.0)
+
+    def test_fallback_for_other_cells(self):
+        cp = [3.0, 4.0, 5.0, 90.0, 90.0, 90.0]
+        self.assertEqual(dz.qe_cell("Mg2IrH6-Fm-3m", cp), mc.cell_from_par(*cp))
+
+    def test_trial_ops(self):
+        ops = dz.qe_trial_ops()
+        self.assertEqual(len(ops), 64)
+        for m in ops:
+            self.assertAlmostEqual(abs(dz.det3(m)), 1.0, places=9)
+            for i in range(3):
+                for j in range(3):
+                    dot = sum(m[i][k] * m[j][k] for k in range(3))
+                    self.assertAlmostEqual(dot, 1.0 if i == j else 0.0, places=9)
+
+    def test_inv3(self):
+        m = ((2.0, 0.3, -1.0), (0.1, 1.5, 0.2), (0.4, -0.7, 3.0))
+        inv = dz.inv3(m)
+        for i in range(3):
+            for j in range(3):
+                v = sum(m[i][k] * inv[k][j] for k in range(3))
+                self.assertAlmostEqual(v, 1.0 if i == j else 0.0, places=12)
+
+    def test_full_point_group_visible(self):
+        s = mc.structures()
+        for k in dz.STRUCTS:
+            rows = dz.qe_cell(k, s[k]["cellpar"])
+            n = dz.count_sym_ops(rows, s[k]["atoms"])
+            self.assertEqual(n, dz.POINT_GROUP_ORDER[k], msg=k)
+            n_ase = dz.count_sym_ops(mc.cell_from_par(*s[k]["cellpar"]), s[k]["atoms"])
+            self.assertLessEqual(n_ase, n, msg=k)
+
+    def test_qe_sym_ops_parse(self):
+        self.assertEqual(dz.qe_sym_ops("     48 Sym. Ops., with inversion, found"), 48)
+        self.assertEqual(dz.qe_sym_ops("      2 Sym. Ops. (no inversion) found"), 2)
+        self.assertEqual(dz.qe_sym_ops("     No symmetry found\n"), 1)
+        self.assertIsNone(dz.qe_sym_ops("nothing"))
 
 
 class ParseTests(unittest.TestCase):
