@@ -1,0 +1,64 @@
+hpimd_sim 0.1.1, hpimd_core 0.1.0, model mace-mpa-0, kind tgt, runs 1, workers 2, budget 40500 s
+HPIMD_MODEL mace-mpa-0 url=https://github.com/ACEsuit/mace-mp/releases/download/mace_mpa_0/mace-mpa-0-medium.model bytes=79462305 sha256=75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638
+/usr/local/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+/usr/local/lib/python3.12/site-packages/mace/calculators/mace.py:274: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+WARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.
+HPIMD_VERSIONS {"ase": "3.30.0", "e3nn": "0.4.4", "mace-torch": "0.3.17", "numpy": "2.5.5", "python": "3.12.16", "torch": "2.15.0+cpu"}
+HPIMD_SELECTED [[1, "pimd-Mg2IrH6-80K"]]
+/usr/local/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/usr/local/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+/usr/local/lib/python3.12/site-packages/mace/calculators/mace.py:274: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+Using float32 for MACECalculator, which is faster but less accurate. Recommended for MD. Use float64 for geometry optimization.
+/usr/local/lib/python3.12/site-packages/mace/calculators/mace.py:274: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+WARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.
+WARNING:root:Default dtype float32 does not match model dtype float64, converting models to float32.
+HPIMD_PREP Mg2IrH6 a_dft=6.6600 x_best=0.25887 edge=False B-H=1.7241 a_mlip=6.6198 (-0.60% vs DFT) a_edge=False
+HPIMD_MEM workers_seen=2 worker_peak_mb=[1189, 1227] main_peak_mb=45
+HPIMD_PLAN {"avail_s": 34386.90059256554, "estimate_s": 27.009328206380207, "fits": true, "include_secondary": true, "md_cost_s": 0, "pimd_fs": 1000.0, "setup_s": 38.0994074344635, "t_md_call_s": 0.0, "t_pimd_step_s": 0.013504664103190104}
+  pimd-Mg2IrH6-80K t=100 fs  T_kin=81.1 K  epot/atom=-3.8196 eV  D=0.000 W=0.000 F=0.000 clusters=1.000 min_hh=2.081 h_rg=0.221  14569 s
+  pimd-Mg2IrH6-80K t=200 fs  T_kin=83.8 K  epot/atom=-3.8194 eV  D=0.000 W=0.000 F=0.000 clusters=1.000 min_hh=2.086 h_rg=0.214  21182 s
+  pimd-Mg2IrH6-80K t=300 fs  T_kin=81.2 K  epot/atom=-3.8173 eV  D=0.000 W=0.000 F=0.000 clusters=1.000 min_hh=2.086 h_rg=0.221  34816 s
+HPIMD_RUN pimd-Mg2IrH6-80K P=16 planned_fs=1000 achieved_fs=310.0 stop=budget class=NOT GRADABLE D=NA W=NA F=NA clusters=NA min_hh=2.013 min_heavy=1.629 T_kin=79.6 h_rg=0.218 secs=40982
+HPIMD_CLASSES model=mace-mpa-0 kind=tgt {"pimd-Mg2IrH6-80K": "NOT GRADABLE"}
+HPIMD_DONE total_s=41024 exit=0
