@@ -1,0 +1,22 @@
+{
+ "name": "dftzpe-v1",
+ "kind": "compete",
+ "workdir": "E:/MV2-Pursuit/work/20261203T020639Z-science/dftzpe",
+ "image": "python:3.12-bookworm",
+ "setup": [
+  "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends quantum-espresso openmpi-bin libopenblas0-pthread > /dev/null && command -v pw.x ph.x mpirun && dpkg-query -W quantum-espresso libopenblas0-pthread"
+ ],
+ "run": [
+  "cd /work && python pin_mlorder.py > /out/pin.txt 2>&1; rc=$?; cat /out/pin.txt; exit $rc",
+  "cd /work && python check_prereg_dftzpe.py > /out/prereg.txt 2>&1; rc=$?; cat /out/prereg.txt; exit $rc",
+  "cd /work && python -m unittest -v test_dftzpe_core > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tests.txt; fi; exit $rc",
+  "cd /work && sha256sum mlorder_core.py dftzpe_core.py dft_zpe.py test_dftzpe_core.py check_prereg_dftzpe.py pin_mlorder.py AMENDMENT-HPIMD-0.7.md | tee /out/sha256.txt",
+  "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python dft_zpe.py --out /out --budget-s 40800 --workers 3 > /out/run.txt 2>&1; rc=$?; grep -E '^DFTZPE_' /out/run.txt; tail -n 30 /out/run.txt; exit $rc"
+ ],
+ "network": true,
+ "data_urls": [],
+ "data_key": "dftzpe",
+ "cpu": 3,
+ "memory_gb": 3,
+ "timeout_minutes": 720
+}

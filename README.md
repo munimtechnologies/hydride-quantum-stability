@@ -21,7 +21,7 @@ treatment of the compound.
   v1 5M (`hpimd_core.py`, `hpimd_sim.py`, checkpointed chains in `hpimd_ckpt.py`).
 - Sensitivity gate: each potential must reproduce the published path-integral instability of
   Li2AuH6 / Li2AgH6 before its Mg2IrH6 verdict counts (PREREG-v0.1.md).
-- All rules are frozen in PREREG-v0.1.md and amendments 0.2-0.6, each committed before the jobs
+- All rules are frozen in PREREG-v0.1.md and amendments 0.2-0.7, each committed before the jobs
   it governs ran. Results, including failures and runs too short to grade, are in `results/`.
 
 ## Controls added in amendment 0.6 (2026-12-03)
@@ -37,12 +37,24 @@ treatment of the compound.
 - **C1, specificity**: the lab-made sister Mg2RhH6 at 40 GPa must stay intact under the same
   PIMD (to be run as checkpointed chains).
 
+## DFT check added in amendment 0.7 (2026-12-03)
+
+- **R1, replication** (`dft_zpe.py`, `dftzpe_core.py`): an independent static PBEsol calculation
+  (Quantum ESPRESSO with PseudoDojo pseudopotentials, both fetched at run time) of how far cubic
+  Mg2IrH6 lies above the Mg2IrH5 + Mg2IrH7 tie line; graded against Dolui et al.'s 60.66 meV/atom.
+- **Z2, zero-point energy at the DFT level**: Gamma-point DFT phonons of the three phases give the
+  zero-point residual on that facet, which Gadallah and Ismail left uncomputed. Graded with the
+  same rule as Z1 (does it rescue the cubic phase?).
+- No Quantum ESPRESSO (GPL) code is in this repository; the job installs Debian's package inside
+  its container.
+
 ## Status
 
 No PIMD run has reached the frozen minimum length (500 fs) yet; every run so far is recorded as
 NOT GRADABLE (see `results/`). The longest Mg2IrH6 run, 310 fs with MACE-MPA-0
-(`results/hpimd-tgt-mpa-v4/`), stayed intact over that window, which is information only. Checkpointed chain segments (amendment 0.5) and the two C3 jobs are
-waiting for shared compute.
+(`results/hpimd-tgt-mpa-v4/`), stayed intact over that window, which is information only.
+Checkpointed chain segments (amendment 0.5), the two C3 / Z1 jobs (0.6) and the DFT job
+dftzpe-v1 (0.7) are waiting for shared compute.
 
 ## Limits
 
@@ -52,7 +64,7 @@ to travel far. The Rh sister Mg2RhH6 was recovered as Mg2RhH5 after decompressio
 arXiv 2608.15745, JACS 2026), and DFT puts cubic Mg2IrH6 tens of meV/atom above a
 hydrogen-conserving tie line. An INTACT verdict for Mg2IrH6 is therefore necessary, not
 sufficient, for it to survive at ambient pressure, and it means little from a potential that C3
-grades BLIND.
+grades BLIND. The 0.7 zero-point check uses Gamma-point harmonic phonons only.
 
 Made with AI agents working in MV2's name; not yet checked by a materials physicist.
 Contact: MV2, Munim, Inc., mv2@munimtech.com.
