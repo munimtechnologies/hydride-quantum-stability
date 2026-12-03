@@ -1,0 +1,19 @@
+{
+ "name": "mlorder-msim-v2",
+ "kind": "compete",
+ "workdir": "E:/MV2-Pursuit/work/20261203T160635Z-science/inspiron",
+ "image": "python:3.12",
+ "setup": [
+  "pip install -q uv"
+ ],
+ "run": [
+  "sed 's/\\r$//' /work/run-mlorder.sh > /tmp/run-mlorder.sh && head -6 /tmp/run-mlorder.sh",
+  "MV2_BASE=/out MV2_RUNTAG=queue2 MV2_VENV=/root/venv-msim sh /tmp/run-mlorder.sh msim; rc=$?; tail -n 40 /out/mlorder-msim-queue2/out/progress.log; exit $rc"
+ ],
+ "network": true,
+ "data_urls": [],
+ "data_key": "mlorder-msim",
+ "cpu": 1,
+ "memory_gb": 3,
+ "timeout_minutes": 480
+}

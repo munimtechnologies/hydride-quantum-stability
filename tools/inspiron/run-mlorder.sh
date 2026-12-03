@@ -2,16 +2,23 @@
 # SPDX-License-Identifier: Apache-2.0
 # Copyright 2026 Munim, Inc. (MV2). Made with AI agents working in MV2's name.
 #
-# run-mlorder.sh 0.1.0 -- NOTE-HPIMD-0.6.1: run the frozen AMENDMENT-HPIMD-0.6 jobs (control C3,
-# question Z1) on MV2's Ubuntu machine with the same blob-pinned code, the same packages, the
-# same steps and the same budget as the queued containers mlorder-msim-v1 / mlorder-mpa-v1.
-# Host only; no rule, setting or threshold changes.
+# run-mlorder.sh 0.1.1 -- NOTE-HPIMD-0.6.1 + NOTE-HPIMD-0.6.2: run the frozen AMENDMENT-HPIMD-0.6
+# jobs (control C3, question Z1) outside the shared queue with the same blob-pinned code, the same
+# steps and the same budget as the queued containers. Host / environment only; no rule, setting or
+# threshold changes.
 #
-#   systemd-run --user --collect --unit=mv2-mlorder-msim -p CPUWeight=1 -p MemoryMax=4G \
-#       sh ~/mv2-hydride/run-mlorder.sh msim
-#   (and the same with mpa)
+# 0.1.1 (NOTE-HPIMD-0.6.2): torch, torchvision and torchaudio are installed TOGETHER from the CPU
+# wheel index before the potential's package. Under 0.1.0 mattersim pulled torchvision from PyPI,
+# whose binary does not match the CPU torch build, and the MatterSim copy stopped at import with
+# "operator torchvision::nms does not exist" before computing anything. An environment check
+# (ENV_CHECK) now refuses to start the run unless torchvision's compiled ops load.
 #
-# Everything is written under ~/mv2-hydride/mlorder-<tag>-insp1/ ; out/done.txt marks the end.
+#   systemd-run --user --collect --unit=mv2-mlorder-msim2 -p CPUWeight=1 -p MemoryMax=4G \
+#       sh ~/mv2-hydride/run-mlorder-011.sh msim
+#
+# Optional environment: MV2_BASE (default ~/mv2-hydride), MV2_RUNTAG (default insp2),
+# MV2_VENV (default $MV2_BASE/venv2-<tag>). Everything is written under
+# $MV2_BASE/mlorder-<tag>-<runtag>/ ; out/done.txt marks the end.
 set -u
 TAG="${1:-}"
 case "$TAG" in
@@ -22,11 +29,12 @@ esac
 PIN=86e7132e08560b119ab5a9f038c0720efa2df5cc
 REPO=munimtechnologies/hydride-quantum-stability
 FILES="mlorder_core.py mlip_order.py test_mlorder_core.py check_prereg.py AMENDMENT-HPIMD-0.6.md"
-BASE="$HOME/mv2-hydride"
-W="$BASE/mlorder-$TAG-insp1"
+BASE="${MV2_BASE:-$HOME/mv2-hydride}"
+RUNTAG="${MV2_RUNTAG:-insp2}"
+W="$BASE/mlorder-$TAG-$RUNTAG"
 OUT="$W/out"
 CODE="$W/code"
-VENV="$BASE/venv-$TAG"
+VENV="${MV2_VENV:-$BASE/venv2-$TAG}"
 mkdir -p "$OUT" "$CODE"
 LOG="$OUT/progress.log"
 
@@ -41,8 +49,8 @@ if [ -f "$OUT/done.txt" ]; then
   echo "already done: $(cat "$OUT/done.txt")"
   exit 0
 fi
-say "START run-mlorder 0.1.0 tag=$TAG model=$MODEL pin=$PIN"
-{ date -u; uname -a; nproc; grep -m1 'model name' /proc/cpuinfo; free -m; df -h "$HOME" | tail -1; } \
+say "START run-mlorder 0.1.1 tag=$TAG runtag=$RUNTAG model=$MODEL pin=$PIN"
+{ date -u; uname -a; nproc; grep -m1 'model name' /proc/cpuinfo; free -m; df -h "$BASE" | tail -1; } \
   > "$OUT/host.txt" 2>&1
 
 # 1. Code, pinned by git blob sha1 and size.
@@ -75,7 +83,8 @@ rc=$?
 cat "$OUT/pin_code.txt" >> "$LOG"
 [ "$rc" -eq 0 ] || finish 12 pin
 
-# 2. Python 3.12 environment with the same packages as the containers (user level, no sudo).
+# 2. Python 3.12 environment (user level, no sudo). torch + torchvision + torchaudio come together
+#    from the CPU index (NOTE-HPIMD-0.6.2), then the potential's package, ase and numpy.
 UV=""
 for c in uv "$HOME/.local/bin/uv" "$HOME/.cargo/bin/uv" "$BASE/uvbin/uv"; do
   if command -v "$c" >/dev/null 2>&1; then UV="$c"; break; fi
@@ -91,10 +100,22 @@ if [ ! -x "$VENV/bin/python" ]; then
   "$UV" venv --python 3.12 "$VENV" >> "$LOG" 2>&1 || finish 21 venv
 fi
 PY="$VENV/bin/python"
-"$UV" pip install --python "$PY" -q --index-url https://download.pytorch.org/whl/cpu torch \
-  >> "$LOG" 2>&1 || finish 22 torch
+"$UV" pip install --python "$PY" -q --index-url https://download.pytorch.org/whl/cpu \
+  torch torchvision torchaudio >> "$LOG" 2>&1 || finish 22 torch
 "$UV" pip install --python "$PY" -q $EXTRA ase numpy >> "$LOG" 2>&1 || finish 23 packages
 "$UV" pip freeze --python "$PY" > "$OUT/freeze.txt" 2>&1
+"$PY" - > "$OUT/envcheck.txt" 2>&1 <<'EOF'
+import torch
+import torchaudio
+import torchvision
+from torchvision.ops import nms
+boxes = torch.tensor([[0.0, 0.0, 1.0, 1.0], [0.0, 0.0, 1.0, 1.0], [2.0, 2.0, 3.0, 3.0]])
+keep = nms(boxes, torch.tensor([0.9, 0.5, 0.7]), 0.5).tolist()
+assert keep == [0, 2], keep
+print("ENV_CHECK OK torch=%s torchvision=%s torchaudio=%s nms=%s" % (
+    torch.__version__, torchvision.__version__, torchaudio.__version__, keep))
+EOF
+rc=$?; cat "$OUT/envcheck.txt" >> "$LOG"; [ "$rc" -eq 0 ] || finish 24 env-check
 
 # 3. The frozen steps, in the containers' order.
 cd "$CODE" || finish 10 cd
