@@ -1,0 +1,45 @@
+2026-12-03T14:32:16Z START run-mlorder 0.1.0 tag=msim model=mattersim-5m pin=86e7132e08560b119ab5a9f038c0720efa2df5cc
+PIN_CODE OK AMENDMENT-HPIMD-0.6.md blob=7f2b69ca364306be94d578336d865eb8f7dacda5 size=7233
+PIN_CODE OK check_prereg.py blob=39f356b6605374d366926fc47c8b1556a426f03f size=1764
+PIN_CODE OK mlip_order.py blob=e82114fa1bb07addb254429663e2ba4df97983e8 size=10533
+PIN_CODE OK mlorder_core.py blob=17d5c5d67266d0b8d799ff3ab11d56fa710a6d19 size=11083
+PIN_CODE OK test_mlorder_core.py blob=d2fd895928f7fbb122bd28fcc61c469f0b81da95 size=4601
+2026-12-03T14:32:18Z uv: uv 0.13.10 (x86_64-unknown-linux-gnu)
+Using CPython 3.12.16
+Creating virtual environment at: /home/sheehan/mv2-hydride/venv-msim
+Activate with: source /home/sheehan/mv2-hydride/venv-msim/bin/activate
+PREREG_PUBLIC OK sha256=62905b66637375062a834f0f57c671364f0c0841de22944d6eb7ad69918697a3 latest_commit_touching_it=4fe1ffc76d9beab29a21f0ab8457e202e33e65b7 2026-12-03T00:46:17Z
+Ran 19 tests in 0.824s
+OK
+2026-12-03T14:33:48Z RUN mlip_order.py --model mattersim-5m --budget-s 25000
+    from mattersim.forcefield import MatterSimCalculator
+  File "/home/sheehan/mv2-hydride/venv-msim/lib/python3.12/site-packages/mattersim/forcefield/__init__.py", line 1, in <module>
+    from mattersim.forcefield.potential import MatterSimCalculator, Potential
+  File "/home/sheehan/mv2-hydride/venv-msim/lib/python3.12/site-packages/mattersim/forcefield/potential.py", line 24, in <module>
+    from torchmetrics import MeanMetric
+  File "/home/sheehan/mv2-hydride/venv-msim/lib/python3.12/site-packages/torchmetrics/__init__.py", line 37, in <module>
+    from torchmetrics import functional  # noqa: E402
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sheehan/mv2-hydride/venv-msim/lib/python3.12/site-packages/torchmetrics/functional/__init__.py", line 56, in <module>
+    from torchmetrics.functional.image._deprecated import (
+  File "/home/sheehan/mv2-hydride/venv-msim/lib/python3.12/site-packages/torchmetrics/functional/image/__init__.py", line 14, in <module>
+    from torchmetrics.functional.image.arniqa import arniqa
+  File "/home/sheehan/mv2-hydride/venv-msim/lib/python3.12/site-packages/torchmetrics/functional/image/arniqa.py", line 31, in <module>
+    from torchvision import transforms
+  File "/home/sheehan/mv2-hydride/venv-msim/lib/python3.12/site-packages/torchvision/__init__.py", line 8, in <module>
+    from torchvision import (
+  File "/home/sheehan/mv2-hydride/venv-msim/lib/python3.12/site-packages/torchvision/_meta_registrations.py", line 163, in <module>
+    @torch.library.register_fake("torchvision::nms")
+     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sheehan/mv2-hydride/venv-msim/lib/python3.12/site-packages/torch/library.py", line 1271, in register
+    use_lib._register_fake(
+  File "/home/sheehan/mv2-hydride/venv-msim/lib/python3.12/site-packages/torch/library.py", line 354, in _register_fake
+    handle = entry.fake_impl.register(
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/sheehan/mv2-hydride/venv-msim/lib/python3.12/site-packages/torch/_library/fake_impl.py", line 87, in register
+    lib.impl(self.qualname, meta_kernel, "Meta", allow_override=allow_override)
+  File "/home/sheehan/mv2-hydride/venv-msim/lib/python3.12/site-packages/torch/library.py", line 496, in impl
+    if torch._C._dispatch_has_kernel_for_dispatch_key(
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: operator torchvision::nms does not exist
+2026-12-03T14:35:39Z END rc=1 stage=run

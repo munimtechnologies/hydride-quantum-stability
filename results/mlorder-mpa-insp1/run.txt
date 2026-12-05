@@ -1,0 +1,32 @@
+MLORDER_MODEL mace-mpa-0-medium.model bytes=79462305 sha256=75428afe3a1d7d8062e19bcaabd5c433623cabf308242ec9fb493e38604fb638
+/home/sheehan/mv2-hydride/venv-mpa/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/home/sheehan/mv2-hydride/venv-mpa/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/sheehan/mv2-hydride/venv-mpa/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/home/sheehan/mv2-hydride/venv-mpa/lib/python3.12/site-packages/mace/calculators/mace.py:274: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/home/sheehan/mv2-hydride/venv-mpa/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/sheehan/mv2-hydride/venv-mpa/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/home/sheehan/mv2-hydride/venv-mpa/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+MLORDER_START mlip_order 0.1.0 mlorder_core 0.1.0 model mace-mpa-0 versions {"ase": "3.30.0", "e3nn": "0.4.4", "mace-torch": "0.3.17", "numpy": "2.5.5", "python": "3.12.16", "torch": "2.15.0+cpu"}
+MLORDER_SP {"d7": 111.78371302554524, "dA": -45.51330224493376, "dT": 24.0056961437863}
+MLORDER_RELAX Mg2IrH6-Fm-3m E=-34.850398 eV steps=2 fmax=0.0032 stress=0.063 GPa conv=True IrH [6] -> [6]
+MLORDER_RELAX Mg2IrH6-Amm2 E=-68.963526 eV steps=31 fmax=0.0047 stress=0.069 GPa conv=True IrH [5, 6] -> [5, 6]
+MLORDER_RELAX Mg2IrH5-Cc E=-63.352833 eV steps=30 fmax=0.0048 stress=0.046 GPa conv=True IrH [5, 5] -> [5, 5]
+MLORDER_RELAX Mg2IrH7-R-3m E=-38.503599 eV steps=16 fmax=0.0047 stress=0.060 GPa conv=True IrH [6] -> [6]
+MLORDER_RELAX Mg2IrH7-Fm-3m E=-37.374397 eV steps=7 fmax=0.0047 stress=0.053 GPa conv=True IrH [6] -> [6]
+MLORDER_C3 model=mace-mpa-0 grade=BLIND dA=-40.96 dT=26.62 d7=112.92 (DFT dA=10.76 dT=60.66 d7=80.61)
+MLORDER_ZPE Mg2IrH6-Fm-3m zpe_fu=1.13702 eV imag>50=0 max_imag=0.0 cm-1 max=1627.5 cm-1
+MLORDER_ZPE Mg2IrH5-Cc out of time
+MLORDER_ZPE Mg2IrH7-R-3m out of time
+MLORDER_ZPE Mg2IrH6-Amm2 out of time
+MLORDER_ZPE Mg2IrH7-Fm-3m out of time
+MLORDER_Z1 model=mace-mpa-0 grade=NOT GRADABLE dZPE_T=nan meV/atom
+MLORDER_DONE model=mace-mpa-0 C3=BLIND Z1=NOT GRADABLE total_s=25374

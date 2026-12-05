@@ -1,0 +1,31 @@
+2026-12-04T03:04:10Z START run-mlorder 0.1.1 tag=msim runtag=insp2 model=mattersim-5m pin=86e7132e08560b119ab5a9f038c0720efa2df5cc
+PIN_CODE OK AMENDMENT-HPIMD-0.6.md blob=7f2b69ca364306be94d578336d865eb8f7dacda5 size=7233
+PIN_CODE OK check_prereg.py blob=39f356b6605374d366926fc47c8b1556a426f03f size=1764
+PIN_CODE OK mlip_order.py blob=e82114fa1bb07addb254429663e2ba4df97983e8 size=10533
+PIN_CODE OK mlorder_core.py blob=17d5c5d67266d0b8d799ff3ab11d56fa710a6d19 size=11083
+PIN_CODE OK test_mlorder_core.py blob=d2fd895928f7fbb122bd28fcc61c469f0b81da95 size=4601
+2026-12-04T03:04:13Z uv: uv 0.13.10 (x86_64-unknown-linux-gnu)
+Using CPython 3.12.16
+Creating virtual environment at: /home/sheehan/mv2-hydride/venv2-msim
+Activate with: source /home/sheehan/mv2-hydride/venv2-msim/bin/activate
+ENV_CHECK OK torch=2.15.0+cpu torchvision=0.29.2+cpu torchaudio=2.11.1+cpu nms=[0, 2]
+PREREG_PUBLIC OK sha256=62905b66637375062a834f0f57c671364f0c0841de22944d6eb7ad69918697a3 latest_commit_touching_it=4fe1ffc76d9beab29a21f0ab8457e202e33e65b7 2026-12-03T00:46:17Z
+Ran 19 tests in 2.137s
+OK
+2026-12-04T03:07:36Z RUN mlip_order.py --model mattersim-5m --budget-s 25000
+MLORDER_START mlip_order 0.1.0 mlorder_core 0.1.0 model mattersim-5m versions {"ase": "3.30.0", "e3nn": "0.6.0", "mattersim": "1.2.5", "numpy": "2.5.4", "python": "3.12.16", "torch": "2.15.0+cpu", "torch_geometric": "2.8.1"}
+MLORDER_SP {"d7": 150.24032592773438, "dA": -69.81743706597223, "dT": 17.951329549153645}
+MLORDER_RELAX Mg2IrH6-Fm-3m E=-34.774986 eV steps=5 fmax=0.0008 stress=0.010 GPa conv=True IrH [6] -> [6]
+MLORDER_RELAX Mg2IrH6-Amm2 E=-68.317413 eV steps=56 fmax=0.0048 stress=0.048 GPa conv=True IrH [5, 6] -> [5, 6]
+MLORDER_RELAX Mg2IrH5-Cc E=-62.992851 eV steps=45 fmax=0.0049 stress=0.046 GPa conv=True IrH [5, 5] -> [5, 5]
+MLORDER_RELAX Mg2IrH7-R-3m E=-38.415970 eV steps=26 fmax=0.0005 stress=0.003 GPa conv=True IrH [6] -> [6]
+MLORDER_RELAX Mg2IrH7-Fm-3m E=-36.916462 eV steps=7 fmax=0.0007 stress=0.014 GPa conv=True IrH [6] -> [6]
+MLORDER_C3 model=mattersim-5m grade=BLIND dA=-68.48 dT=20.13 d7=149.95 (DFT dA=10.76 dT=60.66 d7=80.61)
+MLORDER_ZPE Mg2IrH6-Fm-3m zpe_fu=0.89798 eV imag>50=6 max_imag=287.0 cm-1 max=1481.0 cm-1
+MLORDER_ZPE Mg2IrH5-Cc out of time
+MLORDER_ZPE Mg2IrH7-R-3m out of time
+MLORDER_ZPE Mg2IrH6-Amm2 out of time
+MLORDER_ZPE Mg2IrH7-Fm-3m out of time
+MLORDER_Z1 model=mattersim-5m grade=NOT GRADABLE dZPE_T=nan meV/atom
+MLORDER_DONE model=mattersim-5m C3=BLIND Z1=NOT GRADABLE total_s=25319
+2026-12-04T10:10:04Z END rc=0 stage=run

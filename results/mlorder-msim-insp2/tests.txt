@@ -1,0 +1,24 @@
+test_dft_values_are_faithful (test_mlorder_core.GradeTests.test_dft_values_are_faithful) ... ok
+test_nan_is_not_gradable (test_mlorder_core.GradeTests.test_nan_is_not_gradable) ... ok
+test_unconverged_is_not_gradable (test_mlorder_core.GradeTests.test_unconverged_is_not_gradable) ... ok
+test_within_margin_is_blind (test_mlorder_core.GradeTests.test_within_margin_is_blind) ... ok
+test_wrong_tie_line_sign_is_blind (test_mlorder_core.GradeTests.test_wrong_tie_line_sign_is_blind) ... ok
+test_zpe_missing_is_not_gradable (test_mlorder_core.GradeTests.test_zpe_missing_is_not_gradable) ... ok
+test_zpe_no_rescue (test_mlorder_core.GradeTests.test_zpe_no_rescue) ... ok
+test_zpe_rescue (test_mlorder_core.GradeTests.test_zpe_rescue) ... ok
+test_zpe_too_many_imaginary_modes (test_mlorder_core.GradeTests.test_zpe_too_many_imaginary_modes) ... ok
+test_frozen_dft_numbers (test_mlorder_core.ReferenceTests.test_frozen_dft_numbers) ... ok
+test_per_fu_divides_by_ir (test_mlorder_core.ReferenceTests.test_per_fu_divides_by_ir) ... ok
+test_all_five_present (test_mlorder_core.StructureTests.test_all_five_present) ... ok
+test_amm2_has_one_broken_cluster (test_mlorder_core.StructureTests.test_amm2_has_one_broken_cluster) ... ok
+test_atom_count_matches_title (test_mlorder_core.StructureTests.test_atom_count_matches_title) ... ok
+test_compositions (test_mlorder_core.StructureTests.test_compositions) ... ok
+test_cubic_cells_hold_intact_irh6 (test_mlorder_core.StructureTests.test_cubic_cells_hold_intact_irh6) ... ok
+test_no_overlapping_atoms (test_mlorder_core.StructureTests.test_no_overlapping_atoms) ... ok
+test_pressures_near_zero (test_mlorder_core.StructureTests.test_pressures_near_zero) ... ok
+test_volume_matches_title (test_mlorder_core.StructureTests.test_volume_matches_title) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 2.137s
+
+OK
