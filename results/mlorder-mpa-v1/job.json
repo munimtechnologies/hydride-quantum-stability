@@ -1,0 +1,54 @@
+{
+ "source": "E:\\MV2-Pursuit\\work\\20261203T002122Z-science\\compete\\mlorder-mpa-v1\\job.json",
+ "normalized": {
+  "id": "e828a81359de",
+  "name": "mlorder-mpa-v1",
+  "job_path": "E:\\MV2-Pursuit\\work\\20261203T002122Z-science\\compete\\mlorder-mpa-v1\\job.json",
+  "run": "20261203T002122Z-science",
+  "field": "science",
+  "kind": "compete",
+  "workdir": "E:\\MV2-Pursuit\\work\\20261203T002122Z-science\\mlorder",
+  "image": "python:3.12",
+  "run_network": true,
+  "network": true,
+  "setup": [
+   {
+    "name": "setup-01-pip",
+    "cmd": "pip install -q --index-url https://download.pytorch.org/whl/cpu torch",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "setup-02-pip",
+    "cmd": "pip install -q mace-torch ase numpy",
+    "timeout_seconds": 0
+   }
+  ],
+  "run_steps": [
+   {
+    "name": "run-01-cd",
+    "cmd": "cd /work && python check_prereg.py > /out/prereg.txt 2>&1; rc=$?; cat /out/prereg.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-02-cd",
+    "cmd": "cd /work && python -m unittest -v test_mlorder_core > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tests.txt; fi; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-03-cd",
+    "cmd": "cd /work && sha256sum mlorder_core.py mlip_order.py test_mlorder_core.py check_prereg.py AMENDMENT-HPIMD-0.6.md | tee /out/sha256.txt",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-04-cd",
+    "cmd": "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python mlip_order.py --model mace-mpa-0 --out /out --budget-s 25000 > /out/run.txt 2>&1; rc=$?; grep -E '^MLORDER_' /out/run.txt; tail -n 30 /out/run.txt; exit $rc",
+    "timeout_seconds": 0
+   }
+  ],
+  "data_urls": [],
+  "data_key": "mlorder-mpa",
+  "cpu": 1,
+  "memory_gb": 3.0,
+  "timeout_minutes": 480.0
+ }
+}

@@ -1,0 +1,80 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "mlorder-mpa-v1",
+ "id": "e828a81359de",
+ "field": "science",
+ "run": "20261203T002122Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-04T19:41:25.526761+00:00",
+ "finished_at": "2026-12-05T02:54:45.892683+00:00",
+ "duration_seconds": 26000,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 3.0,
+  "timeout_minutes": 480.0
+ },
+ "peak_memory_gb": 2.39,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q --index-url https://download.pytorch.org/whl/cpu torch",
+   "exit": 0,
+   "seconds": 32
+  },
+  {
+   "step": "setup-02-pip",
+   "cmd": "pip install -q mace-torch ase numpy",
+   "exit": 0,
+   "seconds": 35
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python check_prereg.py > /out/prereg.txt 2>&1; rc=$?; cat /out/prereg.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python -m unittest -v test_mlorder_core > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tests.txt; fi; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && sha256sum mlorder_core.py mlip_order.py test_mlorder_core.py check_prereg.py AMENDMENT-HPIMD-0.6.md | tee /out/sha256.txt",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python mlip_order.py --model mace-mpa-0 --out /out --budget-s 25000 > /out/run.txt 2>&1; rc=$?; grep -E '^MLORDER_' /out/run.txt; tail -n 30 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 25039
+  }
+ ],
+ "out_files": [
+  "mlorder.json",
+  "prereg.txt",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt"
+ ],
+ "out_files_total": 5,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-04-cd stdout] .51330224493455, \"dT\": 24.0056961437863}\nMLORDER_RELAX Mg2IrH6-Fm-3m E=-34.850398 eV steps=2 fmax=0.0032 stress=0.063 GPa conv=True IrH [6] -> [6]\nMLORDER_RELAX Mg2IrH6-Amm2 E=-68.963526 eV steps=31 fmax=0.0047 stress=0.069 GPa conv=True IrH [5, 6] -> [5, 6]\nMLORDER_RELAX Mg2IrH5-Cc E=-63.352833 eV steps=30 fmax=0.0048 stress=0.046 GPa conv=True IrH [5, 5] -> [5, 5]\nMLORDER_RELAX Mg2IrH7-R-3m E=-38.503599 eV steps=16 fmax=0.0047 stress=0.060 GPa conv=True IrH [6] -> [6]\nMLORDER_RELAX Mg2IrH7-Fm-3m E=-37.374397 eV steps=7 fmax=0.0047 stress=0.053 GPa conv=True IrH [6] -> [6]\nMLORDER_C3 model=mace-mpa-0 grade=BLIND dA=-40.96 dT=26.62 d7=112.92 (DFT dA=10.76 dT=60.66 d7=80.61)\nMLORDER_ZPE Mg2IrH6-Fm-3m zpe_fu=1.13702 eV imag>50=0 max_imag=0.0 cm-1 max=1627.5 cm-1\nMLORDER_ZPE Mg2IrH5-Cc zpe_fu=1.04896 eV imag>50=0 max_imag=0.0 cm-1 max=1960.2 cm-1\nMLORDER_ZPE Mg2IrH7-R-3m zpe_fu=1.50023 eV imag>50=0 max_imag=0.0 cm-1 max=2087.8 cm-1\nMLORDER_ZPE Mg2IrH6-Amm2 zpe_fu=1.17867 eV imag>50=0 max_imag=0.0 cm-1 max=1884.4 cm-1\nMLORDER_ZPE Mg2IrH7-Fm-3m out of time\nMLORDER_Z1 model=mace-mpa-0 grade=NO RESCUE dZPE_T=-15.29 meV/atom\nMLORDER_DONE model=mace-mpa-0 C3=BLIND Z1=NO RESCUE total_s=25026\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261203T002122Z-science\\mlorder)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-mlorder-mpa, kept for later jobs)"
+ },
+ "note": ""
+}
