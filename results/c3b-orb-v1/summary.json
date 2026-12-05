@@ -1,0 +1,87 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "c3b-orb-v1",
+ "id": "f771ee99c823",
+ "field": "science",
+ "run": "20261205T003741Z-science",
+ "kind": "compete",
+ "status": "failed",
+ "reason": "run step exited 1",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-05T09:52:09.921365+00:00",
+ "finished_at": "2026-12-05T10:10:01.032686+00:00",
+ "duration_seconds": 1071,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 2.0,
+  "timeout_minutes": 180.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision torchaudio",
+   "exit": 0,
+   "seconds": 38
+  },
+  {
+   "step": "setup-02-pip",
+   "cmd": "pip install -q orb-models ase numpy",
+   "exit": 0,
+   "seconds": 44
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python pin_c3b.py > /out/pin_code.txt 2>&1; rc=$?; cat /out/pin_code.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python check_prereg_c3b.py > /out/prereg.txt 2>&1; rc=$?; cat /out/prereg.txt; exit $rc",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && python -m unittest -v test_mlorder_core test_mlip_c3b > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tests.txt; fi; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && sha256sum mlorder_core.py mlip_order.py test_mlorder_core.py mlip_c3b.py test_mlip_c3b.py pin_c3b.py check_prereg_c3b.py AMENDMENT-HPIMD-0.8.md | tee /out/sha256.txt && pip freeze > /out/freeze.txt",
+   "exit": 0,
+   "seconds": 3
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python mlip_c3b.py --model orb-v3-cons-inf-mpa --out /out > /out/run.txt 2>&1; rc=$?; grep -E '^MLC3B_' /out/run.txt; tail -n 30 /out/run.txt; exit $rc",
+   "exit": 1,
+   "seconds": 41
+  }
+ ],
+ "out_files": [
+  "freeze.txt",
+  "pin_code.txt",
+  "prereg.txt",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt"
+ ],
+ "out_files_total": 6,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-05-cd stdout] /usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.\n  warnings.warn(\nWarp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.\nWarp 1.20.0 initialized:\n   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)\n   Devices:\n     \"cpu\"      : \"CPU\"\n   Kernel cache:\n     /root/.cache/warp/1.20.0\nTraceback (most recent call last):\n  File \"/work/mlip_c3b.py\", line 165, in <module>\n    sys.exit(main())\n             ^^^^^^\n  File \"/work/mlip_c3b.py\", line 118, in main\n    calc, note = make_calc(args.model)\n                 ^^^^^^^^^^^^^^^^^^^^^\n  File \"/work/mlip_c3b.py\", line 75, in make_calc\n    from orb_models.forcefield.calculator import ORBCalculator\nModuleNotFoundError: No module named 'orb_models.forcefield.calculator'\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261205T003741Z-science\\c3b)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-c3b-orb, kept for later jobs)"
+ },
+ "note": ""
+}

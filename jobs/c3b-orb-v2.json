@@ -1,0 +1,23 @@
+{
+  "name": "c3b-orb-v2",
+  "kind": "compete",
+  "workdir": "E:/MV2-Pursuit/work/20261205T141715Z-science/c3borb",
+  "image": "python:3.12",
+  "setup": [
+    "pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision torchaudio",
+    "pip install -q orb-models==0.7.0 ase numpy"
+  ],
+  "run": [
+    "cd /work && python check_prereg_c3b1.py > /out/prereg.txt 2>&1; rc=$?; cat /out/prereg.txt; exit $rc",
+    "cd /work && python pin_c3b.py > /out/pin_code.txt 2>&1; rc=$?; cat /out/pin_code.txt; exit $rc",
+    "cd /work && python -m unittest -v test_mlorder_core test_mlip_c3b test_mlip_c3b_fix1 > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tests.txt; fi; exit $rc",
+    "cd /work && sha256sum mlorder_core.py mlip_order.py test_mlorder_core.py mlip_c3b.py test_mlip_c3b.py pin_c3b.py AMENDMENT-HPIMD-0.8.md NOTE-HPIMD-0.8.1.md mlip_c3b_fix1.py test_mlip_c3b_fix1.py check_prereg_c3b1.py | tee /out/sha256.txt && pip freeze > /out/freeze.txt",
+    "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python mlip_c3b_fix1.py --model orb-v3-cons-inf-mpa --out /out > /out/run.txt 2>&1; rc=$?; grep -E '^MLC3B_' /out/run.txt; tail -n 30 /out/run.txt; exit $rc"
+  ],
+  "network": true,
+  "data_urls": [],
+  "data_key": "c3b-orb",
+  "cpu": 1,
+  "memory_gb": 3,
+  "timeout_minutes": 360
+}

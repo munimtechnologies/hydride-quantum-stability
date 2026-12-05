@@ -1,0 +1,19 @@
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "CPU"
+   Kernel cache:
+     /root/.cache/warp/1.20.0
+Traceback (most recent call last):
+  File "/work/mlip_c3b.py", line 165, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/work/mlip_c3b.py", line 118, in main
+    calc, note = make_calc(args.model)
+                 ^^^^^^^^^^^^^^^^^^^^^
+  File "/work/mlip_c3b.py", line 75, in make_calc
+    from orb_models.forcefield.calculator import ORBCalculator
+ModuleNotFoundError: No module named 'orb_models.forcefield.calculator'
