@@ -1,0 +1,26 @@
+MLC3B_MODEL mace-mp-0b3-medium.model bytes=79472952 sha256=2f2be696351ac9e94fbe01cdfb6f017679acdbd2db7645209ef55fec9826b012
+/usr/local/lib/python3.12/site-packages/e3nn/o3/_wigner.py:10: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  _Jd, _W3j_flat, _W3j_indices = torch.load(os.path.join(os.path.dirname(__file__), 'constants.pt'))
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+cuequivariance or cuequivariance_torch is not available. Cuequivariance acceleration will be disabled.
+Using float64 for MACECalculator, which is slower but more accurate. Recommended for geometry optimization.
+/usr/local/lib/python3.12/site-packages/mace/calculators/mace.py:274: UserWarning: Environment variable TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD detected, since the`weights_only` argument was not explicitly passed to `torch.load`, forcing weights_only=False.
+  torch.load(f=model_path, map_location=device)
+/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+/usr/local/lib/python3.12/site-packages/torch/jit/_serialization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.
+  warnings.warn(
+MLC3B_START mlip_c3b 0.1.0 mlip_order 0.1.0 mlorder_core 0.1.0 model mace-mp-0b3 calc mace_mp(mace-mp-0b3-medium.model, float64) versions {"ase": "3.30.0", "e3nn": "0.4.4", "mace-torch": "0.3.17", "numpy": "2.5.4", "python": "3.12.15", "torch": "2.15.0+cpu", "torchaudio": "2.11.1+cpu", "torchvision": "0.29.2+cpu"}
+MLC3B_SP {"d7": 121.87616650598514, "dA": -124.0230171076888, "dT": -50.00830099822827}
+MLC3B_RELAX Mg2IrH6-Fm-3m E=-35.722496 eV steps=9 fmax=0.0007 stress=0.015 GPa conv=True IrH [6] -> [6]
+MLC3B_RELAX Mg2IrH6-Amm2 E=-69.644943 eV steps=71 fmax=0.0048 stress=0.094 GPa conv=True IrH [5, 6] -> [5, 6]
+MLC3B_RELAX Mg2IrH5-Cc E=-63.329454 eV steps=52 fmax=0.0027 stress=0.042 GPa conv=True IrH [5, 5] -> [5, 5]
+MLC3B_RELAX Mg2IrH7-R-3m E=-38.877243 eV steps=26 fmax=0.0009 stress=0.013 GPa conv=True IrH [6] -> [6]
+MLC3B_RELAX Mg2IrH7-Fm-3m E=-37.729844 eV steps=8 fmax=0.0011 stress=0.007 GPa conv=True IrH [6] -> [6]
+MLC3B_C3 model=mace-mp-0b3 grade=BLIND dA=-100.00 dT=-50.17 d7=114.74 (DFT dA=10.76 dT=60.66 d7=80.61)
+MLC3B_DONE model=mace-mp-0b3 C3=BLIND total_s=158

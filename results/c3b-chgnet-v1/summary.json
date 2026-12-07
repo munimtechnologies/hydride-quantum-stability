@@ -1,0 +1,88 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "c3b-chgnet-v1",
+ "id": "b42a22926430",
+ "field": "science",
+ "run": "20261205T003741Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-06T08:36:50.850034+00:00",
+ "finished_at": "2026-12-06T08:54:49.152388+00:00",
+ "duration_seconds": 1078,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 2.0,
+  "timeout_minutes": 180.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision torchaudio",
+   "exit": 0,
+   "seconds": 69
+  },
+  {
+   "step": "setup-02-pip",
+   "cmd": "pip install -q chgnet ase numpy",
+   "exit": 0,
+   "seconds": 75
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python pin_c3b.py > /out/pin_code.txt 2>&1; rc=$?; cat /out/pin_code.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python check_prereg_c3b.py > /out/prereg.txt 2>&1; rc=$?; cat /out/prereg.txt; exit $rc",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && python -m unittest -v test_mlorder_core test_mlip_c3b > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tests.txt; fi; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && sha256sum mlorder_core.py mlip_order.py test_mlorder_core.py mlip_c3b.py test_mlip_c3b.py pin_c3b.py check_prereg_c3b.py AMENDMENT-HPIMD-0.8.md | tee /out/sha256.txt && pip freeze > /out/freeze.txt",
+   "exit": 0,
+   "seconds": 3
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python mlip_c3b.py --model chgnet-0.3.0 --out /out > /out/run.txt 2>&1; rc=$?; grep -E '^MLC3B_' /out/run.txt; tail -n 30 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 143
+  }
+ ],
+ "out_files": [
+  "c3b.json",
+  "freeze.txt",
+  "pin_code.txt",
+  "prereg.txt",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt"
+ ],
+ "out_files_total": 7,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-05-cd stdout] torchvision\": \"0.29.2+cpu\"}\n/usr/local/lib/python3.12/site-packages/chgnet/model/model.py:898: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.\nConsider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)\n  volumes = torch.tensor(volumes, dtype=TORCH_DTYPE, device=atomic_numbers.device)\nMLC3B_SP {\"d7\": 122.60780334472656, \"dA\": -95.367431640625, \"dT\": -28.779771592881943}\nMLC3B_RELAX Mg2IrH6-Fm-3m E=-36.561760 eV steps=9 fmax=0.0034 stress=0.014 GPa conv=True IrH [6] -> [6]\nMLC3B_RELAX Mg2IrH6-Amm2 E=-72.391380 eV steps=180 fmax=0.0042 stress=0.042 GPa conv=True IrH [5, 6] -> [5, 7]\nMLC3B_RELAX Mg2IrH5-Cc E=-65.659897 eV steps=58 fmax=0.0030 stress=0.036 GPa conv=True IrH [5, 5] -> [5, 5]\nMLC3B_RELAX Mg2IrH7-R-3m E=-39.791470 eV steps=43 fmax=0.0047 stress=0.014 GPa conv=True IrH [6] -> [6]\nMLC3B_RELAX Mg2IrH7-Fm-3m E=-38.586147 eV steps=12 fmax=0.0042 stress=0.046 GPa conv=True IrH [6] -> [6]\nMLC3B_C3 model=chgnet-0.3.0 grade=BLIND dA=-40.67 dT=-27.89 d7=120.53 (DFT dA=10.76 dT=60.66 d7=80.61)\nMLC3B_DONE model=chgnet-0.3.0 C3=BLIND total_s=142\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261205T003741Z-science\\c3b)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-c3b-chgnet, kept for later jobs)"
+ },
+ "note": ""
+}

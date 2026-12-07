@@ -1,0 +1,30 @@
+test_dft_values_are_faithful (test_mlorder_core.GradeTests.test_dft_values_are_faithful) ... ok
+test_nan_is_not_gradable (test_mlorder_core.GradeTests.test_nan_is_not_gradable) ... ok
+test_unconverged_is_not_gradable (test_mlorder_core.GradeTests.test_unconverged_is_not_gradable) ... ok
+test_within_margin_is_blind (test_mlorder_core.GradeTests.test_within_margin_is_blind) ... ok
+test_wrong_tie_line_sign_is_blind (test_mlorder_core.GradeTests.test_wrong_tie_line_sign_is_blind) ... ok
+test_zpe_missing_is_not_gradable (test_mlorder_core.GradeTests.test_zpe_missing_is_not_gradable) ... ok
+test_zpe_no_rescue (test_mlorder_core.GradeTests.test_zpe_no_rescue) ... ok
+test_zpe_rescue (test_mlorder_core.GradeTests.test_zpe_rescue) ... ok
+test_zpe_too_many_imaginary_modes (test_mlorder_core.GradeTests.test_zpe_too_many_imaginary_modes) ... ok
+test_frozen_dft_numbers (test_mlorder_core.ReferenceTests.test_frozen_dft_numbers) ... ok
+test_per_fu_divides_by_ir (test_mlorder_core.ReferenceTests.test_per_fu_divides_by_ir) ... ok
+test_all_five_present (test_mlorder_core.StructureTests.test_all_five_present) ... ok
+test_amm2_has_one_broken_cluster (test_mlorder_core.StructureTests.test_amm2_has_one_broken_cluster) ... ok
+test_atom_count_matches_title (test_mlorder_core.StructureTests.test_atom_count_matches_title) ... ok
+test_compositions (test_mlorder_core.StructureTests.test_compositions) ... ok
+test_cubic_cells_hold_intact_irh6 (test_mlorder_core.StructureTests.test_cubic_cells_hold_intact_irh6) ... ok
+test_no_overlapping_atoms (test_mlorder_core.StructureTests.test_no_overlapping_atoms) ... ok
+test_pressures_near_zero (test_mlorder_core.StructureTests.test_pressures_near_zero) ... ok
+test_volume_matches_title (test_mlorder_core.StructureTests.test_volume_matches_title) ... ok
+test_exactly_the_three_preregistered_models (test_mlip_c3b.C3bTests.test_exactly_the_three_preregistered_models) ... ok
+test_frozen_core_is_the_c3_core (test_mlip_c3b.C3bTests.test_frozen_core_is_the_c3_core) ... ok
+test_grade_rule_examples (test_mlip_c3b.C3bTests.test_grade_rule_examples) ... ok
+test_mace_url_is_the_0b3_release (test_mlip_c3b.C3bTests.test_mace_url_is_the_0b3_release) ... ok
+test_no_gpl_or_noncommercial_package (test_mlip_c3b.C3bTests.test_no_gpl_or_noncommercial_package) ... ok
+test_unknown_model_refused (test_mlip_c3b.C3bTests.test_unknown_model_refused) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.119s
+
+OK

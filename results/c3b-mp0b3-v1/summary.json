@@ -1,0 +1,88 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "c3b-mp0b3-v1",
+ "id": "321a981c0215",
+ "field": "science",
+ "run": "20261205T003741Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-06T10:31:26.331095+00:00",
+ "finished_at": "2026-12-06T11:02:48.969576+00:00",
+ "duration_seconds": 1882,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 2.0,
+  "timeout_minutes": 180.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision torchaudio",
+   "exit": 0,
+   "seconds": 42
+  },
+  {
+   "step": "setup-02-pip",
+   "cmd": "pip install -q mace-torch ase numpy",
+   "exit": 0,
+   "seconds": 33
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python pin_c3b.py > /out/pin_code.txt 2>&1; rc=$?; cat /out/pin_code.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python check_prereg_c3b.py > /out/prereg.txt 2>&1; rc=$?; cat /out/prereg.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && python -m unittest -v test_mlorder_core test_mlip_c3b > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tests.txt; fi; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && sha256sum mlorder_core.py mlip_order.py test_mlorder_core.py mlip_c3b.py test_mlip_c3b.py pin_c3b.py check_prereg_c3b.py AMENDMENT-HPIMD-0.8.md | tee /out/sha256.txt && pip freeze > /out/freeze.txt",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python mlip_c3b.py --model mace-mp-0b3 --out /out > /out/run.txt 2>&1; rc=$?; grep -E '^MLC3B_' /out/run.txt; tail -n 30 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 159
+  }
+ ],
+ "out_files": [
+  "c3b.json",
+  "freeze.txt",
+  "pin_code.txt",
+  "prereg.txt",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt"
+ ],
+ "out_files_total": 7,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-05-cd stdout] lization.py:176: FutureWarning: `torch.jit.load` is deprecated. Please switch to `torch.export`.\n  warnings.warn(\nMLC3B_START mlip_c3b 0.1.0 mlip_order 0.1.0 mlorder_core 0.1.0 model mace-mp-0b3 calc mace_mp(mace-mp-0b3-medium.model, float64) versions {\"ase\": \"3.30.0\", \"e3nn\": \"0.4.4\", \"mace-torch\": \"0.3.17\", \"numpy\": \"2.5.4\", \"python\": \"3.12.15\", \"torch\": \"2.15.0+cpu\", \"torchaudio\": \"2.11.1+cpu\", \"torchvision\": \"0.29.2+cpu\"}\nMLC3B_SP {\"d7\": 121.87616650598514, \"dA\": -124.0230171076888, \"dT\": -50.00830099822827}\nMLC3B_RELAX Mg2IrH6-Fm-3m E=-35.722496 eV steps=9 fmax=0.0007 stress=0.015 GPa conv=True IrH [6] -> [6]\nMLC3B_RELAX Mg2IrH6-Amm2 E=-69.644943 eV steps=71 fmax=0.0048 stress=0.094 GPa conv=True IrH [5, 6] -> [5, 6]\nMLC3B_RELAX Mg2IrH5-Cc E=-63.329454 eV steps=52 fmax=0.0027 stress=0.042 GPa conv=True IrH [5, 5] -> [5, 5]\nMLC3B_RELAX Mg2IrH7-R-3m E=-38.877243 eV steps=26 fmax=0.0009 stress=0.013 GPa conv=True IrH [6] -> [6]\nMLC3B_RELAX Mg2IrH7-Fm-3m E=-37.729844 eV steps=8 fmax=0.0011 stress=0.007 GPa conv=True IrH [6] -> [6]\nMLC3B_C3 model=mace-mp-0b3 grade=BLIND dA=-100.00 dT=-50.17 d7=114.74 (DFT dA=10.76 dT=60.66 d7=80.61)\nMLC3B_DONE model=mace-mp-0b3 C3=BLIND total_s=158\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261205T003741Z-science\\c3b)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-c3b-mp0b3, kept for later jobs)"
+ },
+ "note": ""
+}

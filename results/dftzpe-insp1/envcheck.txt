@@ -1,0 +1,5 @@
+/home/sheehan/mv2-hydride/qe72/bin/pw.x
+  libopenblas       0.3.34        pthreads_hf13c14d_2     conda-forge
+  openmpi           4.1.6         hc5af2df_101            conda-forge
+  python            3.12.16       h5f976f7_0_cpython      conda-forge
+  qe                7.2           hac89879_4              conda-forge

@@ -1,0 +1,348 @@
+{
+ "R1": "NOT GRADABLE",
+ "Z2": "NOT GRADABLE",
+ "dT_qe_mev_per_atom": null,
+ "dZPE_T_mev_per_atom": null,
+ "dft_reference_mev_per_atom": {
+  "d7": 80.60999999997875,
+  "dA": 10.76111111110044,
+  "dT": 60.66111111108007
+ },
+ "dft_zpe": "0.1.1",
+ "dftzpe_core": "0.1.1",
+ "lanes": {
+  "Mg2IrH5-Cc": {
+   "energy": {
+    "energy_ev": null,
+    "energy_ry": null,
+    "job_done": false,
+    "pressure_kbar": null,
+    "qe_sym_ops": null,
+    "rc": "out of time"
+   },
+   "k_e": [
+    5,
+    5,
+    4
+   ],
+   "k_ph": [
+    3,
+    3,
+    2
+   ],
+   "n_fu": 2,
+   "nat": 16,
+   "orientation": {
+    "cellpar_check": [
+     4.74533,
+     4.74533,
+     6.38388,
+     90.00666,
+     90.00666,
+     94.37834
+    ],
+    "point_group_order": 2,
+    "pred_sym_ops": 2,
+    "pred_sym_ops_ase_orientation": 1,
+    "qe_sym_ops_relax": 2,
+    "rows_angstrom": [
+     [
+      3.2248312718283385,
+      -3.481180845221636,
+      0.0
+     ],
+     [
+      3.2248312718283385,
+      3.481180845221636,
+      0.0
+     ],
+     [
+      -0.0010919323520221507,
+      0.0,
+      6.383879906615078
+     ]
+    ]
+   },
+   "relax": {
+    "cellpar": [
+     3.739755559482844,
+     3.739755559482844,
+     4.889580797800404,
+     89.65555784380982,
+     89.65555784380982,
+     95.86156202912666
+    ],
+    "converged": false,
+    "final_pressure_kbar": 3181.13,
+    "ir_h_after": [
+     5,
+     5
+    ],
+    "ir_h_before": [
+     5,
+     5
+    ],
+    "job_done": false,
+    "rc": "out of time",
+    "volume_a3": 68.02427732290629
+   },
+   "scf_ph": {
+    "energy_ry": null,
+    "job_done": false,
+    "qe_sym_ops": null,
+    "rc": "out of time"
+   },
+   "status": "scf_ph failed"
+  },
+  "Mg2IrH6-Fm-3m": {
+   "energy": {
+    "energy_ev": -23362.680613433593,
+    "energy_ry": -1717.1253535,
+    "job_done": true,
+    "pressure_kbar": -12713.08,
+    "qe_sym_ops": 48,
+    "rc": 0
+   },
+   "k_e": [
+    10,
+    10,
+    10
+   ],
+   "k_ph": [
+    6,
+    6,
+    6
+   ],
+   "n_fu": 1,
+   "nat": 9,
+   "orientation": {
+    "cellpar_check": [
+     4.66608,
+     4.66608,
+     4.66608,
+     60.00000000000001,
+     60.00000000000001,
+     60.00000000000001
+    ],
+    "point_group_order": 48,
+    "pred_sym_ops": 48,
+    "pred_sym_ops_ase_orientation": 12,
+    "qe_sym_ops_relax": 48,
+    "rows_angstrom": [
+     [
+      0.0,
+      3.2994168095589256,
+      3.2994168095589256
+     ],
+     [
+      3.2994168095589256,
+      0.0,
+      3.2994168095589256
+     ],
+     [
+      3.2994168095589256,
+      3.2994168095589256,
+      0.0
+     ]
+    ]
+   },
+   "ph": {
+    "job_done": false,
+    "rc": "out of time"
+   },
+   "relax": {
+    "cellpar": [
+     3.6171666840870342,
+     3.6171666840870342,
+     3.6171666840870342,
+     60.00000000000001,
+     60.00000000000001,
+     60.00000000000001
+    ],
+    "converged": false,
+    "final_pressure_kbar": 26.69,
+    "ir_h_after": [
+     6
+    ],
+    "ir_h_before": [
+     6
+    ],
+    "job_done": true,
+    "rc": 3,
+    "volume_a3": 33.46497990252936
+   },
+   "scf_ph": {
+    "energy_ry": -1717.10624267,
+    "job_done": true,
+    "qe_sym_ops": 48,
+    "rc": 0
+   },
+   "status": "out of time"
+  },
+  "Mg2IrH7-R-3m": {
+   "energy": {
+    "energy_ev": null,
+    "energy_ry": null,
+    "job_done": false,
+    "pressure_kbar": null,
+    "qe_sym_ops": null,
+    "rc": "out of time"
+   },
+   "k_e": [
+    7,
+    7,
+    7
+   ],
+   "k_ph": [
+    4,
+    4,
+    4
+   ],
+   "n_fu": 1,
+   "nat": 10,
+   "orientation": {
+    "cellpar_check": [
+     6.143789999999999,
+     6.143789999999999,
+     6.143789999999999,
+     43.72909,
+     43.72909000000001,
+     43.72909
+    ],
+    "point_group_order": 12,
+    "pred_sym_ops": 12,
+    "pred_sym_ops_ase_orientation": 2,
+    "qe_sym_ops_relax": 12,
+    "rows_angstrom": [
+     [
+      2.288030706454745,
+      -1.3209951442857764,
+      5.546714602284275
+     ],
+     [
+      0.0,
+      2.6419902885715527,
+      5.546714602284275
+     ],
+     [
+      -2.288030706454745,
+      -1.3209951442857764,
+      5.546714602284275
+     ]
+    ]
+   },
+   "relax": {
+    "cellpar": [
+     4.875018876388522,
+     4.875018876620241,
+     4.875018876388522,
+     42.835405548152465,
+     42.83540553720394,
+     42.835405548152465
+    ],
+    "converged": false,
+    "final_pressure_kbar": -1487.39,
+    "ir_h_after": [
+     6
+    ],
+    "ir_h_before": [
+     6
+    ],
+    "job_done": false,
+    "rc": "out of time",
+    "volume_a3": 48.52739203428123
+   },
+   "scf_ph": {
+    "energy_ry": null,
+    "job_done": false,
+    "qe_sym_ops": null,
+    "rc": "out of time"
+   },
+   "status": "scf_ph failed"
+  }
+ },
+ "launch": {
+  "prefix": [],
+  "tried": [
+   {
+    "done": true,
+    "prefix": [],
+    "rc": 0,
+    "tail": "    :      0.46s CPU      1.11s WALL (       6 calls)\n     mix_rho      :      0.02s CPU      0.03s WALL (       5 calls)\n\n     Called by c_bands:\n     init_us_2    :      0.01s CPU      0.04s WALL (      11 calls)\n     init_us_2:cp :      0.01s CPU      0.03s WALL (      11 calls)\n     regterg      :      0.04s CPU      0.09s WALL (       5 calls)\n\n     Called by *egterg:\n     rdiaghg      :      0.00s CPU      0.00s WALL (      13 calls)\n     h_psi        :      0.33s CPU      0.77s WALL (      14 calls)\n     g_psi        :      0.00s CPU      0.00s WALL (       8 calls)\n\n     Called by h_psi:\n     h_psi:calbec :      0.00s CPU      0.00s WALL (      14 calls)\n     vloc_psi     :      0.33s CPU      0.77s WALL (      14 calls)\n     add_vuspsi   :      0.00s CPU      0.00s WALL (      14 calls)\n\n     General routines\n     calbec       :      0.00s CPU      0.00s WALL (      14 calls)\n     fft          :      0.53s CPU      0.99s WALL (      47 calls)\n     ffts         :      0.01s CPU      0.01s WALL (       5 calls)\n     fftw         :      0.32s CPU      0.75s WALL (      33 calls)\n\n     Parallel routines\n\n     PWSCF        :      1.67s CPU      3.54s WALL\n\n\n   This run was terminated on:  22: 7:31   3Dec2026            \n\n=------------------------------------------------------------------------------=\n   JOB DONE.\n=------------------------------------------------------------------------------=\nNote: The following floating-point exceptions are signalling: IEEE_INVALID_FLAG\n"
+   }
+  ]
+ },
+ "mlorder_core": "0.1.0",
+ "pseudo": {
+  "bytes": 5201271,
+  "files": {
+   "H": {
+    "bytes": 109981,
+    "member": "H.upf",
+    "sha256": "f3465000fc1a7b4c3125850d055e4d064ebdc23dda38fc09262774f77bc3ca69",
+    "z_valence": 1.0
+   },
+   "Ir": {
+    "bytes": 269854,
+    "member": "Ir.upf",
+    "sha256": "38ea35897c42af2605103ceefc94aec8b3c32c4c0a5548c78056d00d5ffcec40",
+    "z_valence": 17.0
+   },
+   "Mg": {
+    "bytes": 207483,
+    "member": "Mg.upf",
+    "sha256": "c2fe6c132ae3b2cdbe2732958666644b6e0c69c094c7e5d5dac1910d64b1eabf",
+    "z_valence": 10.0
+   }
+  },
+  "sha256": "6e6af9f7ba82d95f8381760780c056b07bdedf7d4c33c1857c97613399ae3c55",
+  "url": "https://www.pseudo-dojo.org/pseudos/nc-sr-04_pbesol_standard_upf.tgz"
+ },
+ "qe_package": "",
+ "settings": {
+  "cell_orientation": "dftzpe_core.qe_cell (NOTE-HPIMD-0.7.1)",
+  "degauss_ry": 0.02,
+  "ecutrho_ry": 352.0,
+  "ecutwfc_ry": 88.0,
+  "forc_conv_thr": "1.0d-4",
+  "functional": "PBEsol (from the pseudopotentials)",
+  "k_e": {
+   "Mg2IrH5-Cc": [
+    5,
+    5,
+    4
+   ],
+   "Mg2IrH6-Fm-3m": [
+    10,
+    10,
+    10
+   ],
+   "Mg2IrH7-R-3m": [
+    7,
+    7,
+    7
+   ]
+  },
+  "k_ph": {
+   "Mg2IrH5-Cc": [
+    3,
+    3,
+    2
+   ],
+   "Mg2IrH6-Fm-3m": [
+    6,
+    6,
+    6
+   ],
+   "Mg2IrH7-R-3m": [
+    4,
+    4,
+    4
+   ]
+  },
+  "press_conv_thr_kbar": 0.2,
+  "smearing": "mv",
+  "tr2_ph": "1.0d-14"
+ },
+ "total_s": 100001.00464391708
+}

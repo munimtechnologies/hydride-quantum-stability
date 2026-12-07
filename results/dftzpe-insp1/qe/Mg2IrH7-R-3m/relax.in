@@ -1,0 +1,54 @@
+&control
+  calculation = 'vc-relax'
+  prefix = 'rx'
+  outdir = './tmp'
+  pseudo_dir = './pseudo'
+  tprnfor = .true.
+  tstress = .true.
+  forc_conv_thr = 1.0d-4
+  etot_conv_thr = 1.0d-6
+  nstep = 150
+/
+&system
+  ibrav = 0
+  nat = 10
+  ntyp = 3
+  ecutwfc = 88.0
+  ecutrho = 352.0
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.020
+/
+&electrons
+  conv_thr = 1.0d-9
+  mixing_beta = 0.4
+/
+&ions
+  ion_dynamics = 'bfgs'
+/
+&cell
+  cell_dynamics = 'bfgs'
+  press = 0.0
+  press_conv_thr = 0.2
+/
+ATOMIC_SPECIES
+H 1.0080 H.upf
+Mg 24.3050 Mg.upf
+Ir 192.2170 Ir.upf
+CELL_PARAMETERS angstrom
+  2.2880307065 -1.3209951443 5.5467146023
+  0.0000000000 2.6419902886 5.5467146023
+  -2.2880307065 -1.3209951443 5.5467146023
+ATOMIC_POSITIONS crystal
+H 0.1026868855 0.1026868855 0.6090901528
+H 0.5000000000 0.5000000000 0.5000000000
+H 0.8973131145 0.8973131145 0.3909098472
+H 0.1026868855 0.6090901528 0.1026868855
+H 0.8973131145 0.3909098472 0.8973131145
+H 0.6090901528 0.1026868855 0.1026868855
+H 0.3909098472 0.8973131145 0.8973131145
+Mg 0.3923887699 0.3923887699 0.3923887699
+Mg 0.6076112301 0.6076112301 0.6076112301
+Ir -0.0000000000 -0.0000000000 0.0000000000
+K_POINTS automatic
+4 4 4 0 0 0

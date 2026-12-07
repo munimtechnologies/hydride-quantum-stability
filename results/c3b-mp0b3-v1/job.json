@@ -1,0 +1,60 @@
+{
+ "source": "E:\\MV2-Pursuit\\work\\20261205T003741Z-science\\compete\\c3b-mp0b3\\job.json",
+ "normalized": {
+  "id": "321a981c0215",
+  "name": "c3b-mp0b3-v1",
+  "job_path": "E:\\MV2-Pursuit\\work\\20261205T003741Z-science\\compete\\c3b-mp0b3\\job.json",
+  "run": "20261205T003741Z-science",
+  "field": "science",
+  "kind": "compete",
+  "workdir": "E:\\MV2-Pursuit\\work\\20261205T003741Z-science\\c3b",
+  "image": "python:3.12",
+  "run_network": true,
+  "network": true,
+  "setup": [
+   {
+    "name": "setup-01-pip",
+    "cmd": "pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision torchaudio",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "setup-02-pip",
+    "cmd": "pip install -q mace-torch ase numpy",
+    "timeout_seconds": 0
+   }
+  ],
+  "run_steps": [
+   {
+    "name": "run-01-cd",
+    "cmd": "cd /work && python pin_c3b.py > /out/pin_code.txt 2>&1; rc=$?; cat /out/pin_code.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-02-cd",
+    "cmd": "cd /work && python check_prereg_c3b.py > /out/prereg.txt 2>&1; rc=$?; cat /out/prereg.txt; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-03-cd",
+    "cmd": "cd /work && python -m unittest -v test_mlorder_core test_mlip_c3b > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tests.txt; fi; exit $rc",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-04-cd",
+    "cmd": "cd /work && sha256sum mlorder_core.py mlip_order.py test_mlorder_core.py mlip_c3b.py test_mlip_c3b.py pin_c3b.py check_prereg_c3b.py AMENDMENT-HPIMD-0.8.md | tee /out/sha256.txt && pip freeze > /out/freeze.txt",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-05-cd",
+    "cmd": "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python mlip_c3b.py --model mace-mp-0b3 --out /out > /out/run.txt 2>&1; rc=$?; grep -E '^MLC3B_' /out/run.txt; tail -n 30 /out/run.txt; exit $rc",
+    "timeout_seconds": 0
+   }
+  ],
+  "data_urls": [],
+  "data_key": "c3b-mp0b3",
+  "cpu": 1,
+  "memory_gb": 2.0,
+  "timeout_minutes": 180.0,
+  "host_choice": "any"
+ }
+}

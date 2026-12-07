@@ -1,0 +1,30 @@
+test_r1 (test_dftzpe_core.GradeTests.test_r1) ... ok
+test_smoke_input (test_dftzpe_core.GradeTests.test_smoke_input) ... ok
+test_z2 (test_dftzpe_core.GradeTests.test_z2) ... ok
+test_bad_calc_refused (test_dftzpe_core.InputTests.test_bad_calc_refused) ... ok
+test_meshes_cover_structures (test_dftzpe_core.InputTests.test_meshes_cover_structures) ... ok
+test_ph_input_gamma (test_dftzpe_core.InputTests.test_ph_input_gamma) ... ok
+test_scf_input_has_no_ions_or_cell (test_dftzpe_core.InputTests.test_scf_input_has_no_ions_or_cell) ... ok
+test_vc_relax_input (test_dftzpe_core.InputTests.test_vc_relax_input) ... ok
+test_fallback_for_other_cells (test_dftzpe_core.OrientationTests.test_fallback_for_other_cells) ... ok
+test_full_point_group_visible (test_dftzpe_core.OrientationTests.test_full_point_group_visible) ... ok
+test_inv3 (test_dftzpe_core.OrientationTests.test_inv3) ... ok
+test_metric_volume_handedness_kept (test_dftzpe_core.OrientationTests.test_metric_volume_handedness_kept) ... ok
+test_patterns_used_not_fallback (test_dftzpe_core.OrientationTests.test_patterns_used_not_fallback) ... ok
+test_qe_sym_ops_parse (test_dftzpe_core.OrientationTests.test_qe_sym_ops_parse) ... ok
+test_trial_ops (test_dftzpe_core.OrientationTests.test_trial_ops) ... ok
+test_cellpar_roundtrip (test_dftzpe_core.ParseTests.test_cellpar_roundtrip) ... ok
+test_energy_pressure_flags (test_dftzpe_core.ParseTests.test_energy_pressure_flags) ... ok
+test_last_structure_alat (test_dftzpe_core.ParseTests.test_last_structure_alat) ... ok
+test_last_structure_angstrom (test_dftzpe_core.ParseTests.test_last_structure_angstrom) ... ok
+test_wrong_atom_count_raises (test_dftzpe_core.ParseTests.test_wrong_atom_count_raises) ... ok
+test_imaginary_counted_and_dropped (test_dftzpe_core.ZpeTests.test_imaginary_counted_and_dropped) ... ok
+test_mev_per_atom_equals_mean_h_shift (test_dftzpe_core.ZpeTests.test_mev_per_atom_equals_mean_h_shift) ... ok
+test_parse_and_zpe (test_dftzpe_core.ZpeTests.test_parse_and_zpe) ... ok
+test_per_formula_unit (test_dftzpe_core.ZpeTests.test_per_formula_unit) ... ok
+test_wrong_mode_count_raises (test_dftzpe_core.ZpeTests.test_wrong_mode_count_raises) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 1.341s
+
+OK

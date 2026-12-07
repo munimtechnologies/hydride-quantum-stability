@@ -1,0 +1,8 @@
+Fri Dec  4 03:04:11 AM UTC 2026
+Linux Inspiron 7.0.0-44-generic #44-Ubuntu SMP PREEMPT_DYNAMIC Fri Nov  6 02:38:04 UTC 2026 x86_64 GNU/Linux
+4
+model name	: Intel(R) Core(TM) i5-2430M CPU @ 2.40GHz
+               total        used        free      shared  buff/cache   available
+Mem:           15882        4001        4676         322        7856       11881
+Swap:          12036        1642       10394
+/dev/sda1       916G  215G  655G  25% /

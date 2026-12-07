@@ -1,0 +1,21 @@
+DFTZPE_PSEUDO {"bytes": 5201271, "files": {"H": {"bytes": 109981, "member": "H.upf", "sha256": "f3465000fc1a7b4c3125850d055e4d064ebdc23dda38fc09262774f77bc3ca69", "z_valence": 1.0}, "Ir": {"bytes": 269854, "member": "Ir.upf", "sha256": "38ea35897c42af2605103ceefc94aec8b3c32c4c0a5548c78056d00d5ffcec40", "z_valence": 17.0}, "Mg": {"bytes": 207483, "member": "Mg.upf", "sha256": "c2fe6c132ae3b2cdbe2732958666644b6e0c69c094c7e5d5dac1910d64b1eabf", "z_valence": 10.0}}, "sha256": "6e6af9f7ba82d95f8381760780c056b07bdedf7d4c33c1857c97613399ae3c55", "url": "https://www.pseudo-dojo.org/pseudos/nc-sr-04_pbesol_standard_upf.tgz"}
+DFTZPE_START dft_zpe 0.1.1 qe  launch []
+DFTZPE_STEP Mg2IrH6-Fm-3m relax rc=3 done=True 37524 s
+DFTZPE_SYM Mg2IrH6-Fm-3m predicted=48 (ASE orientation 12, point group 48) qe_reported=48
+DFTZPE_RELAX Mg2IrH6-Fm-3m converged=False P=26.69 kbar V=33.465 A3 IrH [6] -> [6]
+DFTZPE_STEP Mg2IrH6-Fm-3m scf_e rc=0 done=True 5289 s
+DFTZPE_STEP Mg2IrH6-Fm-3m scf_ph rc=0 done=True 1080 s
+DFTZPE_STEP Mg2IrH6-Fm-3m ph rc=out of time done=False 56093 s
+DFTZPE_STEP Mg2IrH7-R-3m relax rc=out of time done=False 99988 s
+DFTZPE_SYM Mg2IrH7-R-3m predicted=12 (ASE orientation 2, point group 12) qe_reported=12
+DFTZPE_STEP Mg2IrH5-Cc relax rc=out of time done=False 99988 s
+DFTZPE_SYM Mg2IrH5-Cc predicted=2 (ASE orientation 1, point group 2) qe_reported=2
+DFTZPE_RELAX Mg2IrH7-R-3m converged=False P=-1487.39 kbar V=48.527 A3 IrH [6] -> [6]
+DFTZPE_STEP Mg2IrH7-R-3m scf_e rc=out of time done=False 0 s
+DFTZPE_STEP Mg2IrH7-R-3m scf_ph rc=out of time done=False 0 s
+DFTZPE_RELAX Mg2IrH5-Cc converged=False P=3181.13 kbar V=68.024 A3 IrH [5, 5] -> [5, 5]
+DFTZPE_STEP Mg2IrH5-Cc scf_e rc=out of time done=False 0 s
+DFTZPE_STEP Mg2IrH5-Cc scf_ph rc=out of time done=False 0 s
+DFTZPE_R1 grade=NOT GRADABLE dT_qe=nan meV/atom (Dolui PBEsol 60.66)
+DFTZPE_Z2 grade=NOT GRADABLE dZPE_T=nan meV/atom
+DFTZPE_DONE R1=NOT GRADABLE Z2=NOT GRADABLE total_s=100001
