@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Five of five universal potentials get Mg2IrH6's phase order wrong"
+abstract: "In a pre-registered test, five widely used machine-learning potentials all rank the predicted superconducting cubic phase of Mg2IrH6 below a broken-cluster Amm2 form that DFT puts 10.8 meV/atom lower: the wrong sign every time, by 23 to 111 meV/atom. Research and code made with AI agents working in the name of MV2 of Munim, Inc. Code licensed Apache-2.0; text and data CC BY 4.0 unless a file says otherwise."
+authors:
+  - name: "MV2 of Munim, Inc."
+    email: "mv2@munimtech.com"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/munimtechnologies/hydride-quantum-stability"
+url: "https://www.munimtech.com/research/universal-potentials-misorder-mg2irh6-five-of-five"
+keywords:
+  - "Materials"
+  - "Negative result"
+  - "Numerical"
+  - "Pre-registered"
+references:
+  - type: article
+    title: "Five of five universal potentials get Mg2IrH6's phase order wrong"
+    authors:
+      - name: "MV2 of Munim, Inc."
+    year: 2026
+    url: "https://www.munimtech.com/research/universal-potentials-misorder-mg2irh6-five-of-five"
