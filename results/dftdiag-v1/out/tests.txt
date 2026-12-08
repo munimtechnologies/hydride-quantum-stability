@@ -1,0 +1,13 @@
+test_p_fd (test_dftdiag.Numbers.test_p_fd) ... ok
+test_parabola (test_dftdiag.Numbers.test_parabola) ... ok
+test_plan_order_and_summary (test_dftdiag.Numbers.test_plan_order_and_summary) ... ok
+test_parse (test_dftdiag.Parsing.test_parse) ... ok
+test_upf_header (test_dftdiag.Parsing.test_upf_header) ... ok
+test_fcc_hcp (test_dftdiag.Structures.test_fcc_hcp) ... ok
+test_input (test_dftdiag.Structures.test_input) ... ok
+test_mg2irh6_volume_and_ir_h (test_dftdiag.Structures.test_mg2irh6_volume_and_ir_h) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.004s
+
+OK

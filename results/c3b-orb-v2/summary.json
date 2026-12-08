@@ -1,0 +1,88 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "c3b-orb-v2",
+ "id": "fd2328638801",
+ "field": "science",
+ "run": "20261205T141715Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-07T23:10:21.584771+00:00",
+ "finished_at": "2026-12-07T23:23:57.102054+00:00",
+ "duration_seconds": 815,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 3.0,
+  "timeout_minutes": 360.0
+ },
+ "peak_memory_gb": 0.84,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision torchaudio",
+   "exit": 0,
+   "seconds": 52
+  },
+  {
+   "step": "setup-02-pip",
+   "cmd": "pip install -q orb-models==0.7.0 ase numpy",
+   "exit": 0,
+   "seconds": 51
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python check_prereg_c3b1.py > /out/prereg.txt 2>&1; rc=$?; cat /out/prereg.txt; exit $rc",
+   "exit": 0,
+   "seconds": 3
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python pin_c3b.py > /out/pin_code.txt 2>&1; rc=$?; cat /out/pin_code.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && python -m unittest -v test_mlorder_core test_mlip_c3b test_mlip_c3b_fix1 > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tests.txt; fi; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && sha256sum mlorder_core.py mlip_order.py test_mlorder_core.py mlip_c3b.py test_mlip_c3b.py pin_c3b.py AMENDMENT-HPIMD-0.8.md NOTE-HPIMD-0.8.1.md mlip_c3b_fix1.py test_mlip_c3b_fix1.py check_prereg_c3b1.py | tee /out/sha256.txt && pip freeze > /out/freeze.txt",
+   "exit": 0,
+   "seconds": 4
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python mlip_c3b_fix1.py --model orb-v3-cons-inf-mpa --out /out > /out/run.txt 2>&1; rc=$?; grep -E '^MLC3B_' /out/run.txt; tail -n 30 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 298
+  }
+ ],
+ "out_files": [
+  "c3b.json",
+  "freeze.txt",
+  "pin_code.txt",
+  "prereg.txt",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt"
+ ],
+ "out_files_total": 7,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-05-cd stdout] dels.forcefield.inference.calculator (fix1 0.1.1) versions {\"ase\": \"3.30.0\", \"numpy\": \"2.5.4\", \"orb-models\": \"0.7.0\", \"python\": \"3.12.15\", \"torch\": \"2.15.0+cpu\", \"torchaudio\": \"2.11.1+cpu\", \"torchvision\": \"0.29.2+cpu\"}\nModule nvalchemiops.neighbors.neighbor_utils 76ba775 load on device 'cpu' took 3966.54 ms  (compiled)\nModule nvalchemiops.neighbors.naive 315579a load on device 'cpu' took 1218.00 ms  (compiled)\nMLC3B_SP {\"d7\": 158.06809788417766, \"dA\": -14.127135837671606, \"dT\": 75.85497951349869}\nMLC3B_RELAX Mg2IrH6-Fm-3m E=-34.561095 eV steps=13 fmax=0.0043 stress=0.026 GPa conv=True IrH [6] -> [6]\nMLC3B_RELAX Mg2IrH6-Amm2 E=-68.902085 eV steps=35 fmax=0.0033 stress=0.065 GPa conv=True IrH [5, 6] -> [5, 6]\nMLC3B_RELAX Mg2IrH5-Cc E=-63.522641 eV steps=35 fmax=0.0046 stress=0.017 GPa conv=True IrH [5, 5] -> [5, 5]\nMLC3B_RELAX Mg2IrH7-R-3m E=-38.737175 eV steps=18 fmax=0.0038 stress=0.054 GPa conv=True IrH [6] -> [6]\nMLC3B_RELAX Mg2IrH7-Fm-3m E=-37.163299 eV steps=13 fmax=0.0037 stress=0.007 GPa conv=True IrH [6] -> [6]\nMLC3B_C3 model=orb-v3-cons-inf-mpa grade=BLIND dA=-12.23 dT=76.46 d7=157.39 (DFT dA=10.76 dT=60.66 d7=80.61)\nMLC3B_DONE model=orb-v3-cons-inf-mpa C3=BLIND total_s=295\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261205T141715Z-science\\c3borb)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-c3b-orb, kept for later jobs)"
+ },
+ "note": ""
+}

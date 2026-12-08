@@ -1,0 +1,122 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "dftdiag-v1",
+ "id": "cb2899dd0d60",
+ "field": "science",
+ "run": "20261207T075041Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "dell",
+ "image": "python:3.12",
+ "started_at": "2026-12-07T12:03:06.589670+00:00",
+ "finished_at": "2026-12-07T13:11:16.533826+00:00",
+ "duration_seconds": 4089,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.5,
+  "timeout_minutes": 660.0
+ },
+ "peak_memory_gb": 0.34,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-apt-get",
+   "cmd": "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends quantum-espresso > /tmp/apt.log 2>&1; rc=$?; tail -n 5 /tmp/apt.log; which pw.x; exit $rc",
+   "exit": 0,
+   "seconds": 330
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && python -m unittest -v test_dftdiag > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tests.txt; fi; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && sha256sum dftdiag.py test_dftdiag.py NOTE-HPIMD-0.8.2.md | tee /out/sha256.txt; (dpkg -s quantum-espresso | grep -E '^Version'; which pw.x) > /out/versions.txt 2>&1; cat /out/versions.txt",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && python dftdiag.py prep --out /out > /out/prep.txt 2>&1; rc=$?; cat /out/prep.txt | cut -c1-600; exit $rc",
+   "exit": 0,
+   "seconds": 31
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 OMPI_MCA_btl_vader_single_copy_mechanism=none && python dftdiag.py run --out /out --budget-s 34000 > /out/run.txt 2>&1; rc=$?; grep -E '^DIAG_' /out/run.txt | cut -c1-500; tail -n 5 /out/run.txt; exit $rc",
+   "exit": 0,
+   "seconds": 3042
+  }
+ ],
+ "out_files": [
+  "diag.json",
+  "diag.txt",
+  "prep.txt",
+  "pseudo/H.upf",
+  "pseudo/Ir.upf",
+  "pseudo/Mg.upf",
+  "pseudo_info.json",
+  "qe/A_v1.00_e120/scf.in",
+  "qe/A_v1.00_e120/scf.out",
+  "qe/A_v1.00_e160/scf.in",
+  "qe/A_v1.00_e160/scf.out",
+  "qe/A_v1.00_e200/scf.in",
+  "qe/A_v1.00_e200/scf.out",
+  "qe/A_v1.00_e60/scf.in",
+  "qe/A_v1.00_e60/scf.out",
+  "qe/A_v1.00_e88/scf.in",
+  "qe/A_v1.00_e88/scf.out",
+  "qe/B_v0.94_e160/scf.in",
+  "qe/B_v0.94_e160/scf.out",
+  "qe/B_v0.94_e88/scf.in",
+  "qe/B_v0.94_e88/scf.out",
+  "qe/B_v1.06_e160/scf.in",
+  "qe/B_v1.06_e160/scf.out",
+  "qe/B_v1.06_e88/scf.in",
+  "qe/B_v1.06_e88/scf.out",
+  "qe/C_a3.70_e160/scf.in",
+  "qe/C_a3.70_e160/scf.out",
+  "qe/C_a3.70_e88/scf.in",
+  "qe/C_a3.70_e88/scf.out",
+  "qe/C_a3.80_e160/scf.in",
+  "qe/C_a3.80_e160/scf.out",
+  "qe/C_a3.80_e88/scf.in",
+  "qe/C_a3.80_e88/scf.out",
+  "qe/C_a3.90_e160/scf.in",
+  "qe/C_a3.90_e160/scf.out",
+  "qe/C_a3.90_e88/scf.in",
+  "qe/C_a3.90_e88/scf.out",
+  "qe/D_a3.10_e160/scf.in",
+  "qe/D_a3.10_e160/scf.out",
+  "qe/D_a3.10_e88/scf.in",
+  "qe/D_a3.10_e88/scf.out",
+  "qe/D_a3.19_e160/scf.in",
+  "qe/D_a3.19_e160/scf.out",
+  "qe/D_a3.19_e88/scf.in",
+  "qe/D_a3.19_e88/scf.out",
+  "qe/D_a3.28_e160/scf.in",
+  "qe/D_a3.28_e160/scf.out",
+  "qe/D_a3.28_e88/scf.in",
+  "qe/D_a3.28_e88/scf.out",
+  "run.txt",
+  "sha256.txt",
+  "tests.txt",
+  "versions.txt"
+ ],
+ "out_files_total": 53,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-04-cd stdout] 237.21989081 Ry P=32.91 kbar V=41.899 s=115 npw=11489\nDIAG_RUN D_a3.19_e160 rc=0 conv=True E=-237.22222443 Ry P=-3.44 kbar V=45.655 s=139 npw=12431\nDIAG_RUN D_a3.28_e160 rc=0 conv=True E=-237.2191409 Ry P=-28.63 kbar V=49.629 s=150 npw=13393\nDIAG_A ref_ecut=200 dE_meV_per_atom={\"60\": 35666.01, \"88\": 10912.01, \"120\": 5973.36, \"160\": 393.79, \"200\": 0.0} P_kbar={\"60\": -172.87, \"88\": -7136.29, \"120\": -4001.48, \"160\": 25.66, \"200\": -133.63}\nDIAG_B V0=71.836 A3 P_fd_kbar={\"88\": -5.1, \"160\": 52.6} P_stress_kbar_at_V0={\"88\": -7136.29, \"160\": 25.66}\nDIAG_C fcc Ir ecut=88 a0=3.8313 (reference value used for the check: 3.84 A)\nDIAG_C fcc Ir ecut=160 a0=3.8577 (reference value used for the check: 3.84 A)\nDIAG_D hcp Mg ecut=88 a0=3.1837 (reference value used for the check: 3.19 A)\nDIAG_D hcp Mg ecut=160 a0=3.1838 (reference value used for the check: 3.19 A)\nDIAG_DONE s=3041\nDIAG_C fcc Ir ecut=88 a0=3.8313 (reference value used for the check: 3.84 A)\nDIAG_C fcc Ir ecut=160 a0=3.8577 (reference value used for the check: 3.84 A)\nDIAG_D hcp Mg ecut=88 a0=3.1837 (reference value used for the check: 3.19 A)\nDIAG_D hcp Mg ecut=160 a0=3.1838 (reference value used for the check: 3.19 A)\nDIAG_DONE s=3041\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261207T075041Z-science\\dftdiag)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-dftdiag, kept for later jobs)"
+ },
+ "note": ""
+}

@@ -1,0 +1,6 @@
+DIAG_A ref_ecut=200 dE_meV_per_atom={"60": 35666.01, "88": 10912.01, "120": 5973.36, "160": 393.79, "200": 0.0} P_kbar={"60": -172.87, "88": -7136.29, "120": -4001.48, "160": 25.66, "200": -133.63}
+DIAG_B V0=71.836 A3 P_fd_kbar={"88": -5.1, "160": 52.6} P_stress_kbar_at_V0={"88": -7136.29, "160": 25.66}
+DIAG_C fcc Ir ecut=88 a0=3.8313 (reference value used for the check: 3.84 A)
+DIAG_C fcc Ir ecut=160 a0=3.8577 (reference value used for the check: 3.84 A)
+DIAG_D hcp Mg ecut=88 a0=3.1837 (reference value used for the check: 3.19 A)
+DIAG_D hcp Mg ecut=160 a0=3.1838 (reference value used for the check: 3.19 A)

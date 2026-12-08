@@ -1,0 +1,24 @@
+/root/venv-msim/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+/root/venv-msim/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+[32m2026-12-05 15:14:48.641 +00:00[0m | [1mINFO    [0m | [36mmattersim.forcefield.potential[0m:[36mfrom_checkpoint[0m:[36m929[0m - [1mThe pre-trained model is not found locally, attempting to download it from the server.[0m
+[32m2026-12-05 15:14:48.641 +00:00[0m | [1mINFO    [0m | [36mmattersim.utils.download_utils[0m:[36mdownload_file[0m:[36m22[0m - [1mDownloading file from https://raw.githubusercontent.com/microsoft/mattersim/main/pretrained_models/mattersim-v1.0.0-5M.pth[0m
+mattersim-v1.0.0-5M.pth:   0%|          | 0.00/87.0M [00:00<?, ?B/s]mattersim-v1.0.0-5M.pth:   5%|▍         | 4.07M/87.0M [00:00<00:02, 42.6MB/s]mattersim-v1.0.0-5M.pth:  12%|█▏        | 10.1M/87.0M [00:00<00:01, 54.6MB/s]mattersim-v1.0.0-5M.pth:  18%|█▊        | 16.0M/87.0M [00:00<00:01, 57.8MB/s]mattersim-v1.0.0-5M.pth:  25%|██▌       | 21.9M/87.0M [00:00<00:01, 59.6MB/s]mattersim-v1.0.0-5M.pth:  32%|███▏      | 27.6M/87.0M [00:00<00:01, 54.1MB/s]mattersim-v1.0.0-5M.pth:  39%|███▊      | 33.7M/87.0M [00:00<00:00, 57.1MB/s]mattersim-v1.0.0-5M.pth:  46%|████▌     | 39.7M/87.0M [00:00<00:00, 58.9MB/s]mattersim-v1.0.0-5M.pth:  52%|█████▏    | 45.6M/87.0M [00:00<00:00, 59.8MB/s]mattersim-v1.0.0-5M.pth:  59%|█████▉    | 51.5M/87.0M [00:00<00:00, 60.3MB/s]mattersim-v1.0.0-5M.pth:  66%|██████▌   | 57.3M/87.0M [00:01<00:00, 60.5MB/s]mattersim-v1.0.0-5M.pth:  73%|███████▎  | 63.5M/87.0M [00:01<00:00, 61.8MB/s]mattersim-v1.0.0-5M.pth:  80%|████████  | 69.6M/87.0M [00:01<00:00, 62.3MB/s]mattersim-v1.0.0-5M.pth:  87%|████████▋ | 75.6M/87.0M [00:01<00:00, 61.7MB/s]mattersim-v1.0.0-5M.pth:  94%|█████████▎| 81.5M/87.0M [00:01<00:00, 61.1MB/s]mattersim-v1.0.0-5M.pth: 100%|██████████| 87.0M/87.0M [00:01<00:00, 59.7MB/s]
+[32m2026-12-05 15:14:51.939 +00:00[0m | [1mINFO    [0m | [36mmattersim.utils.download_utils[0m:[36mdownload_file[0m:[36m44[0m - [1mFile downloaded to /root/.local/mattersim/pretrained_models/mattersim-v1.0.0-5M.pth[0m
+[32m2026-12-05 15:14:51.940 +00:00[0m | [1mINFO    [0m | [36mmattersim.forcefield.potential[0m:[36mfrom_checkpoint[0m:[36m936[0m - [1mLoading the pre-trained mattersim-v1.0.0-5M.pth model[0m
+MLORDER_START mlip_order 0.1.0 mlorder_core 0.1.0 model mattersim-5m versions {"ase": "3.30.0", "e3nn": "0.6.0", "mattersim": "1.2.5", "numpy": "2.5.4", "python": "3.12.15", "torch": "2.15.0+cpu", "torch_geometric": "2.8.1"}
+MLORDER_SP {"d7": 150.24032592773438, "dA": -69.81701321072049, "dT": 17.951329549153645}
+MLORDER_RELAX Mg2IrH6-Fm-3m E=-34.774982 eV steps=5 fmax=0.0008 stress=0.010 GPa conv=True IrH [6] -> [6]
+MLORDER_RELAX Mg2IrH6-Amm2 E=-68.317413 eV steps=56 fmax=0.0048 stress=0.048 GPa conv=True IrH [5, 6] -> [5, 6]
+MLORDER_RELAX Mg2IrH5-Cc E=-62.992855 eV steps=45 fmax=0.0049 stress=0.046 GPa conv=True IrH [5, 5] -> [5, 5]
+MLORDER_RELAX Mg2IrH7-R-3m E=-38.415974 eV steps=26 fmax=0.0005 stress=0.003 GPa conv=True IrH [6] -> [6]
+MLORDER_RELAX Mg2IrH7-Fm-3m E=-36.916462 eV steps=7 fmax=0.0006 stress=0.014 GPa conv=True IrH [6] -> [6]
+MLORDER_C3 model=mattersim-5m grade=BLIND dA=-68.48 dT=20.14 d7=149.95 (DFT dA=10.76 dT=60.66 d7=80.61)
+MLORDER_ZPE Mg2IrH6-Fm-3m zpe_fu=0.89798 eV imag>50=6 max_imag=287.0 cm-1 max=1481.0 cm-1
+MLORDER_ZPE Mg2IrH5-Cc zpe_fu=0.95166 eV imag>50=0 max_imag=0.0 cm-1 max=1797.3 cm-1
+MLORDER_ZPE Mg2IrH7-R-3m zpe_fu=1.31134 eV imag>50=0 max_imag=0.0 cm-1 max=1829.2 cm-1
+MLORDER_ZPE Mg2IrH6-Amm2 zpe_fu=0.99902 eV imag>50=0 max_imag=0.0 cm-1 max=1761.8 cm-1
+MLORDER_ZPE Mg2IrH7-Fm-3m zpe_fu=1.02862 eV imag>50=0 max_imag=0.0 cm-1 max=1436.7 cm-1
+MLORDER_Z1 model=mattersim-5m grade=NOT GRADABLE dZPE_T=-25.95 meV/atom
+MLORDER_DONE model=mattersim-5m C3=BLIND Z1=NOT GRADABLE total_s=8012

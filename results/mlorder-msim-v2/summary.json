@@ -1,0 +1,73 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "mlorder-msim-v2",
+ "id": "0fea2ceb2fa2",
+ "field": "science",
+ "run": "20261203T160635Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-05T15:11:15.268840+00:00",
+ "finished_at": "2026-12-05T17:29:51.917344+00:00",
+ "duration_seconds": 8316,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 3.0,
+  "timeout_minutes": 480.0
+ },
+ "peak_memory_gb": 2.28,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-pip",
+   "cmd": "pip install -q uv",
+   "exit": 0,
+   "seconds": 3
+  },
+  {
+   "step": "run-01-sed",
+   "cmd": "sed 's/\\r$//' /work/run-mlorder.sh > /tmp/run-mlorder.sh && head -6 /tmp/run-mlorder.sh",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-02-mv2_base-out",
+   "cmd": "MV2_BASE=/out MV2_RUNTAG=queue2 MV2_VENV=/root/venv-msim sh /tmp/run-mlorder.sh msim; rc=$?; tail -n 40 /out/mlorder-msim-queue2/out/progress.log; exit $rc",
+   "exit": 0,
+   "seconds": 8063
+  }
+ ],
+ "out_files": [
+  "mlorder-msim-queue2/code/AMENDMENT-HPIMD-0.6.md",
+  "mlorder-msim-queue2/code/check_prereg.py",
+  "mlorder-msim-queue2/code/mlip_order.py",
+  "mlorder-msim-queue2/code/mlorder_core.py",
+  "mlorder-msim-queue2/code/test_mlorder_core.py",
+  "mlorder-msim-queue2/out/done.txt",
+  "mlorder-msim-queue2/out/envcheck.txt",
+  "mlorder-msim-queue2/out/freeze.txt",
+  "mlorder-msim-queue2/out/host.txt",
+  "mlorder-msim-queue2/out/mlorder.json",
+  "mlorder-msim-queue2/out/pin_code.txt",
+  "mlorder-msim-queue2/out/prereg.txt",
+  "mlorder-msim-queue2/out/progress.log",
+  "mlorder-msim-queue2/out/run.txt",
+  "mlorder-msim-queue2/out/sha256.txt",
+  "mlorder-msim-queue2/out/tests.txt"
+ ],
+ "out_files_total": 16,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-02-mv2_base-out stdout] 8 stress=0.010 GPa conv=True IrH [6] -> [6]\nMLORDER_RELAX Mg2IrH6-Amm2 E=-68.317413 eV steps=56 fmax=0.0048 stress=0.048 GPa conv=True IrH [5, 6] -> [5, 6]\nMLORDER_RELAX Mg2IrH5-Cc E=-62.992855 eV steps=45 fmax=0.0049 stress=0.046 GPa conv=True IrH [5, 5] -> [5, 5]\nMLORDER_RELAX Mg2IrH7-R-3m E=-38.415974 eV steps=26 fmax=0.0005 stress=0.003 GPa conv=True IrH [6] -> [6]\nMLORDER_RELAX Mg2IrH7-Fm-3m E=-36.916462 eV steps=7 fmax=0.0006 stress=0.014 GPa conv=True IrH [6] -> [6]\nMLORDER_C3 model=mattersim-5m grade=BLIND dA=-68.48 dT=20.14 d7=149.95 (DFT dA=10.76 dT=60.66 d7=80.61)\nMLORDER_ZPE Mg2IrH6-Fm-3m zpe_fu=0.89798 eV imag>50=6 max_imag=287.0 cm-1 max=1481.0 cm-1\nMLORDER_ZPE Mg2IrH5-Cc zpe_fu=0.95166 eV imag>50=0 max_imag=0.0 cm-1 max=1797.3 cm-1\nMLORDER_ZPE Mg2IrH7-R-3m zpe_fu=1.31134 eV imag>50=0 max_imag=0.0 cm-1 max=1829.2 cm-1\nMLORDER_ZPE Mg2IrH6-Amm2 zpe_fu=0.99902 eV imag>50=0 max_imag=0.0 cm-1 max=1761.8 cm-1\nMLORDER_ZPE Mg2IrH7-Fm-3m zpe_fu=1.02862 eV imag>50=0 max_imag=0.0 cm-1 max=1436.7 cm-1\nMLORDER_Z1 model=mattersim-5m grade=NOT GRADABLE dZPE_T=-25.95 meV/atom\nMLORDER_DONE model=mattersim-5m C3=BLIND Z1=NOT GRADABLE total_s=8012\n2026-12-05T17:28:20Z END rc=0 stage=run\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261203T160635Z-science\\inspiron)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-mlorder-msim, kept for later jobs)"
+ },
+ "note": ""
+}

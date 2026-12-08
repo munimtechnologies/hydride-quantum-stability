@@ -1,0 +1,53 @@
+{
+ "H": {
+  "header": {
+   "core_correction": "F",
+   "element": "H",
+   "functional": "PBESOL",
+   "info_line": "rho_cutoff=\"   1.17900000000E+01\"",
+   "l_max": "1",
+   "mesh_size": "1180",
+   "number_of_proj": "3",
+   "pseudo_type": "NC",
+   "relativistic": "scalar",
+   "z_valence": "1.00"
+  },
+  "member": "H.upf",
+  "pinned": true,
+  "sha256": "f3465000fc1a7b4c3125850d055e4d064ebdc23dda38fc09262774f77bc3ca69"
+ },
+ "Ir": {
+  "header": {
+   "core_correction": "T",
+   "element": "Ir",
+   "functional": "PBESOL",
+   "info_line": "rho_cutoff=\"   1.30900000000E+01\"",
+   "l_max": "3",
+   "mesh_size": "1310",
+   "number_of_proj": "8",
+   "pseudo_type": "NC",
+   "relativistic": "scalar",
+   "z_valence": "17.00"
+  },
+  "member": "Ir.upf",
+  "pinned": true,
+  "sha256": "38ea35897c42af2605103ceefc94aec8b3c32c4c0a5548c78056d00d5ffcec40"
+ },
+ "Mg": {
+  "header": {
+   "core_correction": "F",
+   "element": "Mg",
+   "functional": "PBESOL",
+   "info_line": "rho_cutoff=\"   1.50900000000E+01\"",
+   "l_max": "1",
+   "mesh_size": "1510",
+   "number_of_proj": "4",
+   "pseudo_type": "NC",
+   "relativistic": "scalar",
+   "z_valence": "10.00"
+  },
+  "member": "Mg.upf",
+  "pinned": true,
+  "sha256": "c2fe6c132ae3b2cdbe2732958666644b6e0c69c094c7e5d5dac1910d64b1eabf"
+ }
+}

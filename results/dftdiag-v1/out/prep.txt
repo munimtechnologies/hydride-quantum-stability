@@ -1,0 +1,6 @@
+download attempt 1 failed: URLError(gaierror(-3, 'Temporary failure in name resolution'))
+DIAG_PSEUDO archive sha256=6e6af9f7ba82d95f8381760780c056b07bdedf7d4c33c1857c97613399ae3c55 bytes=5201271 pinned=True
+DIAG_UPF H member=H.upf sha256_ok=True header={"core_correction": "F", "element": "H", "functional": "PBESOL", "info_line": "rho_cutoff=\"   1.17900000000E+01\"", "l_max": "1", "mesh_size": "1180", "number_of_proj": "3", "pseudo_type": "NC", "relativistic": "scalar", "z_valence": "1.00"}
+DIAG_UPF Mg member=Mg.upf sha256_ok=True header={"core_correction": "F", "element": "Mg", "functional": "PBESOL", "info_line": "rho_cutoff=\"   1.50900000000E+01\"", "l_max": "1", "mesh_size": "1510", "number_of_proj": "4", "pseudo_type": "NC", "relativistic": "scalar", "z_valence": "10.00"}
+DIAG_UPF Ir member=Ir.upf sha256_ok=True header={"core_correction": "T", "element": "Ir", "functional": "PBESOL", "info_line": "rho_cutoff=\"   1.30900000000E+01\"", "l_max": "3", "mesh_size": "1310", "number_of_proj": "8", "pseudo_type": "NC", "relativistic": "scalar", "z_valence": "17.00"}
+DIAG_PREP OK

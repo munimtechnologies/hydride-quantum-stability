@@ -1,0 +1,178 @@
+{
+ "C3": "BLIND",
+ "calculator": "orb_v3_conservative_inf_mpa precision=float64 loader_args=compile,device,precision returns=tuple(model, atoms_adapter) calculator=orb_models.forcefield.inference.calculator (fix1 0.1.1)",
+ "dft_reference_mev_per_atom": {
+  "d7": 80.60999999997875,
+  "dA": 10.76111111110044,
+  "dT": 60.66111111108007
+ },
+ "mlip_c3b": "0.1.0",
+ "mlip_order": "0.1.0",
+ "mlorder_core": "0.1.0",
+ "model": "orb-v3-cons-inf-mpa",
+ "package": "orb-models",
+ "package_licence": "Apache-2.0",
+ "relaxed": {
+  "Mg2IrH5-Cc": {
+   "atom_fmax": 0.004548781333435384,
+   "cellpar": [
+    4.755736875824848,
+    4.756050743185747,
+    6.455249284908545,
+    90.00086233569833,
+    90.00530097143657,
+    93.59362529993336
+   ],
+   "converged": true,
+   "energy_ev": -63.52264079837203,
+   "filter_fmax": 0.004562542961823171,
+   "ir_h_after": [
+    5,
+    5
+   ],
+   "ir_h_before": [
+    5,
+    5
+   ],
+   "steps": 35,
+   "stress_max_gpa": 0.01728719961405992,
+   "volume": 145.7211277450613
+  },
+  "Mg2IrH6-Amm2": {
+   "atom_fmax": 0.0033251152221691984,
+   "cellpar": [
+    6.6438216334170415,
+    4.712091684428382,
+    4.712206799131519,
+    88.4429180012714,
+    90.00154002855618,
+    90.00219960978852
+   ],
+   "converged": true,
+   "energy_ev": -68.90208480168293,
+   "filter_fmax": 0.0033441260959050346,
+   "ir_h_after": [
+    5,
+    6
+   ],
+   "ir_h_before": [
+    5,
+    6
+   ],
+   "steps": 35,
+   "stress_max_gpa": 0.06539682632717028,
+   "volume": 147.46727141038352
+  },
+  "Mg2IrH6-Fm-3m": {
+   "atom_fmax": 0.004246222905366854,
+   "cellpar": [
+    4.6878910409315235,
+    4.687178572540022,
+    4.687974577505397,
+    59.99711178507641,
+    59.99795366955945,
+    60.000522131059384
+   ],
+   "converged": true,
+   "energy_ev": -34.56109515182865,
+   "filter_fmax": 0.004265473939264004,
+   "ir_h_after": [
+    6
+   ],
+   "ir_h_before": [
+    6
+   ],
+   "steps": 13,
+   "stress_max_gpa": 0.025888011080608897,
+   "volume": 72.83577993820202
+  },
+  "Mg2IrH7-Fm-3m": {
+   "atom_fmax": 0.0036592970674474853,
+   "cellpar": [
+    4.720489824341286,
+    4.720330758675918,
+    4.72005194922454,
+    59.99812966569922,
+    59.998692026806324,
+    59.99281548139915
+   ],
+   "converged": true,
+   "energy_ev": -37.16329881371371,
+   "filter_fmax": 0.003693015275613881,
+   "ir_h_after": [
+    6
+   ],
+   "ir_h_before": [
+    6
+   ],
+   "steps": 13,
+   "stress_max_gpa": 0.006822832470830322,
+   "volume": 74.3630613212047
+  },
+  "Mg2IrH7-R-3m": {
+   "atom_fmax": 0.002601394546933946,
+   "cellpar": [
+    6.144947188084661,
+    6.145141397520514,
+    6.145128436075443,
+    43.88159215255468,
+    43.88082979393205,
+    43.8753262425433
+   ],
+   "converged": true,
+   "energy_ev": -38.73717503184608,
+   "filter_fmax": 0.00377990556894807,
+   "ir_h_after": [
+    6
+   ],
+   "ir_h_before": [
+    6
+   ],
+   "steps": 18,
+   "stress_max_gpa": 0.05411717666839768,
+   "volume": 101.23499067029618
+  }
+ },
+ "relaxed_orderings": {
+  "d7": 157.38762181323693,
+  "dA": -12.228083443020743,
+  "dT": 76.46139596526622
+ },
+ "settings": {
+  "fmax": 0.005,
+  "max_steps": 1500,
+  "zpe": "not part of C3b"
+ },
+ "single_point": {
+  "Mg2IrH5-Cc": {
+   "energy_ev": -63.50249858848058
+  },
+  "Mg2IrH6-Amm2": {
+   "energy_ev": -68.8603777955895
+  },
+  "Mg2IrH6-Fm-3m": {
+   "energy_ev": -34.557333120333794
+  },
+  "Mg2IrH7-Fm-3m": {
+   "energy_ev": -37.1481255988285
+  },
+  "Mg2IrH7-R-3m": {
+   "energy_ev": -38.72880657767028
+  }
+ },
+ "single_point_orderings": {
+  "d7": 158.06809788417766,
+  "dA": -14.127135837671606,
+  "dT": 75.85497951349869
+ },
+ "total_s": 295.08988308906555,
+ "versions": {
+  "ase": "3.30.0",
+  "numpy": "2.5.4",
+  "orb-models": "0.7.0",
+  "python": "3.12.15",
+  "torch": "2.15.0+cpu",
+  "torchaudio": "2.11.1+cpu",
+  "torchvision": "0.29.2+cpu"
+ }
+}

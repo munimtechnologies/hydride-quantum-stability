@@ -1,0 +1,27 @@
+MLC3B_FIX1 version=0.1.1 replaces the ORB loader only
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "CPU"
+   Kernel cache:
+     /root/.cache/warp/1.20.0
+/usr/local/lib/python3.12/site-packages/orb_models/common/training/util.py:20: UserWarning: Setting global torch default dtype to torch.float64.
+  warnings.warn(f"Setting global torch default dtype to {torch_dtype}.")
+/usr/local/lib/python3.12/site-packages/orb_models/common/training/util.py:22: UserWarning: Consider passing 'precision=float32-high' for significantly higher (>2x) model throughput if high precision is not required.
+  warnings.warn(
+Downloading …ervative-inf-mpa-20250404.ckpt ━━━━━━━━━━━ 100% 0:00:04 102.1/102.1
+                                                                     MB         
+MLC3B_START mlip_c3b 0.1.0 mlip_order 0.1.0 mlorder_core 0.1.0 model orb-v3-cons-inf-mpa calc orb_v3_conservative_inf_mpa precision=float64 loader_args=compile,device,precision returns=tuple(model, atoms_adapter) calculator=orb_models.forcefield.inference.calculator (fix1 0.1.1) versions {"ase": "3.30.0", "numpy": "2.5.4", "orb-models": "0.7.0", "python": "3.12.15", "torch": "2.15.0+cpu", "torchaudio": "2.11.1+cpu", "torchvision": "0.29.2+cpu"}
+Module nvalchemiops.neighbors.neighbor_utils 76ba775 load on device 'cpu' took 3966.54 ms  (compiled)
+Module nvalchemiops.neighbors.naive 315579a load on device 'cpu' took 1218.00 ms  (compiled)
+MLC3B_SP {"d7": 158.06809788417766, "dA": -14.127135837671606, "dT": 75.85497951349869}
+MLC3B_RELAX Mg2IrH6-Fm-3m E=-34.561095 eV steps=13 fmax=0.0043 stress=0.026 GPa conv=True IrH [6] -> [6]
+MLC3B_RELAX Mg2IrH6-Amm2 E=-68.902085 eV steps=35 fmax=0.0033 stress=0.065 GPa conv=True IrH [5, 6] -> [5, 6]
+MLC3B_RELAX Mg2IrH5-Cc E=-63.522641 eV steps=35 fmax=0.0046 stress=0.017 GPa conv=True IrH [5, 5] -> [5, 5]
+MLC3B_RELAX Mg2IrH7-R-3m E=-38.737175 eV steps=18 fmax=0.0038 stress=0.054 GPa conv=True IrH [6] -> [6]
+MLC3B_RELAX Mg2IrH7-Fm-3m E=-37.163299 eV steps=13 fmax=0.0037 stress=0.007 GPa conv=True IrH [6] -> [6]
+MLC3B_C3 model=orb-v3-cons-inf-mpa grade=BLIND dA=-12.23 dT=76.46 d7=157.39 (DFT dA=10.76 dT=60.66 d7=80.61)
+MLC3B_DONE model=orb-v3-cons-inf-mpa C3=BLIND total_s=295

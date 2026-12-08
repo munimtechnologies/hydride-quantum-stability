@@ -1,0 +1,39 @@
+{
+ "source": "E:\\MV2-Pursuit\\work\\20261203T160635Z-science\\compete\\mlorder-msim-v2\\job.json",
+ "normalized": {
+  "id": "0fea2ceb2fa2",
+  "name": "mlorder-msim-v2",
+  "job_path": "E:\\MV2-Pursuit\\work\\20261203T160635Z-science\\compete\\mlorder-msim-v2\\job.json",
+  "run": "20261203T160635Z-science",
+  "field": "science",
+  "kind": "compete",
+  "workdir": "E:\\MV2-Pursuit\\work\\20261203T160635Z-science\\inspiron",
+  "image": "python:3.12",
+  "run_network": true,
+  "network": true,
+  "setup": [
+   {
+    "name": "setup-01-pip",
+    "cmd": "pip install -q uv",
+    "timeout_seconds": 0
+   }
+  ],
+  "run_steps": [
+   {
+    "name": "run-01-sed",
+    "cmd": "sed 's/\\r$//' /work/run-mlorder.sh > /tmp/run-mlorder.sh && head -6 /tmp/run-mlorder.sh",
+    "timeout_seconds": 0
+   },
+   {
+    "name": "run-02-mv2_base-out",
+    "cmd": "MV2_BASE=/out MV2_RUNTAG=queue2 MV2_VENV=/root/venv-msim sh /tmp/run-mlorder.sh msim; rc=$?; tail -n 40 /out/mlorder-msim-queue2/out/progress.log; exit $rc",
+    "timeout_seconds": 0
+   }
+  ],
+  "data_urls": [],
+  "data_key": "mlorder-msim",
+  "cpu": 1,
+  "memory_gb": 3.0,
+  "timeout_minutes": 480.0
+ }
+}

@@ -1,0 +1,76 @@
+===== setup-01-pip: pip install -q --index-url https://download.pytorch.org/whl/cpu torch torchvision torchaudio
+
+===== setup-02-pip: pip install -q orb-models==0.7.0 ase numpy
+
+===== run-01-cd: cd /work && python check_prereg_c3b1.py > /out/prereg.txt 2>&1; rc=$?; cat /out/prereg.txt; exit $rc
+FROZEN OK AMENDMENT-HPIMD-0.8.md sha256=1dd7c3ef845cfe9697b147beafb818e2f506d2e8f3126c526b65ad36163ad23a
+FROZEN OK mlip_c3b.py sha256=406a1ac4ed1584bd6bf5fff0e527c24cbc7a65d1d31d1c05f53592bdd6ac560a
+FROZEN OK pin_c3b.py sha256=8c29cd6387e032e677c8f95407b2646645c6b08df5986caabcb92dd53c1034dc
+FROZEN OK test_mlip_c3b.py sha256=4b26ca16edffae3d367a26f1afcc16057463048a53902860e78c7046463daf2c
+FROZEN_RESULT OK
+PREREG_PUBLIC FILE_OK NOTE-HPIMD-0.8.1.md sha256=28d0dadd37117fed20f9d58084ae26fc0207c8f925b0b083e9a0369a41b7964b
+PREREG_PUBLIC FILE_OK mlip_c3b_fix1.py sha256=f75d771c0143c3e850de23b8b6eb21e6e1a1f9e29f140897612f1b130eff13d6
+PREREG_PUBLIC FILE_OK test_mlip_c3b_fix1.py sha256=74ac51e8f1137f442339f0f20eebf67eb61497fcbc0bdad394cff71999d69e88
+PREREG_PUBLIC FILE_OK check_prereg_c3b1.py sha256=1dedfaab79fbc37251249861d8940a77e44438792a831c95ad8710cc091fe6a1
+PREREG_PUBLIC OK note latest_commit_touching_it=052f19bf409cfbc34ff1fac93ec5944671a02aa9 2026-12-05T14:32:47Z
+
+===== run-02-cd: cd /work && python pin_c3b.py > /out/pin_code.txt 2>&1; rc=$?; cat /out/pin_code.txt; exit $rc
+PIN_CODE OK mlip_order.py blob=e82114fa1bb07addb254429663e2ba4df97983e8 size=10533
+PIN_CODE OK mlorder_core.py blob=17d5c5d67266d0b8d799ff3ab11d56fa710a6d19 size=11083
+PIN_CODE OK test_mlorder_core.py blob=d2fd895928f7fbb122bd28fcc61c469f0b81da95 size=4601
+
+===== run-03-cd: cd /work && python -m unittest -v test_mlorder_core test_mlip_c3b test_mlip_c3b_fix1 > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tes
+Ran 30 tests in 0.086s
+OK
+
+===== run-04-cd: cd /work && sha256sum mlorder_core.py mlip_order.py test_mlorder_core.py mlip_c3b.py test_mlip_c3b.py pin_c3b.py AMENDMENT-HPIMD-0.8.md NOTE-HPIMD-0.8.1.md mlip_c3b_fix1.py test_mlip_c3b_fix1.py check
+c5d0602ee4b28f34895f67282332bf115068c7c04ba03d826da2a1a1b0b8a538  mlorder_core.py
+0a65a2c40d0752cf48acd2cdff5126051c9c8d6221dc1126e2de2020b49d32f6  mlip_order.py
+59744e6c8eca37de2cbbc569f95a4b61384e0fbfb23c67f88e4ed3c49adc42be  test_mlorder_core.py
+3cfa409ae36ab671638468ac6e8fc69b83b1a59e1b02e2cb71ba9fb1fa16ab6b  mlip_c3b.py
+55c32ab276c85e62386a3d9d1d402e585584b02d585c03b417ab9491c6560b75  test_mlip_c3b.py
+9fd097497ebf09135940f204112a2f2fe7939ad5aa6c84d8dd4a1916fa473107  pin_c3b.py
+d6a1af223d53c06e89fbc16556d858da0e323a5aed920528922b564932bafa13  AMENDMENT-HPIMD-0.8.md
+77d2f7194e29000b22f96e2938339a362c8d60ddd6848e1c2b5b70a6e864ee20  NOTE-HPIMD-0.8.1.md
+309a596472cb31dd5366f469fa6787634afa1081e289c9acdeda20bca7c2578e  mlip_c3b_fix1.py
+f4b4b7b08e72854136d506cdfae63a2cbf0ac43a0f2dbd0bc91652243e377b31  test_mlip_c3b_fix1.py
+3dd18f78a09ad55d41cad20a19ae9c01a6f6160740acbcb7ac3cf6d91e89c811  check_prereg_c3b1.py
+
+===== run-05-cd: cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 && python mlip_c3b_fix1.py --model orb-v3-cons-inf-mpa --out /out > /out/run.txt 2>&1; rc=$?; grep -E '^MLC3B_' /out/run.t
+MLC3B_FIX1 version=0.1.1 replaces the ORB loader only
+MLC3B_START mlip_c3b 0.1.0 mlip_order 0.1.0 mlorder_core 0.1.0 model orb-v3-cons-inf-mpa calc orb_v3_conservative_inf_mpa precision=float64 loader_args=compile,device,precision returns=tuple(model, atoms_adapter) calculator=orb_models.forcefield.inference.calculator (fix1 0.1.1) versions {"ase": "3.30.0", "numpy": "2.5.4", "orb-models": "0.7.0", "python": "3.12.15", "torch": "2.15.0+cpu", "torchaudio": "2.11.1+cpu", "torchvision": "0.29.2+cpu"}
+MLC3B_SP {"d7": 158.06809788417766, "dA": -14.127135837671606, "dT": 75.85497951349869}
+MLC3B_RELAX Mg2IrH6-Fm-3m E=-34.561095 eV steps=13 fmax=0.0043 stress=0.026 GPa conv=True IrH [6] -> [6]
+MLC3B_RELAX Mg2IrH6-Amm2 E=-68.902085 eV steps=35 fmax=0.0033 stress=0.065 GPa conv=True IrH [5, 6] -> [5, 6]
+MLC3B_RELAX Mg2IrH5-Cc E=-63.522641 eV steps=35 fmax=0.0046 stress=0.017 GPa conv=True IrH [5, 5] -> [5, 5]
+MLC3B_RELAX Mg2IrH7-R-3m E=-38.737175 eV steps=18 fmax=0.0038 stress=0.054 GPa conv=True IrH [6] -> [6]
+MLC3B_RELAX Mg2IrH7-Fm-3m E=-37.163299 eV steps=13 fmax=0.0037 stress=0.007 GPa conv=True IrH [6] -> [6]
+MLC3B_C3 model=orb-v3-cons-inf-mpa grade=BLIND dA=-12.23 dT=76.46 d7=157.39 (DFT dA=10.76 dT=60.66 d7=80.61)
+MLC3B_DONE model=orb-v3-cons-inf-mpa C3=BLIND total_s=295
+MLC3B_FIX1 version=0.1.1 replaces the ORB loader only
+/usr/local/lib/python3.12/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Warp CUDA warning: Could not find or load the NVIDIA CUDA driver. GPU execution will not be available.
+Warp 1.20.0 initialized:
+   CUDA Toolkit 13.4, CUDA driver not available (NVRTC compilation available)
+   Devices:
+     "cpu"      : "CPU"
+   Kernel cache:
+     /root/.cache/warp/1.20.0
+/usr/local/lib/python3.12/site-packages/orb_models/common/training/util.py:20: UserWarning: Setting global torch default dtype to torch.float64.
+  warnings.warn(f"Setting global torch default dtype to {torch_dtype}.")
+/usr/local/lib/python3.12/site-packages/orb_models/common/training/util.py:22: UserWarning: Consider passing 'precision=float32-high' for significantly higher (>2x) model throughput if high precision is not required.
+  warnings.warn(
+Downloading …ervative-inf-mpa-20250404.ckpt ━━━━━━━━━━━ 100% 0:00:04 102.1/102.1
+                                                                     MB         
+MLC3B_START mlip_c3b 0.1.0 mlip_order 0.1.0 mlorder_core 0.1.0 model orb-v3-cons-inf-mpa calc orb_v3_conservative_inf_mpa precision=float64 loader_args=compile,device,precision returns=tuple(model, atoms_adapter) calculator=orb_models.forcefield.inference.calculator (fix1 0.1.1) versions {"ase": "3.30.0", "numpy": "2.5.4", "orb-models": "0.7.0", "python": "3.12.15", "torch": "2.15.0+cpu", "torchaudio": "2.11.1+cpu", "torchvision": "0.29.2+cpu"}
+Module nvalchemiops.neighbors.neighbor_utils 76ba775 load on device 'cpu' took 3966.54 ms  (compiled)
+Module nvalchemiops.neighbors.naive 315579a load on device 'cpu' took 1218.00 ms  (compiled)
+MLC3B_SP {"d7": 158.06809788417766, "dA": -14.127135837671606, "dT": 75.85497951349869}
+MLC3B_RELAX Mg2IrH6-Fm-3m E=-34.561095 eV steps=13 fmax=0.0043 stress=0.026 GPa conv=True IrH [6] -> [6]
+MLC3B_RELAX Mg2IrH6-Amm2 E=-68.902085 eV steps=35 fmax=0.0033 stress=0.065 GPa conv=True IrH [5, 6] -> [5, 6]
+MLC3B_RELAX Mg2IrH5-Cc E=-63.522641 eV steps=35 fmax=0.0046 stress=0.017 GPa conv=True IrH [5, 5] -> [5, 5]
+MLC3B_RELAX Mg2IrH7-R-3m E=-38.737175 eV steps=18 fmax=0.0038 stress=0.054 GPa conv=True IrH [6] -> [6]
+MLC3B_RELAX Mg2IrH7-Fm-3m E=-37.163299 eV steps=13 fmax=0.0037 stress=0.007 GPa conv=True IrH [6] -> [6]
+MLC3B_C3 model=orb-v3-cons-inf-mpa grade=BLIND dA=-12.23 dT=76.46 d7=157.39 (DFT dA=10.76 dT=60.66 d7=80.61)
+MLC3B_DONE model=orb-v3-cons-inf-mpa C3=BLIND total_s=295

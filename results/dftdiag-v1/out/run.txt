@@ -1,0 +1,28 @@
+DIAG_RUN A_v1.00_e88 rc=0 conv=True E=-1718.54985427 Ry P=-7136.29 kbar V=71.836 s=103 npw=7991
+DIAG_RUN A_v1.00_e160 rc=0 conv=True E=-1725.50752448 Ry P=25.66 kbar V=71.836 s=251 npw=18883
+DIAG_RUN B_v0.94_e88 rc=0 conv=True E=-1718.51883906 Ry P=-7529.66 kbar V=67.526 s=114 npw=7631
+DIAG_RUN B_v1.06_e88 rc=0 conv=True E=-1718.51681252 Ry P=-6873.96 kbar V=76.146 s=120 npw=8609
+DIAG_RUN B_v0.94_e160 rc=0 conv=True E=-1725.4890833 Ry P=120.79 kbar V=67.526 s=280 npw=17933
+DIAG_RUN B_v1.06_e160 rc=0 conv=True E=-1725.50987217 Ry P=-43.28 kbar V=76.146 s=313 npw=19891
+DIAG_RUN A_v1.00_e60 rc=0 conv=True E=-1702.17538504 Ry P=-172.87 kbar V=71.836 s=48 npw=4645
+DIAG_RUN A_v1.00_e120 rc=0 conv=True E=-1721.81670874 Ry P=-4001.48 kbar V=71.836 s=135 npw=12387
+DIAG_RUN A_v1.00_e200 rc=0 conv=True E=-1725.76801294 Ry P=-133.63 kbar V=71.836 s=306 npw=26133
+DIAG_RUN C_a3.70_e88 rc=0 conv=True E=-1474.30572578 Ry P=-40240.22 kbar V=12.663 s=41 npw=1687
+DIAG_RUN C_a3.80_e88 rc=0 conv=True E=-1474.32225764 Ry P=-37586.49 kbar V=13.718 s=31 npw=1837
+DIAG_RUN C_a3.90_e88 rc=0 conv=True E=-1474.31845269 Ry P=-35124.71 kbar V=14.830 s=33 npw=1917
+DIAG_RUN C_a3.70_e160 rc=0 conv=True E=-1481.27350584 Ry P=526.02 kbar V=12.663 s=104 npw=3839
+DIAG_RUN C_a3.80_e160 rc=0 conv=True E=-1481.29328978 Ry P=83.99 kbar V=13.718 s=112 npw=4111
+DIAG_RUN C_a3.90_e160 rc=0 conv=True E=-1481.29470962 Ry P=-226.13 kbar V=14.830 s=147 npw=4477
+DIAG_RUN D_a3.10_e88 rc=0 conv=True E=-237.21977086 Ry P=32.93 kbar V=41.899 s=100 npw=4927
+DIAG_RUN D_a3.19_e88 rc=0 conv=True E=-237.2220903 Ry P=-3.42 kbar V=45.655 s=103 npw=5347
+DIAG_RUN D_a3.28_e88 rc=0 conv=True E=-237.21901256 Ry P=-28.6 kbar V=49.629 s=296 npw=5721
+DIAG_RUN D_a3.10_e160 rc=0 conv=True E=-237.21989081 Ry P=32.91 kbar V=41.899 s=115 npw=11489
+DIAG_RUN D_a3.19_e160 rc=0 conv=True E=-237.22222443 Ry P=-3.44 kbar V=45.655 s=139 npw=12431
+DIAG_RUN D_a3.28_e160 rc=0 conv=True E=-237.2191409 Ry P=-28.63 kbar V=49.629 s=150 npw=13393
+DIAG_A ref_ecut=200 dE_meV_per_atom={"60": 35666.01, "88": 10912.01, "120": 5973.36, "160": 393.79, "200": 0.0} P_kbar={"60": -172.87, "88": -7136.29, "120": -4001.48, "160": 25.66, "200": -133.63}
+DIAG_B V0=71.836 A3 P_fd_kbar={"88": -5.1, "160": 52.6} P_stress_kbar_at_V0={"88": -7136.29, "160": 25.66}
+DIAG_C fcc Ir ecut=88 a0=3.8313 (reference value used for the check: 3.84 A)
+DIAG_C fcc Ir ecut=160 a0=3.8577 (reference value used for the check: 3.84 A)
+DIAG_D hcp Mg ecut=88 a0=3.1837 (reference value used for the check: 3.19 A)
+DIAG_D hcp Mg ecut=160 a0=3.1838 (reference value used for the check: 3.19 A)
+DIAG_DONE s=3041
