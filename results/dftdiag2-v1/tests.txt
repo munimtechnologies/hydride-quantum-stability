@@ -1,0 +1,15 @@
+test_input_dual (test_dftdiag2.Basics.test_input_dual) ... ok
+test_pinned_import (test_dftdiag2.Basics.test_pinned_import) ... ok
+test_plan (test_dftdiag2.Basics.test_plan) ... ok
+test_xc (test_dftdiag2.Basics.test_xc) ... ok
+test_lines (test_dftdiag2.Rules.test_lines) ... ok
+test_not_usable (test_dftdiag2.Rules.test_not_usable) ... ok
+test_reference_falls_back (test_dftdiag2.Rules.test_reference_falls_back) ... ok
+test_rule1_moves_up (test_dftdiag2.Rules.test_rule1_moves_up) ... ok
+test_suspect_cases (test_dftdiag2.Rules.test_suspect_cases) ... ok
+test_usable (test_dftdiag2.Rules.test_usable) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK

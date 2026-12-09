@@ -1,0 +1,4 @@
+DIAG2_UPF H file=h_pbesol_v1.4.uspp.F.UPF sha256=1310b70cf1198e74c0cb4c66ba23a337b7a19584090507a758a19ddb2b415f48 bytes=112490 (PIN RECORDED at first fetch) header={"info_line": "1.00000000000E+00    Local Potential cutoff radius", "xc_line": "SLA  PW   PSX  PSC     PBEsol  Exchange-Correlation functional"}
+DIAG2_UPF Mg file=mg_pbesol_v1.4.uspp.F.UPF sha256=09bed4073b6c51cc09a8c19b1b2a5c32b900310386dd3f9173e1ec754b46325d bytes=669352 (PIN RECORDED at first fetch) header={"info_line": "1.30000000000E+00    Local Potential cutoff radius", "xc_line": "SLA  PW   PSX  PSC     PBEsol  Exchange-Correlation functional"}
+DIAG2_UPF Ir file=ir_pbesol_v1.2.uspp.F.UPF sha256=7da93d6e375c4aa35c7fe3b47b23c1beb9164bb0e81f3f5e3fd9b78275b4c835 bytes=827813 (PIN RECORDED at first fetch) header={"info_line": "2.35417311679E+00    Local Potential cutoff radius", "xc_line": "SLA  PW   PSX  PSC     PBEsol  Exchange-Correlation functional"}
+DIAG2_PREP OK

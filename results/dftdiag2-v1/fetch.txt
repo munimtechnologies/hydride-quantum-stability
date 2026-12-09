@@ -1,0 +1,2 @@
+DIAG2_FETCH dftdiag.py sha256=2680c92faf4fea0dd6cdd6f6a164c0838575887b78f021e84a29ea262d4e85f6 bytes=14739 pinned=True
+DIAG2_FETCH OK
