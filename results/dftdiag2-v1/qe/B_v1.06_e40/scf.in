@@ -1,0 +1,42 @@
+&control
+  calculation = 'scf'
+  prefix = 'd'
+  outdir = './tmp'
+  pseudo_dir = '/out/pseudo'
+  tprnfor = .true.
+  tstress = .true.
+/
+&system
+  ibrav = 0
+  nat = 9
+  ntyp = 3
+  ecutwfc = 40.0
+  ecutrho = 320.0
+  occupations = 'smearing'
+  smearing = 'mv'
+  degauss = 0.020
+/
+&electrons
+  conv_thr = 1.0d-9
+  mixing_beta = 0.4
+/
+ATOMIC_SPECIES
+H 1.0080 H.upf
+Mg 24.3050 Mg.upf
+Ir 192.2170 Ir.upf
+CELL_PARAMETERS angstrom
+  0.0000000000 3.3641276856 3.3641276856
+  3.3641276856 0.0000000000 3.3641276856
+  3.3641276856 3.3641276856 0.0000000000
+ATOMIC_POSITIONS crystal
+H 0.2398024273 0.2398024273 0.7601975727
+H 0.2398024273 0.7601975727 0.7601975727
+H 0.7601975727 0.2398024273 0.7601975727
+H 0.7601975727 0.7601975727 0.2398024273
+H 0.7601975727 0.2398024273 0.2398024273
+H 0.2398024273 0.7601975727 0.2398024273
+Mg 0.7500000000 0.7500000000 0.7500000000
+Mg 0.2500000000 0.2500000000 0.2500000000
+Ir 0.5000000000 0.5000000000 0.5000000000
+K_POINTS automatic
+4 4 4 0 0 0
