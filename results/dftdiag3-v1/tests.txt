@@ -1,0 +1,26 @@
+test_different_references (test_dftdiag3.TestDiff.test_different_references) ... ok
+test_gbrv_numbers (test_dftdiag3.TestDiff.test_gbrv_numbers) ... ok
+test_int_keys_work_too (test_dftdiag3.TestDiff.test_int_keys_work_too) ... ok
+test_lines (test_dftdiag3.TestDiff.test_lines) ... ok
+test_no_cutoff (test_dftdiag3.TestDiff.test_no_cutoff) ... ok
+test_pressure_limit_blocks_cutoff (test_dftdiag3.TestDiff.test_pressure_limit_blocks_cutoff) ... ok
+test_rule3_and_rule4_make_it_suspect (test_dftdiag3.TestDiff.test_rule3_and_rule4_make_it_suspect) ... ok
+test_candidate_order (test_dftdiag3.TestPrep.test_candidate_order) ... ok
+test_file_check (test_dftdiag3.TestPrep.test_file_check) ... ok
+test_first_served_file_wins (test_dftdiag3.TestPrep.test_first_served_file_wins) ... DIAG3_UPF_TRY H H.pbesol-kjpaw_psl.1.0.0.UPF not served
+DIAG3_UPF H file=H.pbesol-kjpaw_psl.0.1.UPF sha256=4559ed0a8a955c1fa09ab71d2687e6d80b00a81c2b934ebb05547444210e11f6 bytes=202 (PIN RECORDED at first fetch) header={"len": 202}
+DIAG3_UPF Mg file=Mg.pbesol-spnl-kjpaw_psl.1.0.0.UPF sha256=4559ed0a8a955c1fa09ab71d2687e6d80b00a81c2b934ebb05547444210e11f6 bytes=202 (PIN RECORDED at first fetch) header={"len": 202}
+DIAG3_UPF_TRY Ir Ir.pbesol-n-kjpaw_psl.1.0.0.UPF rejected: not a PBEsol PAW UPF (105 bytes)
+DIAG3_UPF Ir file=Ir.pbesol-n-kjpaw_psl.0.2.3.UPF sha256=4559ed0a8a955c1fa09ab71d2687e6d80b00a81c2b934ebb05547444210e11f6 bytes=202 (PIN RECORDED at first fetch) header={"len": 202}
+DIAG3_PREP OK
+ok
+test_missing_element_fails (test_dftdiag3.TestPrep.test_missing_element_fails) ... DIAG3_UPF_TRY H H.pbesol-kjpaw_psl.1.0.0.UPF not served
+DIAG3_UPF_TRY H H.pbesol-kjpaw_psl.0.1.UPF not served
+DIAG3_PREP FAIL no usable file for H
+ok
+test_pin_constants (test_dftdiag3.TestPrep.test_pin_constants) ... ok
+
+----------------------------------------------------------------------
+Ran 12 tests in 0.004s
+
+OK

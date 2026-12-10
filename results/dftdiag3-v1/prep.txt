@@ -1,0 +1,8 @@
+DIAG3_UPF_TRY H.pbesol-kjpaw_psl.1.0.0.UPF HTTP 404
+DIAG3_UPF_TRY H H.pbesol-kjpaw_psl.1.0.0.UPF not served
+DIAG3_UPF H file=H.pbesol-kjpaw_psl.0.1.UPF sha256=661df1285534b12d58f2dc0340361cac2f8e14f67cd4a533da54fa43a30449bb bytes=358608 (PIN RECORDED at first fetch) header={"core_correction": "F", "element": "H", "functional": "SLA  PW   PSX  PSC", "info_line": "Suggested minimum cutoff for wavefunctions:  46. Ry", "l_max": "0", "mesh_size": "929", "number_of_proj": "2", "pseudo_type": "PAW", "relativistic": "scalar", "xc_line": "functional=\" SLA  PW   PSX  PSC\"", "
+DIAG3_UPF Mg file=Mg.pbesol-spnl-kjpaw_psl.1.0.0.UPF sha256=ecd77be55cbec4cb1ae6af21fb88f65700173a1128a42ad94e74572214e4cd9d bytes=956040 (PIN RECORDED at first fetch) header={"core_correction": "true", "element": "Mg", "functional": "SLA  PW   PSX  PSC", "info_line": "Suggested minimum cutoff for wavefunctions:  58. Ry", "l_max": "1", "mesh_size": "1129", "number_of_proj": "4", "pseudo_type": "PAW", "relativistic": "scalar", "xc_line": "<PP_HEADER generated=\"Generated 
+DIAG3_UPF_TRY Ir.pbesol-n-kjpaw_psl.1.0.0.UPF HTTP 404
+DIAG3_UPF_TRY Ir Ir.pbesol-n-kjpaw_psl.1.0.0.UPF not served
+DIAG3_UPF Ir file=Ir.pbesol-n-kjpaw_psl.0.2.3.UPF sha256=222391d26b6eceebdd5c55403a10582435ccbc9bb8058bc5fc6f34865beb958b bytes=1905214 (PIN RECORDED at first fetch) header={"core_correction": "T", "element": "Ir", "functional": "SLA  PW   PSX  PSC", "info_line": "Suggested minimum cutoff for wavefunctions:  27. Ry", "l_max": "2", "mesh_size": "1277", "number_of_proj": "6", "pseudo_type": "PAW", "relativistic": "scalar", "xc_line": "functional=\" SLA  PW   PSX  PSC\"",
+DIAG3_PREP OK

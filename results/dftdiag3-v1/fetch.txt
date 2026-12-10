@@ -1,0 +1,4 @@
+DIAG3_FETCH dftdiag2.py sha256=88f8ad2e929f7a65b9ba79f0c7b5fdd56b5d724a2125a1b9abc4e9a9b04e7b18 raw_sha256=88f8ad2e929f7a65b9ba79f0c7b5fdd56b5d724a2125a1b9abc4e9a9b04e7b18 bytes=14548 pinned=True
+DIAG2_FETCH dftdiag.py sha256=2680c92faf4fea0dd6cdd6f6a164c0838575887b78f021e84a29ea262d4e85f6 bytes=14739 pinned=True
+DIAG2_FETCH OK
+DIAG3_FETCH OK

@@ -1,0 +1,25 @@
+{
+ "dftdiag2": "0.1.0",
+ "dftdiag3": "0.1.0",
+ "diff": {
+  "cutoff": null,
+  "fails": [
+   "no candidate cutoff with |residual| <= 1 meV/atom and |dP| <= 5 kbar"
+  ],
+  "residual_meV_per_atom": {
+   "40": 125.29618853907726,
+   "60": 11.79648363873656,
+   "80": 2.296852643214504,
+   "100": 0.6000261840844313,
+   "120": 0.0
+  },
+  "same_ref": true,
+  "verdict": "NONE",
+  "version": "0.1.0"
+ },
+ "fails_0.9": [
+  "rule1: no candidate cutoff within 1 meV/atom and 5 kbar of the reference"
+ ],
+ "rule1_cutoff": null,
+ "verdict_0.9": "NOT USABLE"
+}

@@ -1,0 +1,3 @@
+DIAG3_VERDICT_0.9 NOT USABLE cutoff=None (rules of AMENDMENT-HPIMD-0.9, unchanged)
+DIAG3_DIFF residual_meV_per_atom={"100": 0.6, "120": 0.0, "40": 125.2962, "60": 11.7965, "80": 2.2969} (Mg2IrH6 error minus fcc-Ir error, per atom of 9)
+DIAG3_DIFF_VERDICT NONE cutoff=None fails=["no candidate cutoff with |residual| <= 1 meV/atom and |dP| <= 5 kbar"] (information only)

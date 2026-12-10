@@ -1,0 +1,62 @@
+{
+ "H": {
+  "bytes": 358608,
+  "choice_index": 1,
+  "file": "H.pbesol-kjpaw_psl.0.1.UPF",
+  "header": {
+   "core_correction": "F",
+   "element": "H",
+   "functional": "SLA  PW   PSX  PSC",
+   "info_line": "Suggested minimum cutoff for wavefunctions:  46. Ry",
+   "l_max": "0",
+   "mesh_size": "929",
+   "number_of_proj": "2",
+   "pseudo_type": "PAW",
+   "relativistic": "scalar",
+   "xc_line": "functional=\" SLA  PW   PSX  PSC\"",
+   "z_valence": "1.000000000000000E+000"
+  },
+  "sha256": "661df1285534b12d58f2dc0340361cac2f8e14f67cd4a533da54fa43a30449bb",
+  "url": "https://pseudopotentials.quantum-espresso.org/upf_files/H.pbesol-kjpaw_psl.0.1.UPF"
+ },
+ "Ir": {
+  "bytes": 1905214,
+  "choice_index": 1,
+  "file": "Ir.pbesol-n-kjpaw_psl.0.2.3.UPF",
+  "header": {
+   "core_correction": "T",
+   "element": "Ir",
+   "functional": "SLA  PW   PSX  PSC",
+   "info_line": "Suggested minimum cutoff for wavefunctions:  27. Ry",
+   "l_max": "2",
+   "mesh_size": "1277",
+   "number_of_proj": "6",
+   "pseudo_type": "PAW",
+   "relativistic": "scalar",
+   "xc_line": "functional=\" SLA  PW   PSX  PSC\"",
+   "z_valence": "9.000000000000000E+000"
+  },
+  "sha256": "222391d26b6eceebdd5c55403a10582435ccbc9bb8058bc5fc6f34865beb958b",
+  "url": "https://pseudopotentials.quantum-espresso.org/upf_files/Ir.pbesol-n-kjpaw_psl.0.2.3.UPF"
+ },
+ "Mg": {
+  "bytes": 956040,
+  "choice_index": 0,
+  "file": "Mg.pbesol-spnl-kjpaw_psl.1.0.0.UPF",
+  "header": {
+   "core_correction": "true",
+   "element": "Mg",
+   "functional": "SLA  PW   PSX  PSC",
+   "info_line": "Suggested minimum cutoff for wavefunctions:  58. Ry",
+   "l_max": "1",
+   "mesh_size": "1129",
+   "number_of_proj": "4",
+   "pseudo_type": "PAW",
+   "relativistic": "scalar",
+   "xc_line": "<PP_HEADER generated=\"Generated using &quot;atomic&quot; code by A. Dal Corso  v.6.3\" author=\"ADC\" date=\" 6Sep2018\" comment=\"\" element=\"Mg\" pseudo_type=\"PAW\" relativistic=\"scalar\" is_ultrasoft=\"true\" ",
+   "z_valence": "1.000000000000e1"
+  },
+  "sha256": "ecd77be55cbec4cb1ae6af21fb88f65700173a1128a42ad94e74572214e4cd9d",
+  "url": "https://pseudopotentials.quantum-espresso.org/upf_files/Mg.pbesol-spnl-kjpaw_psl.1.0.0.UPF"
+ }
+}

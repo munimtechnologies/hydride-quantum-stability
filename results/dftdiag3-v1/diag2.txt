@@ -1,0 +1,7 @@
+DIAG2_A ref=120 dE_meV_per_atom={"40": 126.5924, "60": 12.1048, "80": 2.4089, "100": 0.6239, "120": 0.0} dP_kbar={"40": -160.11, "60": -2.3, "80": -2.46, "100": 0.51, "120": 0.0} P_kbar={"40": -158.69, "60": -0.88, "80": -1.04, "100": 1.93, "120": 1.42}
+DIAG2_C_CONV ref=120 Ir_dE_meV_per_atom={"40": 11.6655, "60": 2.7753, "80": 1.0086, "100": 0.2148, "120": 0.0}
+DIAG2_B P_fd_kbar={"40": 8.7431, "60": 5.8953, "80": 5.8587}
+DIAG2_C Ir_a0={"40": 3.8433, "60": 3.8432, "80": 3.8432} (check 3.84 A)
+DIAG2_D Mg_a0={"40": 3.1717, "60": 3.1807, "80": 3.1811} (check 3.19 A)
+DIAG2_XC all_pbesol=True values=['SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)']
+DIAG2_VERDICT NOT USABLE cutoff=None dual=8 fails=["rule1: no candidate cutoff within 1 meV/atom and 5 kbar of the reference"]

@@ -1,0 +1,43 @@
+DIAG2_RUN A_v1.00_e40 rc=0 conv=True E=-999.58302494 Ry P=-158.69 kbar V=71.836 s=15 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN A_v1.00_e60 rc=0 conv=True E=-999.65875703 Ry P=-0.88 kbar V=71.836 s=27 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN A_v1.00_e80 rc=0 conv=True E=-999.66517077 Ry P=-1.04 kbar V=71.836 s=43 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN A_v1.00_e120 rc=0 conv=True E=-999.66676424 Ry P=1.42 kbar V=71.836 s=95 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN A_v1.00_e100 rc=0 conv=True E=-999.66635154 Ry P=1.93 kbar V=71.836 s=64 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN C_a3.80_e40 rc=0 conv=True E=-711.51804383 Ry P=128.65 kbar V=13.718 s=6 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN C_a3.80_e60 rc=0 conv=True E=-711.51869725 Ry P=135.06 kbar V=13.718 s=8 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN C_a3.80_e80 rc=0 conv=True E=-711.5188271 Ry P=135.78 kbar V=13.718 s=14 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN C_a3.80_e100 rc=0 conv=True E=-711.51888544 Ry P=135.94 kbar V=13.718 s=17 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN C_a3.80_e120 rc=0 conv=True E=-711.51890123 Ry P=135.98 kbar V=13.718 s=23 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN B_v0.94_e40 rc=0 conv=True E=-999.57316458 Ry P=-82.36 kbar V=67.526 s=16 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN B_v1.06_e40 rc=0 conv=True E=-999.57662204 Ry P=-215.56 kbar V=76.146 s=17 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN B_v0.94_e60 rc=0 conv=True E=-999.65002724 Ry P=87.07 kbar V=67.526 s=26 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN B_v1.06_e60 rc=0 conv=True E=-999.65235853 Ry P=-66.32 kbar V=76.146 s=26 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN B_v0.94_e80 rc=0 conv=True E=-999.65648521 Ry P=86.96 kbar V=67.526 s=38 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN B_v1.06_e80 rc=0 conv=True E=-999.65880202 Ry P=-66.39 kbar V=76.146 s=45 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN C_a3.70_e40 rc=0 conv=True E=-711.50141003 Ry P=577.26 kbar V=12.663 s=4 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN C_a3.90_e40 rc=0 conv=True E=-711.51684062 Ry P=-167.23 kbar V=14.830 s=6 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN C_a3.70_e60 rc=0 conv=True E=-711.50204696 Ry P=584.0 kbar V=12.663 s=7 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN C_a3.90_e60 rc=0 conv=True E=-711.51748179 Ry P=-161.48 kbar V=14.830 s=8 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN C_a3.70_e80 rc=0 conv=True E=-711.50218057 Ry P=584.8 kbar V=12.663 s=13 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN C_a3.90_e80 rc=0 conv=True E=-711.51760334 Ry P=-160.9 kbar V=14.830 s=14 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN D_a3.10_e40 rc=0 conv=True E=-280.9562741 Ry P=-253.19 kbar V=41.899 s=11 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN D_a3.19_e40 rc=0 conv=True E=-280.95788132 Ry P=-267.36 kbar V=45.655 s=9 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN D_a3.28_e40 rc=0 conv=True E=-280.9540656 Ry P=-272.4 kbar V=49.629 s=10 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN D_a3.10_e60 rc=0 conv=True E=-281.03450214 Ry P=26.92 kbar V=41.899 s=22 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN D_a3.19_e60 rc=0 conv=True E=-281.03662241 Ry P=-8.63 kbar V=45.655 s=19 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN D_a3.28_e60 rc=0 conv=True E=-281.03339759 Ry P=-33.3 kbar V=49.629 s=30 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN D_a3.10_e80 rc=0 conv=True E=-281.04097056 Ry P=26.51 kbar V=41.899 s=37 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN D_a3.19_e80 rc=0 conv=True E=-281.04312313 Ry P=-9.04 kbar V=45.655 s=30 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_RUN D_a3.28_e80 rc=0 conv=True E=-281.03990562 Ry P=-33.6 kbar V=49.629 s=29 xc=SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)
+DIAG2_A ref=120 dE_meV_per_atom={"40": 126.5924, "60": 12.1048, "80": 2.4089, "100": 0.6239, "120": 0.0} dP_kbar={"40": -160.11, "60": -2.3, "80": -2.46, "100": 0.51, "120": 0.0} P_kbar={"40": -158.69, "60": -0.88, "80": -1.04, "100": 1.93, "120": 1.42}
+DIAG2_C_CONV ref=120 Ir_dE_meV_per_atom={"40": 11.6655, "60": 2.7753, "80": 1.0086, "100": 0.2148, "120": 0.0}
+DIAG2_B P_fd_kbar={"40": 8.7431, "60": 5.8953, "80": 5.8587}
+DIAG2_C Ir_a0={"40": 3.8433, "60": 3.8432, "80": 3.8432} (check 3.84 A)
+DIAG2_D Mg_a0={"40": 3.1717, "60": 3.1807, "80": 3.1811} (check 3.19 A)
+DIAG2_XC all_pbesol=True values=['SLA  PW   PSX  PSC (   1   4  10   8   0   0   0)']
+DIAG2_VERDICT NOT USABLE cutoff=None dual=8 fails=["rule1: no candidate cutoff within 1 meV/atom and 5 kbar of the reference"]
+DIAG2_DONE s=729
+DIAG3_VERDICT_0.9 NOT USABLE cutoff=None (rules of AMENDMENT-HPIMD-0.9, unchanged)
+DIAG3_DIFF residual_meV_per_atom={"100": 0.6, "120": 0.0, "40": 125.2962, "60": 11.7965, "80": 2.2969} (Mg2IrH6 error minus fcc-Ir error, per atom of 9)
+DIAG3_DIFF_VERDICT NONE cutoff=None fails=["no candidate cutoff with |residual| <= 1 meV/atom and |dP| <= 5 kbar"] (information only)
+DIAG3_DONE rc=0
