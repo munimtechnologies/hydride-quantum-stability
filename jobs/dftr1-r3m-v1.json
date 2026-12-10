@@ -1,0 +1,23 @@
+{
+ "name": "dftr1-r3m-v1",
+ "kind": "compete",
+ "workdir": "E:/MV2-Pursuit/work/20261210T024339Z-science/dftr1",
+ "image": "python:3.12",
+ "setup": [
+  "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends quantum-espresso > /tmp/apt.log 2>&1; rc=$?; tail -n 5 /tmp/apt.log; which pw.x; exit $rc"
+ ],
+ "run": [
+  "date +%s > /out/t0.txt; cd /work && python check_order_r1.py > /out/order.txt 2>&1; rc=$?; cut -c1-400 /out/order.txt; exit $rc",
+  "cd /work && python dftr1.py fetch > /out/fetch.txt 2>&1; rc=$?; cat /out/fetch.txt; exit $rc",
+  "cd /work && python -m unittest -v test_dftr1 > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tests.txt; fi; exit $rc",
+  "cd /work && sha256sum dftr1.py test_dftr1.py check_order_r1.py dftzpe_core.py mlorder_core.py | tee /out/sha256.txt; (dpkg -s quantum-espresso | grep -E '^Version'; which pw.x) > /out/versions.txt 2>&1; cat /out/versions.txt",
+  "cd /work && python dftr1.py prep --pseudo-root /work/pseudo --out /out > /out/prep.txt 2>&1; rc=$?; cut -c1-300 /out/prep.txt; exit $rc",
+  "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 OMPI_MCA_btl_vader_single_copy_mechanism=none && python dftr1.py run --struct Mg2IrH7-R-3m --pseudo-root /work/pseudo --out /out --budget-s 41000 --t0-file /out/t0.txt --job-minutes 720 > /out/run.txt 2>&1; rc=$?; grep -E '^R1RUN_' /out/run.txt | cut -c1-600; tail -n 5 /out/run.txt; exit $rc"
+ ],
+ "network": true,
+ "data_urls": [],
+ "data_key": "dftr1",
+ "cpu": 1,
+ "memory_gb": 1.5,
+ "timeout_minutes": 720
+}
