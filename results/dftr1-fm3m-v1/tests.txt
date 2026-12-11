@@ -1,0 +1,32 @@
+test_amm2_orientation (test_dftr1.TestCells.test_amm2_orientation) ... ok
+test_amm2_rows_refuses_other_shapes (test_dftr1.TestCells.test_amm2_rows_refuses_other_shapes) ... ok
+test_other_cells_are_qe_cell (test_dftr1.TestCells.test_other_cells_are_qe_cell) ... ok
+test_dolui_numbers_replicate (test_dftr1.TestGrade.test_dolui_numbers_replicate) ... ok
+test_missing_psl_is_fine (test_dftr1.TestGrade.test_missing_psl_is_fine) ... ok
+test_not_replicated_and_contradicted (test_dftr1.TestGrade.test_not_replicated_and_contradicted) ... ok
+test_repeat_moves_too_much (test_dftr1.TestGrade.test_repeat_moves_too_much) ... ok
+test_unconverged (test_dftr1.TestGrade.test_unconverged) ... ok
+test_cutoffs_and_restore (test_dftr1.TestInput.test_cutoffs_and_restore) ... ok
+test_deadline (test_dftr1.TestInput.test_deadline) ... ok
+test_output_helpers (test_dftr1.TestInput.test_output_helpers) ... ok
+test_blob_sha1 (test_dftr1.TestPins.test_blob_sha1) ... ok
+test_fetch_refuses_other_bytes (test_dftr1.TestPins.test_fetch_refuses_other_bytes) ... R1_FETCH FAIL dftzpe_core.py @ 86e7132e blob=16e8f999afa604f9e7f33f66cbd0da5a442d1964 size=12 sha256=fd611b728e7fda802b450bbdbe84ef6e625e2a0b4df4dae2eff07e5442fdcc53
+R1_FETCH FAIL mlorder_core.py @ 4fe1ffc7 blob=16e8f999afa604f9e7f33f66cbd0da5a442d1964 size=12 sha256=fd611b728e7fda802b450bbdbe84ef6e625e2a0b4df4dae2eff07e5442fdcc53
+ok
+test_pinned_versions (test_dftr1.TestPins.test_pinned_versions) ... ok
+test_prep_requires_gbrv (test_dftr1.TestPins.test_prep_requires_gbrv) ... R1_UPF gbrv H h_pbesol_v1.4.uspp.F.UPF sha256=2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881 PIN FAIL
+R1_UPF gbrv Ir ir_pbesol_v1.2.uspp.F.UPF sha256=2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881 PIN FAIL
+R1_UPF gbrv Mg mg_pbesol_v1.4.uspp.F.UPF sha256=2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881 PIN FAIL
+R1_UPF psl H H.pbesol-kjpaw_psl.0.1.UPF sha256=2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881 PIN FAIL
+R1_UPF psl Ir Ir.pbesol-n-kjpaw_psl.0.2.3.UPF sha256=2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881 PIN FAIL
+R1_UPF psl Mg Mg.pbesol-spnl-kjpaw_psl.1.0.0.UPF sha256=2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881 PIN FAIL
+R1_PREP FAIL gbrv=False psl=False
+ok
+test_pseudo_pins (test_dftr1.TestPins.test_pseudo_pins) ... ok
+test_frozen_numbers (test_dftr1.TestSettings.test_frozen_numbers) ... ok
+test_meshes_match_amendment_07 (test_dftr1.TestSettings.test_meshes_match_amendment_07) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.014s
+
+OK

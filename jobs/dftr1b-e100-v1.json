@@ -1,0 +1,25 @@
+{
+ "name": "dftr1b-e100-v1",
+ "kind": "compete",
+ "workdir": "E:/MV2-Pursuit/work/20261211T213921Z-science/dftr1b",
+ "image": "python:3.12",
+ "setup": [
+  "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends quantum-espresso > /tmp/apt.log 2>&1; rc=$?; tail -n 5 /tmp/apt.log; which pw.x; exit $rc"
+ ],
+ "run": [
+  "cd /work && python check_order_r1b.py > /out/order.txt 2>&1; rc=$?; cut -c1-300 /out/order.txt | tail -n 20; exit $rc",
+  "cd /work && python dftr1b.py fetch > /out/fetch.txt 2>&1; rc=$?; cut -c1-400 /out/fetch.txt; exit $rc",
+  "cd /work && python -m unittest -v test_dftr1b > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED|skipped' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tests.txt; fi; exit $rc",
+  "cd /work && sha256sum dftr1b.py test_dftr1b.py check_order_r1b.py dftr1.py frozen/*.json frozen/*/pw.in | tee /out/sha256.txt; (dpkg -s quantum-espresso | grep -E '^Version'; which pw.x) > /out/versions.txt 2>&1; cat /out/versions.txt",
+  "cd /work && python dftr1b.py prep --pseudo-root /work/pseudo --out /out > /out/prep.txt 2>&1; rc=$?; cut -c1-300 /out/prep.txt; exit $rc",
+  "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 OMPI_MCA_btl_vader_single_copy_mechanism=none && python dftr1b.py run --struct Mg2IrH5-Cc --out /out --limit-s 14400 > /out/run_cc.txt 2>&1; rc=$?; cut -c1-600 /out/run_cc.txt | tail -n 5; exit $rc",
+  "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 OMPI_MCA_btl_vader_single_copy_mechanism=none && python dftr1b.py run --struct Mg2IrH6-Amm2 --out /out --limit-s 14400 > /out/run_amm2.txt 2>&1; rc=$?; cut -c1-600 /out/run_amm2.txt | tail -n 5; exit $rc",
+  "cd /work && python dftr1b.py grade --out /out > /out/grade.txt 2>&1; rc=$?; cut -c1-600 /out/grade.txt | tail -n 12; exit $rc"
+ ],
+ "network": true,
+ "data_urls": [],
+ "data_key": "dftr1",
+ "cpu": 1,
+ "memory_gb": 4,
+ "timeout_minutes": 690
+}

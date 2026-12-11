@@ -1,0 +1,262 @@
+{
+ "dftr1": "0.1.0",
+ "dftzpe_core": "0.1.1",
+ "dual": 8.0,
+ "ecut_repeat_ry": 100.0,
+ "ecut_ry": 80.0,
+ "energies": {
+  "gbrv100": {
+   "energy_ry": -440.18516267,
+   "ev_per_fu": -5989.024240583214,
+   "ok": true,
+   "pressure_kbar": 0.73
+  },
+  "gbrv80": {
+   "energy_ry": -440.1843185,
+   "ev_per_fu": -5989.0127550652505,
+   "ok": true,
+   "pressure_kbar": 0.32
+  },
+  "psl100": {
+   "energy_ry": -1000.85479335,
+   "ev_per_fu": -13617.323178997676,
+   "ok": true,
+   "pressure_kbar": 3.64
+  }
+ },
+ "final": {
+  "atoms_crystal": [
+   [
+    "H",
+    0.1014659488,
+    0.1014659488,
+    0.6087663776
+   ],
+   [
+    "H",
+    0.5,
+    0.5,
+    0.5
+   ],
+   [
+    "H",
+    0.8985340512,
+    0.8985340512,
+    0.3912336224
+   ],
+   [
+    "H",
+    0.1014659488,
+    0.6087663776,
+    0.1014659488
+   ],
+   [
+    "H",
+    0.8985340512,
+    0.3912336224,
+    0.8985340512
+   ],
+   [
+    "H",
+    0.6087663776,
+    0.1014659488,
+    0.1014659488
+   ],
+   [
+    "H",
+    0.3912336224,
+    0.8985340512,
+    0.8985340512
+   ],
+   [
+    "Mg",
+    0.3905327751,
+    0.3905327751,
+    0.3905327751
+   ],
+   [
+    "Mg",
+    0.6094672249,
+    0.6094672249,
+    0.6094672249
+   ],
+   [
+    "Ir",
+    0.0,
+    0.0,
+    0.0
+   ]
+  ],
+  "cellpar": [
+   6.083307702648971,
+   6.083307702352259,
+   6.083307702648971,
+   44.25306255927277,
+   44.253062570150576,
+   44.25306255927277
+  ],
+  "fresh_basis_pressure_kbar": 0.05,
+  "ir_h_after": [
+   6
+  ],
+  "ir_h_before": [
+   6
+  ],
+  "rows_angstrom": [
+   [
+    2.291297675,
+    -1.322881329,
+    5.477825532
+   ],
+   [
+    0.0,
+    2.645762658,
+    5.477825532
+   ],
+   [
+    -2.291297675,
+    -1.322881329,
+    5.477825532
+   ]
+  ],
+  "volume_a3": 99.62351197955999,
+  "volume_dolui_a3": 100.588817128868
+ },
+ "k_e": [
+  7,
+  7,
+  7
+ ],
+ "k_relax": [
+  4,
+  4,
+  4
+ ],
+ "label": "pseudopotential gate: rule 1d, post hoc for GBRV",
+ "mlorder_core": "0.1.0",
+ "n_fu": 1,
+ "nat": 10,
+ "orientation": {
+  "cellpar": [
+   6.143789999999999,
+   6.143789999999999,
+   6.143789999999999,
+   43.72909,
+   43.72909000000001,
+   43.72909
+  ],
+  "pred_sym_ops": 12,
+  "rows_angstrom": [
+   [
+    2.288030706454745,
+    -1.3209951442857764,
+    5.546714602284275
+   ],
+   [
+    0.0,
+    2.6419902885715527,
+    5.546714602284275
+   ],
+   [
+    -2.288030706454745,
+    -1.3209951442857764,
+    5.546714602284275
+   ]
+  ]
+ },
+ "relax_converged": true,
+ "smearing": "mv 0.02 Ry",
+ "status": "done",
+ "steps": {
+  "e_gbrv100": {
+   "ecut_ry": 100.0,
+   "energy_ry": -440.18516267,
+   "job_done": true,
+   "kmesh": [
+    7,
+    7,
+    7
+   ],
+   "n_scf": 1,
+   "pressure_kbar": 0.73,
+   "qe_sym_ops": 12,
+   "rc": 0,
+   "scf_ok": true,
+   "seconds": 1014.7,
+   "xc": "SLA PW PSX PSC"
+  },
+  "e_gbrv80": {
+   "ecut_ry": 80.0,
+   "energy_ry": -440.1843185,
+   "job_done": true,
+   "kmesh": [
+    7,
+    7,
+    7
+   ],
+   "n_scf": 1,
+   "pressure_kbar": 0.32,
+   "qe_sym_ops": 12,
+   "rc": 0,
+   "scf_ok": true,
+   "seconds": 732.4,
+   "xc": "SLA PW PSX PSC"
+  },
+  "e_psl100": {
+   "ecut_ry": 100.0,
+   "energy_ry": -1000.85479335,
+   "job_done": true,
+   "kmesh": [
+    7,
+    7,
+    7
+   ],
+   "n_scf": 1,
+   "pressure_kbar": 3.64,
+   "qe_sym_ops": 12,
+   "rc": 0,
+   "scf_ok": true,
+   "seconds": 8549.9,
+   "xc": "SLA PW PSX PSC"
+  },
+  "relax1": {
+   "converged": true,
+   "ecut_ry": 80.0,
+   "energy_ry": -440.18399473,
+   "job_done": true,
+   "kmesh": [
+    4,
+    4,
+    4
+   ],
+   "n_scf": 18,
+   "pressure_kbar": 0.02,
+   "qe_sym_ops": 12,
+   "rc": 0,
+   "scf_ok": true,
+   "seconds": 6433.0,
+   "xc": "SLA PW PSX PSC"
+  },
+  "relax2": {
+   "converged": true,
+   "ecut_ry": 80.0,
+   "energy_ry": -440.18399473,
+   "job_done": true,
+   "kmesh": [
+    4,
+    4,
+    4
+   ],
+   "n_scf": 2,
+   "pressure_kbar": 0.05,
+   "qe_sym_ops": 12,
+   "rc": 0,
+   "scf_ok": true,
+   "seconds": 601.3,
+   "xc": "SLA PW PSX PSC"
+  }
+ },
+ "struct": "Mg2IrH7-R-3m",
+ "structure_from": "relax2",
+ "total_s": 17332.0
+}

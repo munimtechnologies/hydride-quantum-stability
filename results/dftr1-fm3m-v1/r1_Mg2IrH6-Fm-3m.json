@@ -1,0 +1,256 @@
+{
+ "dftr1": "0.1.0",
+ "dftzpe_core": "0.1.1",
+ "dual": 8.0,
+ "ecut_repeat_ry": 100.0,
+ "ecut_ry": 80.0,
+ "energies": {
+  "gbrv100": {
+   "energy_ry": -438.9938945,
+   "ev_per_fu": -5972.816211435003,
+   "ok": true,
+   "pressure_kbar": 0.56
+  },
+  "gbrv80": {
+   "energy_ry": -438.99304556,
+   "ev_per_fu": -5972.8046610178835,
+   "ok": true,
+   "pressure_kbar": 0.02
+  },
+  "psl100": {
+   "energy_ry": -999.66285266,
+   "ev_per_fu": -13601.105999748726,
+   "ok": true,
+   "pressure_kbar": 4.48
+  }
+ },
+ "final": {
+  "atoms_crystal": [
+   [
+    "H",
+    0.2392254667,
+    0.2392254667,
+    0.7607745333
+   ],
+   [
+    "H",
+    0.2392254667,
+    0.7607745333,
+    0.7607745333
+   ],
+   [
+    "H",
+    0.7607745333,
+    0.2392254667,
+    0.7607745333
+   ],
+   [
+    "H",
+    0.7607745333,
+    0.7607745333,
+    0.2392254667
+   ],
+   [
+    "H",
+    0.7607745333,
+    0.2392254667,
+    0.2392254667
+   ],
+   [
+    "H",
+    0.2392254667,
+    0.7607745333,
+    0.2392254667
+   ],
+   [
+    "Mg",
+    0.75,
+    0.75,
+    0.75
+   ],
+   [
+    "Mg",
+    0.25,
+    0.25,
+    0.25
+   ],
+   [
+    "Ir",
+    0.5,
+    0.5,
+    0.5
+   ]
+  ],
+  "cellpar": [
+   4.659630912421921,
+   4.659630912421921,
+   4.659630912421921,
+   60.00000000000001,
+   60.00000000000001,
+   60.00000000000001
+  ],
+  "fresh_basis_pressure_kbar": 0.14,
+  "ir_h_after": [
+   6
+  ],
+  "ir_h_before": [
+   6
+  ],
+  "rows_angstrom": [
+   [
+    0.0,
+    3.294856616,
+    3.294856616
+   ],
+   [
+    3.294856616,
+    0.0,
+    3.294856616
+   ],
+   [
+    3.294856616,
+    3.294856616,
+    0.0
+   ]
+  ],
+  "volume_a3": 71.53845481440939,
+  "volume_dolui_a3": 71.835913608101
+ },
+ "k_e": [
+  10,
+  10,
+  10
+ ],
+ "k_relax": [
+  6,
+  6,
+  6
+ ],
+ "label": "pseudopotential gate: rule 1d, post hoc for GBRV",
+ "mlorder_core": "0.1.0",
+ "n_fu": 1,
+ "nat": 9,
+ "orientation": {
+  "cellpar": [
+   4.66608,
+   4.66608,
+   4.66608,
+   60.00000000000001,
+   60.00000000000001,
+   60.00000000000001
+  ],
+  "pred_sym_ops": 48,
+  "rows_angstrom": [
+   [
+    0.0,
+    3.2994168095589256,
+    3.2994168095589256
+   ],
+   [
+    3.2994168095589256,
+    0.0,
+    3.2994168095589256
+   ],
+   [
+    3.2994168095589256,
+    3.2994168095589256,
+    0.0
+   ]
+  ]
+ },
+ "relax_converged": true,
+ "smearing": "mv 0.02 Ry",
+ "status": "done",
+ "steps": {
+  "e_gbrv100": {
+   "ecut_ry": 100.0,
+   "energy_ry": -438.9938945,
+   "job_done": true,
+   "kmesh": [
+    10,
+    10,
+    10
+   ],
+   "n_scf": 1,
+   "pressure_kbar": 0.56,
+   "qe_sym_ops": 48,
+   "rc": 0,
+   "scf_ok": true,
+   "seconds": 391.1,
+   "xc": "SLA PW PSX PSC"
+  },
+  "e_gbrv80": {
+   "ecut_ry": 80.0,
+   "energy_ry": -438.99304556,
+   "job_done": true,
+   "kmesh": [
+    10,
+    10,
+    10
+   ],
+   "n_scf": 1,
+   "pressure_kbar": 0.02,
+   "qe_sym_ops": 48,
+   "rc": 0,
+   "scf_ok": true,
+   "seconds": 310.0,
+   "xc": "SLA PW PSX PSC"
+  },
+  "e_psl100": {
+   "ecut_ry": 100.0,
+   "energy_ry": -999.66285266,
+   "job_done": true,
+   "kmesh": [
+    10,
+    10,
+    10
+   ],
+   "n_scf": 1,
+   "pressure_kbar": 4.48,
+   "qe_sym_ops": 48,
+   "rc": 0,
+   "scf_ok": true,
+   "seconds": 315.5,
+   "xc": "SLA PW PSX PSC"
+  },
+  "relax1": {
+   "converged": true,
+   "ecut_ry": 80.0,
+   "energy_ry": -438.99260715,
+   "job_done": true,
+   "kmesh": [
+    6,
+    6,
+    6
+   ],
+   "n_scf": 7,
+   "pressure_kbar": 0.1,
+   "qe_sym_ops": 48,
+   "rc": 0,
+   "scf_ok": true,
+   "seconds": 981.9,
+   "xc": "SLA PW PSX PSC"
+  },
+  "relax2": {
+   "converged": true,
+   "ecut_ry": 80.0,
+   "energy_ry": -438.99260715,
+   "job_done": true,
+   "kmesh": [
+    6,
+    6,
+    6
+   ],
+   "n_scf": 2,
+   "pressure_kbar": 0.14,
+   "qe_sym_ops": 48,
+   "rc": 0,
+   "scf_ok": true,
+   "seconds": 335.6,
+   "xc": "SLA PW PSX PSC"
+  }
+ },
+ "struct": "Mg2IrH6-Fm-3m",
+ "structure_from": "relax2",
+ "total_s": 2334.2
+}

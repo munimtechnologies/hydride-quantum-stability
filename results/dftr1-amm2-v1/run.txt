@@ -1,0 +1,7 @@
+R1RUN_STEP Mg2IrH6-Amm2 relax1 rc=0 s=10461 done=True conv=True E=-877.99935014 Ry P=-0.03 kbar sym=4 nscf=16
+R1RUN_STEP Mg2IrH6-Amm2 relax2 rc=0 s=1541 done=True conv=True E=-877.99935014 Ry P=-0.02 kbar sym=4 nscf=2
+R1RUN_RELAX Mg2IrH6-Amm2 converged=True P_fresh=-0.02 kbar V=143.942 (Dolui 144.380) A3 IrH [5, 6] -> [5, 6]
+R1RUN_STEP Mg2IrH6-Amm2 e_gbrv80 rc=0 s=2230 done=True conv=True E=-877.99859852 Ry P=0.11 kbar sym=4 nscf=1
+R1RUN_STEP Mg2IrH6-Amm2 e_gbrv100 rc=-9 s=359 done=False conv=False E=None Ry P=None kbar sym=4 nscf=0
+R1RUN_STEP Mg2IrH6-Amm2 e_psl100 rc=0 s=2340 done=True conv=True E=-1999.33901772 Ry P=4.3 kbar sym=4 nscf=1
+R1RUN_DONE struct=Mg2IrH6-Amm2 status=done converged=True gbrv80=-5972.889746940967 gbrv100=None psl100=-13601.19656196329

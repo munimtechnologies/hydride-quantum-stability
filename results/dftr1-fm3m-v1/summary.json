@@ -1,0 +1,101 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "dftr1-fm3m-v1",
+ "id": "9bb8eef16b0a",
+ "field": "science",
+ "run": "20261210T024339Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-10T09:53:20.966873+00:00",
+ "finished_at": "2026-12-10T11:14:43.982761+00:00",
+ "duration_seconds": 4883,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.5,
+  "timeout_minutes": 720
+ },
+ "peak_memory_gb": 0.32,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-apt-get",
+   "cmd": "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends quantum-espresso > /tmp/apt.log 2>&1; rc=$?; tail -n 5 /tmp/apt.log; which pw.x; exit $rc",
+   "exit": 0,
+   "seconds": 25
+  },
+  {
+   "step": "run-01-date",
+   "cmd": "date +%s > /out/t0.txt; cd /work && python check_order_r1.py > /out/order.txt 2>&1; rc=$?; cut -c1-400 /out/order.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python dftr1.py fetch > /out/fetch.txt 2>&1; rc=$?; cat /out/fetch.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && python -m unittest -v test_dftr1 > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 40 /out/tests.txt; fi; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && sha256sum dftr1.py test_dftr1.py check_order_r1.py dftzpe_core.py mlorder_core.py | tee /out/sha256.txt; (dpkg -s quantum-espresso | grep -E '^Version'; which pw.x) > /out/versions.txt 2>&1; cat /out/versions.txt",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work && python dftr1.py prep --pseudo-root /work/pseudo --out /out > /out/prep.txt 2>&1; rc=$?; cut -c1-300 /out/prep.txt; exit $rc",
+   "exit": 0,
+   "seconds": 5
+  },
+  {
+   "step": "run-06-cd",
+   "cmd": "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 OMPI_MCA_btl_vader_single_copy_mechanism=none && python dftr1.py run --struct Mg2IrH6-Fm-3m --pseudo-root /work/pseudo --out /out --budget-s 41000 --t0-file /out/t0.txt --job-minutes 720 > /out/run.txt 2>&1; rc=$?; grep -E '^R1RUN_' /out/run.txt | cut -c1-600; tai",
+   "exit": 0,
+   "seconds": 2335
+  }
+ ],
+ "out_files": [
+  "fetch.txt",
+  "order.txt",
+  "prep.txt",
+  "pseudo_info.json",
+  "qe/Mg2IrH6-Fm-3m/e_gbrv100/pw.in",
+  "qe/Mg2IrH6-Fm-3m/e_gbrv100/pw.out",
+  "qe/Mg2IrH6-Fm-3m/e_gbrv80/pw.in",
+  "qe/Mg2IrH6-Fm-3m/e_gbrv80/pw.out",
+  "qe/Mg2IrH6-Fm-3m/e_psl100/pw.in",
+  "qe/Mg2IrH6-Fm-3m/e_psl100/pw.out",
+  "qe/Mg2IrH6-Fm-3m/relax1/pw.in",
+  "qe/Mg2IrH6-Fm-3m/relax1/pw.out",
+  "qe/Mg2IrH6-Fm-3m/relax2/pw.in",
+  "qe/Mg2IrH6-Fm-3m/relax2/pw.out",
+  "r1_Mg2IrH6-Fm-3m.json",
+  "run.txt",
+  "sha256.txt",
+  "t0.txt",
+  "tests.txt",
+  "versions.txt"
+ ],
+ "out_files_total": 20,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-06-cd stdout] rue conv=True E=-438.99260715 Ry P=0.14 kbar sym=48 nscf=2\nR1RUN_RELAX Mg2IrH6-Fm-3m converged=True P_fresh=0.14 kbar V=71.538 (Dolui 71.836) A3 IrH [6] -> [6]\nR1RUN_STEP Mg2IrH6-Fm-3m e_gbrv80 rc=0 s=310 done=True conv=True E=-438.99304556 Ry P=0.02 kbar sym=48 nscf=1\nR1RUN_STEP Mg2IrH6-Fm-3m e_gbrv100 rc=0 s=391 done=True conv=True E=-438.9938945 Ry P=0.56 kbar sym=48 nscf=1\nR1RUN_STEP Mg2IrH6-Fm-3m e_psl100 rc=0 s=316 done=True conv=True E=-999.66285266 Ry P=4.48 kbar sym=48 nscf=1\nR1RUN_DONE struct=Mg2IrH6-Fm-3m status=done converged=True gbrv80=-5972.8046610178835 gbrv100=-5972.816211435003 psl100=-13601.105999748726\nR1RUN_RELAX Mg2IrH6-Fm-3m converged=True P_fresh=0.14 kbar V=71.538 (Dolui 71.836) A3 IrH [6] -> [6]\nR1RUN_STEP Mg2IrH6-Fm-3m e_gbrv80 rc=0 s=310 done=True conv=True E=-438.99304556 Ry P=0.02 kbar sym=48 nscf=1\nR1RUN_STEP Mg2IrH6-Fm-3m e_gbrv100 rc=0 s=391 done=True conv=True E=-438.9938945 Ry P=0.56 kbar sym=48 nscf=1\nR1RUN_STEP Mg2IrH6-Fm-3m e_psl100 rc=0 s=316 done=True conv=True E=-999.66285266 Ry P=4.48 kbar sym=48 nscf=1\nR1RUN_DONE struct=Mg2IrH6-Fm-3m status=done converged=True gbrv80=-5972.8046610178835 gbrv100=-5972.816211435003 psl100=-13601.105999748726\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261210T024339Z-science\\dftr1)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-dftr1, kept for later jobs)"
+ },
+ "note": ""
+}
