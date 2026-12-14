@@ -1,0 +1,24 @@
+test_check_inputs (test_dftr1b.TestFrozen.test_check_inputs) ... ok
+test_check_r1_doc (test_dftr1b.TestFrozen.test_check_r1_doc) ... ok
+test_fetch_refuses_other_bytes (test_dftr1b.TestFrozen.test_fetch_refuses_other_bytes) ... R1B_FETCH FAIL dftr1.py @ 09c1809f sha256_lf=fd611b728e7fda802b450bbdbe84ef6e625e2a0b4df4dae2eff07e5442fdcc53
+R1B_FETCH FAIL dftr1.py @ 09c1809f sha256_lf=None
+ok
+test_note_numbers (test_dftr1b.TestFrozen.test_note_numbers)
+The information values written in NOTE-HPIMD-0.9.2a follow from the frozen energies. ... ok
+test_tables (test_dftr1b.TestFrozen.test_tables) ... ok
+test_completed_large_shift_not_gradable (test_dftr1b.TestGrade.test_completed_large_shift_not_gradable) ... ok
+test_completed_small_shift (test_dftr1b.TestGrade.test_completed_small_shift) ... ok
+test_constants_agree (test_dftr1b.TestGrade.test_constants_agree) ... ok
+test_first_pass_not_gradable (test_dftr1b.TestGrade.test_first_pass_not_gradable) ... ok
+test_one_missing (test_dftr1b.TestGrade.test_one_missing) ... ok
+test_lf (test_dftr1b.TestHelpers.test_lf) ... ok
+test_parsers (test_dftr1b.TestHelpers.test_parsers) ... ok
+test_same (test_dftr1b.TestHelpers.test_same) ... ok
+test_to100 (test_dftr1b.TestHelpers.test_to100) ... ok
+test_to100_refuses (test_dftr1b.TestHelpers.test_to100_refuses) ... ok
+test_merge_only_ok (test_dftr1b.TestMerge.test_merge_only_ok) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.019s
+
+OK

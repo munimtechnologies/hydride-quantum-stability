@@ -1,0 +1,4 @@
+R1GRADE R1=REPLICATED dT80=60.27 dT100=60.27 dTpsl=60.63 (Dolui 60.66) moves -0.01 meV/atom from 80 to 100 Ry
+R1GRADE A1=CONFIRMED dA80=9.45 dA100=9.45 dApsl=10.06 (Dolui 10.76) moves -0.01 meV/atom from 80 to 100 Ry
+R1GRADE label=pseudopotential gate: rule 1d, post hoc for GBRV
+R1B_GRADE R1=REPLICATED A1=CONFIRMED (AMENDMENT-HPIMD-0.9.2b; first pass NOT GRADABLE, energy missing)

@@ -1,0 +1,18 @@
+{
+ "amendment": "AMENDMENT-HPIMD-0.9.2b",
+ "dftr1b": "0.1.0",
+ "energy_ry": -875.76471563,
+ "estimated_ram": "2.16 GB",
+ "ev_per_fu": -5957.692984403943,
+ "frozen_gbrv80_ry": -875.76302565,
+ "input_sha256_lf": "8ba43a6836b5c737be7f79bb5515185ac33008eed992e619f863cc1f995c6992",
+ "job_done": true,
+ "ok": true,
+ "pressure_kbar": 0.26,
+ "rc": 0,
+ "scf_ok": true,
+ "seconds": 3341.5,
+ "shift_80_to_100_meV_per_fu": -11.496674631416681,
+ "struct": "Mg2IrH5-Cc",
+ "tag": "e_gbrv100"
+}

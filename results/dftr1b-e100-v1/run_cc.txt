@@ -1,0 +1,1 @@
+R1B_RUN Mg2IrH5-Cc rc=0 s=3342 ok=True E=-875.76471563 Ry P=0.26 kbar ram=2.16 GB shift=-11.496674631416681 meV/fu

@@ -1,0 +1,1 @@
+R1B_RUN Mg2IrH6-Amm2 rc=0 s=4582 ok=True E=-878.00028873 Ry P=0.65 kbar ram=2.40 GB shift=-11.49823928699334 meV/fu

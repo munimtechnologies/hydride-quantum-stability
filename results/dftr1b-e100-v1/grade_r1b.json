@@ -1,0 +1,86 @@
+{
+ "A1": "CONFIRMED",
+ "A1_why": "moves -0.01 meV/atom from 80 to 100 Ry",
+ "R1": "REPLICATED",
+ "R1_nearer": "Dolui 60.66",
+ "R1_why": "moves -0.01 meV/atom from 80 to 100 Ry",
+ "amendment": "AMENDMENT-HPIMD-0.9.2b",
+ "completion": {
+  "Mg2IrH5-Cc": {
+   "amendment": "AMENDMENT-HPIMD-0.9.2b",
+   "dftr1b": "0.1.0",
+   "energy_ry": -875.76471563,
+   "estimated_ram": "2.16 GB",
+   "ev_per_fu": -5957.692984403943,
+   "frozen_gbrv80_ry": -875.76302565,
+   "input_sha256_lf": "8ba43a6836b5c737be7f79bb5515185ac33008eed992e619f863cc1f995c6992",
+   "job_done": true,
+   "ok": true,
+   "pressure_kbar": 0.26,
+   "rc": 0,
+   "scf_ok": true,
+   "seconds": 3341.5,
+   "shift_80_to_100_meV_per_fu": -11.496674631416681,
+   "struct": "Mg2IrH5-Cc",
+   "tag": "e_gbrv100"
+  },
+  "Mg2IrH6-Amm2": {
+   "amendment": "AMENDMENT-HPIMD-0.9.2b",
+   "dftr1b": "0.1.0",
+   "energy_ry": -878.00028873,
+   "estimated_ram": "2.40 GB",
+   "ev_per_fu": -5972.901245180254,
+   "frozen_gbrv80_ry": -877.99859852,
+   "input_sha256_lf": "96834db48454bf6bb7d82adca1f08a461959436be42f1b06023fdb13c9fb45dc",
+   "job_done": true,
+   "ok": true,
+   "pressure_kbar": 0.65,
+   "rc": 0,
+   "scf_ok": true,
+   "seconds": 4582.3,
+   "shift_80_to_100_meV_per_fu": -11.49823928699334,
+   "struct": "Mg2IrH6-Amm2",
+   "tag": "e_gbrv100"
+  }
+ },
+ "converged": {
+  "Mg2IrH5-Cc": true,
+  "Mg2IrH6-Amm2": true,
+  "Mg2IrH6-Fm-3m": true,
+  "Mg2IrH7-R-3m": true
+ },
+ "dftr1": "0.1.0",
+ "dftr1b": "0.1.0",
+ "first_pass_grades": {
+  "A1": "NOT GRADABLE",
+  "R1": "NOT GRADABLE",
+  "why": "energy missing (100 Ry repeat killed by the 2 GB memory cap)"
+ },
+ "grade_names": {
+  "A1": "A1 (completed, 0.9.2b)",
+  "R1": "R1 (completed, 0.9.2b)"
+ },
+ "label": "pseudopotential gate: rule 1d, post hoc for GBRV",
+ "orderings_meV_per_atom": {
+  "gbrv100": {
+   "dA": 9.448193916695244,
+   "dT": 60.266784286189555
+  },
+  "gbrv80": {
+   "dA": 9.453991453685578,
+   "dT": 60.273375488577585
+  },
+  "psl100": {
+   "dA": 10.06246828486231,
+   "dT": 60.63104270530554
+  }
+ },
+ "psl_minus_gbrv80_dA": 0.6084768311767323,
+ "psl_minus_gbrv80_dT": 0.357667216727954,
+ "shift_80_to_100_meV_per_fu": {
+  "Mg2IrH5-Cc": -11.496674631416681,
+  "Mg2IrH6-Amm2": -11.49823928699334,
+  "Mg2IrH6-Fm-3m": -11.550417119906342,
+  "Mg2IrH7-R-3m": -11.485517963592429
+ }
+}

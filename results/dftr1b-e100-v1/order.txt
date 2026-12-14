@@ -1,0 +1,16 @@
+ORDER AMENDMENT-HPIMD-0.9.2b.md OK on main sha256=bc460aa65431c34558c2d7947c34b1b38253bde1629fe1213806212c472f178f
+ORDER NOTE-HPIMD-0.9.2a.md OK on main sha256=e9d53b0cdf3fca00dadfda4c57f4339833f735ddecd502eb0c4e8f4df60ac41f
+ORDER dftr1b/dftr1b.py OK shipped=3fa7735fdabcb62d0532491960ac29048df025c9529eb423c1b46ba7bc79bc22 main=3fa7735fdabcb62d0532491960ac29048df025c9529eb423c1b46ba7bc79bc22
+ORDER dftr1b/test_dftr1b.py OK shipped=aa66dbd1ddede901f24f3de076c6278df7a05083b22ac076b680a45c5f6de9e1 main=aa66dbd1ddede901f24f3de076c6278df7a05083b22ac076b680a45c5f6de9e1
+ORDER dftr1b/check_order_r1b.py OK shipped=c337d5807ad302f1d5fc046a12f7623fb8bf3fc84e6cddb93fc8d7c0c3bc837b main=c337d5807ad302f1d5fc046a12f7623fb8bf3fc84e6cddb93fc8d7c0c3bc837b
+ORDER results/dftr1-fm3m-v1/r1_Mg2IrH6-Fm-3m.json OK on main sha256=7eb42df61b76bd2cbd894ddac744f6e49f9508b7621e97532f2015deb3941e69
+ORDER results/dftr1-r3m-v1/r1_Mg2IrH7-R-3m.json OK on main sha256=7cb38a15ce825adb12fc14c00c5806bf1d936b3b795f43913fee37e52686c80d
+ORDER results/dftr1-cc-v1/r1_Mg2IrH5-Cc.json OK on main sha256=2e81354f65076222bd3849dfa86c0759f92395a2b8a93b47b0ad341bcf7813f1
+ORDER results/dftr1-amm2-v1/r1_Mg2IrH6-Amm2.json OK on main sha256=a1edc8c48e82c158b71d422528ec93a84fe6139eab88bdc115dc57df0be5d412
+ORDER results/dftr1-cc-v1/qe/Mg2IrH5-Cc/e_gbrv80/pw.in OK on main sha256=8aaf073e9446e02e79efba222ad2151f54fa0c4cad78656fee864aa93699459c
+ORDER results/dftr1-cc-v1/qe/Mg2IrH5-Cc/e_gbrv80/pw.out OK on main sha256=6df831a372daa5469c54317d8ed7db6d0d3f0e617047469f693f914f975e6f7f
+ORDER results/dftr1-cc-v1/qe/Mg2IrH5-Cc/e_gbrv100/pw.in OK on main sha256=8ba43a6836b5c737be7f79bb5515185ac33008eed992e619f863cc1f995c6992
+ORDER results/dftr1-amm2-v1/qe/Mg2IrH6-Amm2/e_gbrv80/pw.in OK on main sha256=666d84f00fe32c48d3e17513cba6a36f8e5364732e86cacb2c1223696496e546
+ORDER results/dftr1-amm2-v1/qe/Mg2IrH6-Amm2/e_gbrv80/pw.out OK on main sha256=1a3534afa8376870dd0040427244da7fd7abb3db858d873da866bae33d39fab9
+ORDER results/dftr1-amm2-v1/qe/Mg2IrH6-Amm2/e_gbrv100/pw.in OK on main sha256=96834db48454bf6bb7d82adca1f08a461959436be42f1b06023fdb13c9fb45dc
+ORDER_DONE OK
