@@ -1,0 +1,27 @@
+test_clean_phi (test_z2fd.TestHelpers.test_clean_phi) ... ok
+test_columns_recover_a_known_matrix (test_z2fd.TestHelpers.test_columns_recover_a_known_matrix) ... ok
+test_fetch_refuses_other_bytes (test_z2fd.TestHelpers.test_fetch_refuses_other_bytes) ... Z2FD_FETCH FAIL dftr1.py @ 09c1809f sha256_lf=96dd2db88b7dc8e28cabe68d8e766dde83570e8050ca995a1af38b609cec8395
+Z2FD_FETCH FAIL dftr1.py @ 09c1809f sha256_lf=None
+ok
+test_forces_parser (test_z2fd.TestHelpers.test_forces_parser) ... ok
+test_jacobi (test_z2fd.TestHelpers.test_jacobi) ... ok
+test_last_force_block_is_used (test_z2fd.TestHelpers.test_last_force_block_is_used) ... ok
+test_no_stress (test_z2fd.TestHelpers.test_no_stress) ... ok
+test_tags_and_parts (test_z2fd.TestHelpers.test_tags_and_parts) ... ok
+test_two_atom_spring (test_z2fd.TestHelpers.test_two_atom_spring) ... ok
+test_unit_factor (test_z2fd.TestHelpers.test_unit_factor) ... ok
+test_assemble_toy (test_z2fd.TestInputsAndGrade.test_assemble_toy) ... ok
+test_grade (test_z2fd.TestInputsAndGrade.test_grade) ... ok
+test_input_is_forces_only_scf (test_z2fd.TestInputsAndGrade.test_input_is_forces_only_scf) ... ok
+test_meshes_are_the_frozen_phonon_meshes (test_z2fd.TestInputsAndGrade.test_meshes_are_the_frozen_phonon_meshes) ... ok
+test_structure_from_doc (test_z2fd.TestInputsAndGrade.test_structure_from_doc) ... ok
+test_cubic_perovskite (test_z2fd.TestSymmetry.test_cubic_perovskite) ... ok
+test_displaced (test_z2fd.TestSymmetry.test_displaced) ... ok
+test_displacement_lowers_symmetry (test_z2fd.TestSymmetry.test_displacement_lowers_symmetry) ... ok
+test_glide_plane (test_z2fd.TestSymmetry.test_glide_plane) ... ok
+test_rhombohedral (test_z2fd.TestSymmetry.test_rhombohedral) ... ok
+
+----------------------------------------------------------------------
+Ran 20 tests in 3.042s
+
+OK

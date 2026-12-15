@@ -1,0 +1,24 @@
+{
+ "name": "z2fd-cc-c-v1",
+ "kind": "compete",
+ "workdir": "E:/MV2-Pursuit/work/20261215T132352Z-science/z2fdc",
+ "image": "python:3.12",
+ "setup": [
+  "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends quantum-espresso > /tmp/apt.log 2>&1; rc=$?; tail -n 5 /tmp/apt.log; which pw.x; exit $rc"
+ ],
+ "run": [
+  "cd /work && date +%s > /out/t0.txt && python getcode.py > /out/getcode.txt 2>&1; rc=$?; cut -c1-300 /out/getcode.txt | tail -n 8; exit $rc",
+  "cd /work && python check_order_z2.py > /out/order.txt 2>&1; rc=$?; cut -c1-300 /out/order.txt | tail -n 12; exit $rc",
+  "cd /work && python z2fd.py fetch > /out/fetch.txt 2>&1; rc=$?; cut -c1-400 /out/fetch.txt; exit $rc",
+  "cd /work && python -m unittest -v test_z2fd > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED|skipped' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 60 /out/tests.txt; fi; if grep -q 'skipped' /out/tests.txt; then echo 'a test did not run'; exit 5; fi; exit $rc",
+  "cd /work && sha256sum z2fd.py test_z2fd.py check_order_z2.py getcode.py dftr1.py dftzpe_core.py mlorder_core.py frozen/*.json | tee /out/sha256.txt; (dpkg -s quantum-espresso | grep -E '^Version'; which pw.x) > /out/versions.txt 2>&1; cat /out/versions.txt",
+  "cd /work && python z2fd.py prep --pseudo-root /work/pseudo --out /out > /out/prep.txt 2>&1; rc=$?; cut -c1-300 /out/prep.txt; exit $rc",
+  "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 OMPI_MCA_btl_vader_single_copy_mechanism=none && python z2fd.py run --struct Mg2IrH5-Cc --part 6/8 --pseudo-root /work/pseudo --out /out --budget-s 41000 --t0-file /out/t0.txt --job-minutes 720 > /out/run.txt 2>&1; rc=$?; cut -c1-300 /out/run.txt | tail -n 30; exit $rc"
+ ],
+ "network": true,
+ "data_urls": [],
+ "data_key": "dftr1",
+ "cpu": 1,
+ "memory_gb": 2.5,
+ "timeout_minutes": 720
+}

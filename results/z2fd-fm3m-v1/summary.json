@@ -1,0 +1,137 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "z2fd-fm3m-v1",
+ "id": "cbdfb6b39dc5",
+ "field": "science",
+ "run": "20261214T022847Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "dell",
+ "image": "python:3.12",
+ "started_at": "2026-12-14T21:32:40.261172+00:00",
+ "finished_at": "2026-12-14T23:56:24.510981+00:00",
+ "duration_seconds": 8624,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 2.0,
+  "timeout_minutes": 480.0
+ },
+ "peak_memory_gb": 0.76,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-apt-get",
+   "cmd": "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends quantum-espresso > /tmp/apt.log 2>&1; rc=$?; tail -n 5 /tmp/apt.log; which pw.x; exit $rc",
+   "exit": 0,
+   "seconds": 276
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && date +%s > /out/t0.txt && python check_order_z2.py > /out/order.txt 2>&1; rc=$?; cut -c1-300 /out/order.txt | tail -n 12; exit $rc",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python z2fd.py fetch > /out/fetch.txt 2>&1; rc=$?; cut -c1-400 /out/fetch.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && python -m unittest -v test_z2fd > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED|skipped' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 60 /out/tests.txt; fi; if grep -q 'skipped' /out/tests.txt; then echo 'a test did not run'; exit 5; fi; exit $rc",
+   "exit": 0,
+   "seconds": 4
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && sha256sum z2fd.py test_z2fd.py check_order_z2.py dftr1.py dftzpe_core.py mlorder_core.py frozen/*.json | tee /out/sha256.txt; (dpkg -s quantum-espresso | grep -E '^Version'; which pw.x) > /out/versions.txt 2>&1; cat /out/versions.txt",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work && python z2fd.py prep --pseudo-root /work/pseudo --out /out > /out/prep.txt 2>&1; rc=$?; cut -c1-300 /out/prep.txt; exit $rc",
+   "exit": 0,
+   "seconds": 6
+  },
+  {
+   "step": "run-06-cd",
+   "cmd": "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 OMPI_MCA_btl_vader_single_copy_mechanism=none && python z2fd.py run --struct Mg2IrH6-Fm-3m --part 1/1 --pseudo-root /work/pseudo --out /out --budget-s 27000 --t0-file /out/t0.txt --job-minutes 480 > /out/run.txt 2>&1; rc=$?; cut -c1-300 /out/run.txt | tail -n 30; ",
+   "exit": 0,
+   "seconds": 7616
+  },
+  {
+   "step": "run-07-cd",
+   "cmd": "cd /work && python z2fd.py assemble --struct Mg2IrH6-Fm-3m --parts /out/z2part_Mg2IrH6-Fm-3m_1of1.json --out /out > /out/assemble.txt 2>&1; rc=$?; cut -c1-600 /out/assemble.txt; exit $rc",
+   "exit": 0,
+   "seconds": 3
+  }
+ ],
+ "out_files": [
+  "assemble.txt",
+  "fetch.txt",
+  "order.txt",
+  "prep.txt",
+  "pseudo_info.json",
+  "qe/Mg2IrH6-Fm-3m/a01xm/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a01xm/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a01xp/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a01xp/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a01ym/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a01ym/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a01yp/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a01yp/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a01zm/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a01zm/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a01zp/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a01zp/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a07xm/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a07xm/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a07xp/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a07xp/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a07ym/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a07ym/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a07yp/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a07yp/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a07zm/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a07zm/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a07zp/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a07zp/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a09xm/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a09xm/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a09xp/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a09xp/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a09ym/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a09ym/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a09yp/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a09yp/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a09zm/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a09zm/pw.out",
+  "qe/Mg2IrH6-Fm-3m/a09zp/pw.in",
+  "qe/Mg2IrH6-Fm-3m/a09zp/pw.out",
+  "qe/Mg2IrH6-Fm-3m/eq/pw.in",
+  "qe/Mg2IrH6-Fm-3m/eq/pw.out",
+  "run.txt",
+  "sha256.txt",
+  "t0.txt",
+  "tests.txt",
+  "versions.txt",
+  "z2_Mg2IrH6-Fm-3m.json",
+  "z2part_Mg2IrH6-Fm-3m_1of1.json"
+ ],
+ "out_files_total": 50,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-07-cd stdout] Z2FD_ASSEMBLE Mg2IrH6-Fm-3m complete=True valid=True asym=3.9340375191895645e-05 asr=8.238822029802938e-05 zpe_fu_eV=1.166643683162195 n_imag50=0 acoustic_cm=[-4.421517488224837e-06, -1.7089878417095467e-06, 1.9708362502781646e-06] max_cm=1839.341833031721 mean_real_cm=784.1346571140158 problems=[]\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261214T022847Z-science\\z2fd)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-dftr1, kept for later jobs)"
+ },
+ "note": ""
+}

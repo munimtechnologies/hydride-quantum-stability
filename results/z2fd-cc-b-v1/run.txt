@@ -1,0 +1,16 @@
+Z2FD_PLAN Mg2IrH5-Cc part 2/2 nat=16 ops=2 (expected 2) orbits=[[0, 1], [2, 3], [4, 5], [6, 7], [8, 9], [10, 11], [12, 13], [14, 15]] reps=[0, 2, 4, 6, 8, 10, 12, 14] this_part=[2, 6, 10, 14]
+Z2FD_SCF Mg2IrH5-Cc eq rc=0 s=571 ok=True E=-875.76075117 Ry sym=2 nk=8 maxF=8.506e-05
+Z2FD_SCF Mg2IrH5-Cc a03xp rc=0 s=503 ok=True E=-875.76072167 Ry sym=1 nk=10 maxF=0.00158198
+Z2FD_SCF Mg2IrH5-Cc a03xm rc=0 s=498 ok=True E=-875.76072021 Ry sym=1 nk=10 maxF=0.00161952
+Z2FD_SCF Mg2IrH5-Cc a03yp rc=0 s=596 ok=True E=-875.76073142 Ry sym=1 nk=10 maxF=0.00110176
+Z2FD_SCF Mg2IrH5-Cc a03ym rc=0 s=1896 ok=True E=-875.76072922 Ry sym=1 nk=10 maxF=0.00113557
+Z2FD_SCF Mg2IrH5-Cc a03zp rc=0 s=6884 ok=True E=-875.76053698 Ry sym=1 nk=10 maxF=0.01153434
+Z2FD_SCF Mg2IrH5-Cc a03zm rc=0 s=509 ok=True E=-875.76054696 Ry sym=1 nk=10 maxF=0.01061959
+Z2FD_SCF Mg2IrH5-Cc a07xp rc=0 s=509 ok=True E=-875.76054446 Ry sym=1 nk=10 maxF=0.01077751
+Z2FD_SCF Mg2IrH5-Cc a07xm rc=0 s=501 ok=True E=-875.76053244 Ry sym=1 nk=10 maxF=0.01174874
+Z2FD_SCF Mg2IrH5-Cc a07yp rc=0 s=492 ok=True E=-875.76072968 Ry sym=1 nk=10 maxF=0.00113164
+Z2FD_SCF Mg2IrH5-Cc a07ym rc=0 s=595 ok=True E=-875.7607306 Ry sym=1 nk=10 maxF=0.0011665
+Z2FD_SCF Mg2IrH5-Cc a07zp rc=0 s=547 ok=True E=-875.76072162 Ry sym=1 nk=10 maxF=0.00163165
+Z2FD_SCF Mg2IrH5-Cc a07zm rc=0 s=450 ok=True E=-875.76072125 Ry sym=1 nk=10 maxF=0.00163246
+Z2FD_SCF Mg2IrH5-Cc a11xp rc=0 s=553 ok=True E=-875.76069288 Ry sym=1 nk=10 maxF=0.00307481
+Z2FD_SCF Mg2IrH5-Cc a11xm rc=0 s=652 ok=True E=-875.76069348 Ry sym=1 nk=10 maxF=0.00306243

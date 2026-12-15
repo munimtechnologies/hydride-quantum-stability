@@ -1,0 +1,27 @@
+Z2FD_PLAN Mg2IrH7-R-3m part 1/1 nat=10 ops=12 (expected 12) orbits=[[0, 2, 3, 4, 5, 6], [1], [7, 8], [9]] reps=[0, 1, 7, 9] this_part=[0, 1, 7, 9]
+Z2FD_SCF Mg2IrH7-R-3m eq rc=0 s=361 ok=True E=-440.1839948 Ry sym=12 nk=13 maxF=8.52e-05
+Z2FD_SCF Mg2IrH7-R-3m a01xp rc=0 s=762 ok=True E=-440.18388245 Ry sym=1 nk=36 maxF=0.00584052
+Z2FD_SCF Mg2IrH7-R-3m a01xm rc=0 s=683 ok=True E=-440.18388577 Ry sym=1 nk=36 maxF=0.00587266
+Z2FD_SCF Mg2IrH7-R-3m a01yp rc=0 s=592 ok=True E=-440.18393314 Ry sym=1 nk=36 maxF=0.00322762
+Z2FD_SCF Mg2IrH7-R-3m a01ym rc=0 s=583 ok=True E=-440.18393695 Ry sym=1 nk=36 maxF=0.00309535
+Z2FD_SCF Mg2IrH7-R-3m a01zp rc=0 s=500 ok=True E=-440.18389764 Ry sym=2 nk=24 maxF=0.00520786
+Z2FD_SCF Mg2IrH7-R-3m a01zm rc=0 s=438 ok=True E=-440.18389622 Ry sym=2 nk=24 maxF=0.00514864
+Z2FD_SCF Mg2IrH7-R-3m a02xp rc=0 s=511 ok=True E=-440.18398567 Ry sym=2 nk=24 maxF=0.00048314
+Z2FD_SCF Mg2IrH7-R-3m a02xm rc=0 s=482 ok=True E=-440.18398567 Ry sym=2 nk=24 maxF=0.00048313
+Z2FD_SCF Mg2IrH7-R-3m a02yp rc=0 s=446 ok=True E=-440.18398567 Ry sym=2 nk=24 maxF=0.00048314
+Z2FD_SCF Mg2IrH7-R-3m a02ym rc=0 s=395 ok=True E=-440.18398567 Ry sym=2 nk=24 maxF=0.00048314
+Z2FD_SCF Mg2IrH7-R-3m a02zp rc=0 s=245 ok=True E=-440.18383396 Ry sym=6 nk=13 maxF=0.00851518
+Z2FD_SCF Mg2IrH7-R-3m a02zm rc=0 s=288 ok=True E=-440.18383396 Ry sym=6 nk=13 maxF=0.00851518
+Z2FD_SCF Mg2IrH7-R-3m a08xp rc=0 s=938 ok=True E=-440.18394218 Ry sym=1 nk=36 maxF=0.00278718
+Z2FD_SCF Mg2IrH7-R-3m a08xm rc=0 s=1118 ok=True E=-440.18394218 Ry sym=1 nk=36 maxF=0.00278705
+Z2FD_SCF Mg2IrH7-R-3m a08yp rc=0 s=736 ok=True E=-440.18394164 Ry sym=2 nk=24 maxF=0.00282998
+Z2FD_SCF Mg2IrH7-R-3m a08ym rc=0 s=550 ok=True E=-440.18394271 Ry sym=2 nk=24 maxF=0.00274427
+Z2FD_SCF Mg2IrH7-R-3m a08zp rc=0 s=324 ok=True E=-440.18387965 Ry sym=6 nk=13 maxF=0.00603882
+Z2FD_SCF Mg2IrH7-R-3m a08zm rc=0 s=751 ok=True E=-440.1838776 Ry sym=6 nk=13 maxF=0.00630295
+Z2FD_SCF Mg2IrH7-R-3m a10xp rc=0 s=530 ok=True E=-440.18351998 Ry sym=2 nk=24 maxF=0.02511983
+Z2FD_SCF Mg2IrH7-R-3m a10xm rc=0 s=581 ok=True E=-440.18351998 Ry sym=2 nk=24 maxF=0.02511984
+Z2FD_SCF Mg2IrH7-R-3m a10yp rc=0 s=1062 ok=True E=-440.18351998 Ry sym=2 nk=24 maxF=0.02511988
+Z2FD_SCF Mg2IrH7-R-3m a10ym rc=0 s=494 ok=True E=-440.18351998 Ry sym=2 nk=24 maxF=0.02511984
+Z2FD_SCF Mg2IrH7-R-3m a10zp rc=0 s=291 ok=True E=-440.18340841 Ry sym=6 nk=13 maxF=0.031035
+Z2FD_SCF Mg2IrH7-R-3m a10zm rc=0 s=383 ok=True E=-440.18340841 Ry sym=6 nk=13 maxF=0.03103513
+Z2FD_RUN_DONE Mg2IrH7-R-3m part 1/1 status=done ok=24 of 24

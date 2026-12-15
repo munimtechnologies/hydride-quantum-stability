@@ -1,0 +1,123 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "z2fd-cc-b-v1",
+ "id": "3dab88fe544b",
+ "field": "science",
+ "run": "20261214T022847Z-science",
+ "kind": "compete",
+ "status": "failed",
+ "reason": "run step exited 143",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-15T03:54:22.650428+00:00",
+ "finished_at": "2026-12-15T08:24:13.801837+00:00",
+ "duration_seconds": 16191,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 2.5,
+  "timeout_minutes": 720
+ },
+ "peak_memory_gb": 1.25,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-apt-get",
+   "cmd": "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends quantum-espresso > /tmp/apt.log 2>&1; rc=$?; tail -n 5 /tmp/apt.log; which pw.x; exit $rc",
+   "exit": 0,
+   "seconds": 30
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && date +%s > /out/t0.txt && python check_order_z2.py > /out/order.txt 2>&1; rc=$?; cut -c1-300 /out/order.txt | tail -n 12; exit $rc",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python z2fd.py fetch > /out/fetch.txt 2>&1; rc=$?; cut -c1-400 /out/fetch.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && python -m unittest -v test_z2fd > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED|skipped' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 60 /out/tests.txt; fi; if grep -q 'skipped' /out/tests.txt; then echo 'a test did not run'; exit 5; fi; exit $rc",
+   "exit": 0,
+   "seconds": 3
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && sha256sum z2fd.py test_z2fd.py check_order_z2.py dftr1.py dftzpe_core.py mlorder_core.py frozen/*.json | tee /out/sha256.txt; (dpkg -s quantum-espresso | grep -E '^Version'; which pw.x) > /out/versions.txt 2>&1; cat /out/versions.txt",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work && python z2fd.py prep --pseudo-root /work/pseudo --out /out > /out/prep.txt 2>&1; rc=$?; cut -c1-300 /out/prep.txt; exit $rc",
+   "exit": 0,
+   "seconds": 6
+  },
+  {
+   "step": "run-06-cd",
+   "cmd": "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 OMPI_MCA_btl_vader_single_copy_mechanism=none && python z2fd.py run --struct Mg2IrH5-Cc --part 2/2 --pseudo-root /work/pseudo --out /out --budget-s 41000 --t0-file /out/t0.txt --job-minutes 720 > /out/run.txt 2>&1; rc=$?; cut -c1-300 /out/run.txt | tail -n 30; exi",
+   "exit": "interrupted",
+   "seconds": null
+  }
+ ],
+ "out_files": [
+  "fetch.txt",
+  "order.txt",
+  "prep.txt",
+  "pseudo_info.json",
+  "qe/Mg2IrH5-Cc/a03xm/pw.in",
+  "qe/Mg2IrH5-Cc/a03xm/pw.out",
+  "qe/Mg2IrH5-Cc/a03xp/pw.in",
+  "qe/Mg2IrH5-Cc/a03xp/pw.out",
+  "qe/Mg2IrH5-Cc/a03ym/pw.in",
+  "qe/Mg2IrH5-Cc/a03ym/pw.out",
+  "qe/Mg2IrH5-Cc/a03yp/pw.in",
+  "qe/Mg2IrH5-Cc/a03yp/pw.out",
+  "qe/Mg2IrH5-Cc/a03zm/pw.in",
+  "qe/Mg2IrH5-Cc/a03zm/pw.out",
+  "qe/Mg2IrH5-Cc/a03zp/pw.in",
+  "qe/Mg2IrH5-Cc/a03zp/pw.out",
+  "qe/Mg2IrH5-Cc/a07xm/pw.in",
+  "qe/Mg2IrH5-Cc/a07xm/pw.out",
+  "qe/Mg2IrH5-Cc/a07xp/pw.in",
+  "qe/Mg2IrH5-Cc/a07xp/pw.out",
+  "qe/Mg2IrH5-Cc/a07ym/pw.in",
+  "qe/Mg2IrH5-Cc/a07ym/pw.out",
+  "qe/Mg2IrH5-Cc/a07yp/pw.in",
+  "qe/Mg2IrH5-Cc/a07yp/pw.out",
+  "qe/Mg2IrH5-Cc/a07zm/pw.in",
+  "qe/Mg2IrH5-Cc/a07zm/pw.out",
+  "qe/Mg2IrH5-Cc/a07zp/pw.in",
+  "qe/Mg2IrH5-Cc/a07zp/pw.out",
+  "qe/Mg2IrH5-Cc/a11xm/pw.in",
+  "qe/Mg2IrH5-Cc/a11xm/pw.out",
+  "qe/Mg2IrH5-Cc/a11xp/pw.in",
+  "qe/Mg2IrH5-Cc/a11xp/pw.out",
+  "qe/Mg2IrH5-Cc/a11yp/pw.in",
+  "qe/Mg2IrH5-Cc/a11yp/pw.out",
+  "qe/Mg2IrH5-Cc/eq/pw.in",
+  "qe/Mg2IrH5-Cc/eq/pw.out",
+  "run.txt",
+  "sha256.txt",
+  "t0.txt",
+  "tests.txt",
+  "versions.txt",
+  "z2part_Mg2IrH5-Cc_2of2.json"
+ ],
+ "out_files_total": 42,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261214T022847Z-science\\z2fd)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-dftr1, kept for later jobs)"
+ },
+ "note": ""
+}
