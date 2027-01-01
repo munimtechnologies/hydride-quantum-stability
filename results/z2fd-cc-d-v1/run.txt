@@ -1,0 +1,9 @@
+Z2FD_PLAN Mg2IrH5-Cc part 8/8 nat=16 ops=2 (expected 2) orbits=[[0, 1], [2, 3], [4, 5], [6, 7], [8, 9], [10, 11], [12, 13], [14, 15]] reps=[0, 2, 4, 6, 8, 10, 12, 14] this_part=[14]
+Z2FD_SCF Mg2IrH5-Cc eq rc=0 s=328 ok=True E=-875.76075117 Ry sym=2 nk=8 maxF=8.506e-05
+Z2FD_SCF Mg2IrH5-Cc a15xp rc=0 s=402 ok=True E=-875.76028988 Ry sym=1 nk=10 maxF=0.02441345
+Z2FD_SCF Mg2IrH5-Cc a15xm rc=0 s=368 ok=True E=-875.76029064 Ry sym=1 nk=10 maxF=0.02439354
+Z2FD_SCF Mg2IrH5-Cc a15yp rc=0 s=365 ok=True E=-875.76045829 Ry sym=1 nk=10 maxF=0.01573304
+Z2FD_SCF Mg2IrH5-Cc a15ym rc=0 s=352 ok=True E=-875.76046259 Ry sym=1 nk=10 maxF=0.01505204
+Z2FD_SCF Mg2IrH5-Cc a15zp rc=0 s=352 ok=True E=-875.76027163 Ry sym=1 nk=10 maxF=0.02539083
+Z2FD_SCF Mg2IrH5-Cc a15zm rc=0 s=413 ok=True E=-875.76027159 Ry sym=1 nk=10 maxF=0.02539065
+Z2FD_RUN_DONE Mg2IrH5-Cc part 8/8 status=done ok=6 of 6

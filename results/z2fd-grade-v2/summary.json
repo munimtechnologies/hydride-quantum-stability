@@ -1,0 +1,120 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "z2fd-grade-v2",
+ "id": "d196d48c86f1",
+ "field": "science",
+ "run": "20270101T020956Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2027-01-01T02:30:29.299135+00:00",
+ "finished_at": "2027-01-01T02:35:27.027059+00:00",
+ "duration_seconds": 297,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 1.0,
+  "timeout_minutes": 120.0
+ },
+ "peak_memory_gb": null,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-apt-get",
+   "cmd": "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends quantum-espresso > /tmp/apt.log 2>&1; rc=$?; tail -n 5 /tmp/apt.log; which pw.x; exit $rc",
+   "exit": 0,
+   "seconds": 50
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && date +%s > /out/t0.txt && python getcode_g2.py > /out/getcode.txt 2>&1; rc=$?; cut -c1-300 /out/getcode.txt | tail -n 12; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python check_order_z2.py > /out/order.txt 2>&1; rc=$?; cut -c1-300 /out/order.txt | tail -n 12; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && python z2fd.py fetch > /out/fetch.txt 2>&1; rc=$?; cut -c1-400 /out/fetch.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && python -m unittest -v test_z2fd > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|^FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 60 /out/tests.txt; fi; if grep -qE '[.][.][.] skipped|skipped=[0-9]' /out/tests.txt; then echo 'a test did not run'; exit 5; fi; exit $rc",
+   "exit": 0,
+   "seconds": 3
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work && python z2fd.py getparts --paths results/z2fd-fm3m-v1/z2part_Mg2IrH6-Fm-3m_1of1.json results/z2fd-r3m-v1/z2part_Mg2IrH7-R-3m_1of1.json results/z2fd-cc-a-v1/z2part_Mg2IrH5-Cc_1of2.json results/z2fd-cc-b-v1/z2part_Mg2IrH5-Cc_2of2.json --dest parts > /out/getparts.txt 2>&1; rc=$?; cp local/z2part_Mg2IrH5-Cc_6of8.json local/z2part_Mg2IrH5-Cc_8of8.json parts/ && echo 'LOCAL copied 6of8 and 8",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-06-cd",
+   "cmd": "cd /work && python verify_parts.py --local parts/z2part_Mg2IrH5-Cc_6of8.json parts/z2part_Mg2IrH5-Cc_8of8.json --ref parts/z2part_Mg2IrH5-Cc_1of2.json --ccb parts/z2part_Mg2IrH5-Cc_2of2.json > /out/verify.txt 2>&1; rc=$?; grep -E 'PROBLEM|repro|identical|VERIFY_DONE|sha256' /out/verify.txt | cut -c1-300; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-07-cd",
+   "cmd": "cd /work && python z2fd.py assemble --struct Mg2IrH6-Fm-3m --parts parts/z2part_Mg2IrH6-Fm-3m_1of1.json --out /out > /out/assemble.txt 2>&1; r1=$?; python z2fd.py assemble --struct Mg2IrH7-R-3m --parts parts/z2part_Mg2IrH7-R-3m_1of1.json --out /out >> /out/assemble.txt 2>&1; r2=$?; python z2fd.py assemble --struct Mg2IrH5-Cc --parts parts/z2part_Mg2IrH5-Cc_1of2.json parts/z2part_Mg2IrH5-Cc_2of2.js",
+   "exit": 0,
+   "seconds": 2
+  },
+  {
+   "step": "run-08-cd",
+   "cmd": "cd /work && python z2fd.py grade --z2 /out/z2_Mg2IrH6-Fm-3m.json /out/z2_Mg2IrH7-R-3m.json /out/z2_Mg2IrH5-Cc.json --out /out > /out/grade.txt 2>&1; rc=$?; cut -c1-900 /out/grade.txt; exit $rc",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-09-cd",
+   "cmd": "cd /work && cp parts/*.json /out/ 2>/dev/null; sha256sum getcode_g2.py verify_parts.py z2fd.py test_z2fd.py check_order_z2.py dftr1.py dftzpe_core.py mlorder_core.py frozen/*.json parts/*.json local/*.json | tee /out/sha256.txt; (python --version; dpkg -s quantum-espresso | grep -E '^Version') > /out/versions.txt 2>&1; cat /out/versions.txt; exit 0",
+   "exit": 0,
+   "seconds": 0
+  }
+ ],
+ "out_files": [
+  "assemble.txt",
+  "fetch.txt",
+  "getcode.txt",
+  "getparts.txt",
+  "grade.txt",
+  "grade_z2.json",
+  "order.txt",
+  "sha256.txt",
+  "t0.txt",
+  "tests.txt",
+  "verify.txt",
+  "versions.txt",
+  "z2_Mg2IrH5-Cc.json",
+  "z2_Mg2IrH6-Fm-3m.json",
+  "z2_Mg2IrH7-R-3m.json",
+  "z2part_Mg2IrH5-Cc_1of2.json",
+  "z2part_Mg2IrH5-Cc_2of2.json",
+  "z2part_Mg2IrH5-Cc_6of8.json",
+  "z2part_Mg2IrH5-Cc_8of8.json",
+  "z2part_Mg2IrH6-Fm-3m_1of1.json",
+  "z2part_Mg2IrH7-R-3m_1of1.json"
+ ],
+ "out_files_total": 21,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-09-cd stdout] c5d0602ee4b28f34895f67282332bf115068c7c04ba03d826da2a1a1b0b8a538  mlorder_core.py\n2e81354f65076222bd3849dfa86c0759f92395a2b8a93b47b0ad341bcf7813f1  frozen/r1_Mg2IrH5-Cc.json\n7eb42df61b76bd2cbd894ddac744f6e49f9508b7621e97532f2015deb3941e69  frozen/r1_Mg2IrH6-Fm-3m.json\n7cb38a15ce825adb12fc14c00c5806bf1d936b3b795f43913fee37e52686c80d  frozen/r1_Mg2IrH7-R-3m.json\nd4f5a0bdbe48e3a9c5cba0be4bc1862533971986ca1c93115905f24a66713880  parts/z2part_Mg2IrH5-Cc_1of2.json\n831e68f460389626717b7c1b0a1d8a25fc3a3a1b1ec3f1396e6660f6f9dc6e4a  parts/z2part_Mg2IrH5-Cc_2of2.json\n1b44f17585ebc468c104bfb29dcf480f628ae6296ac6170d99226365e4a010b4  parts/z2part_Mg2IrH5-Cc_6of8.json\nbcd91abae338f7905efc05b8b5afd162bafd26726e39ad9ca6401675fc662531  parts/z2part_Mg2IrH5-Cc_8of8.json\nadff828bb83c43d2860f584d3dfe7167e7065eed5912f83059d8535a013176f0  parts/z2part_Mg2IrH6-Fm-3m_1of1.json\n6f6aa9651521e9e6a4910c001641f9ae9ede60c386674dca56f2af263ef20d93  parts/z2part_Mg2IrH7-R-3m_1of1.json\n1b44f17585ebc468c104bfb29dcf480f628ae6296ac6170d99226365e4a010b4  local/z2part_Mg2IrH5-Cc_6of8.json\nbcd91abae338f7905efc05b8b5afd162bafd26726e39ad9ca6401675fc662531  local/z2part_Mg2IrH5-Cc_8of8.json\nPython 3.12.15\nVersion: 6.7-3+b1\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20270101T020956Z-science\\z2fdg2)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-z2fd-grade2, kept for later jobs)"
+ },
+ "note": ""
+}

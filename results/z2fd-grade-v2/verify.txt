@@ -1,0 +1,22 @@
+VERIFY file parts/z2part_Mg2IrH5-Cc_6of8.json sha256_lf=1b44f17585ebc468c104bfb29dcf480f628ae6296ac6170d99226365e4a010b4
+VERIFY file parts/z2part_Mg2IrH5-Cc_8of8.json sha256_lf=bcd91abae338f7905efc05b8b5afd162bafd26726e39ad9ca6401675fc662531
+VERIFY file parts/z2part_Mg2IrH5-Cc_1of2.json sha256_lf=d4f5a0bdbe48e3a9c5cba0be4bc1862533971986ca1c93115905f24a66713880
+VERIFY file parts/z2part_Mg2IrH5-Cc_2of2.json sha256_lf=831e68f460389626717b7c1b0a1d8a25fc3a3a1b1ec3f1396e6660f6f9dc6e4a
+VERIFY z2part_Mg2IrH5-Cc_6of8.json eq E=-875.76075117 maxF=0.00008506 net_force=3.4e-21 0.0e+00 2.0e-08
+VERIFY z2part_Mg2IrH5-Cc_6of8.json a11xm E=-875.76069348 maxF=0.00306243 net_force=2.0e-08 1.5e-20 1.0e-08
+VERIFY z2part_Mg2IrH5-Cc_6of8.json a11xp E=-875.76069288 maxF=0.00307481 net_force=3.0e-20 -2.4e-20 1.0e-08
+VERIFY z2part_Mg2IrH5-Cc_6of8.json a11ym E=-875.76069814 maxF=0.00280536 net_force=-2.0e-08 -2.0e-08 1.7e-21
+VERIFY z2part_Mg2IrH5-Cc_6of8.json a11yp E=-875.76069825 maxF=0.00280253 net_force=1.0e-08 1.0e-08 -1.0e-08
+VERIFY z2part_Mg2IrH5-Cc_6of8.json a11zm E=-875.76067595 maxF=0.00398042 net_force=1.0e-08 2.0e-08 -1.0e-08
+VERIFY z2part_Mg2IrH5-Cc_6of8.json a11zp E=-875.76067596 maxF=0.00397983 net_force=1.0e-08 3.4e-20 1.0e-08
+VERIFY z2part_Mg2IrH5-Cc_8of8.json eq E=-875.76075117 maxF=0.00008506 net_force=3.4e-21 0.0e+00 2.0e-08
+VERIFY z2part_Mg2IrH5-Cc_8of8.json a15xm E=-875.76029064 maxF=0.02439354 net_force=-3.0e-08 8.5e-21 -2.0e-08
+VERIFY z2part_Mg2IrH5-Cc_8of8.json a15xp E=-875.76028988 maxF=0.02441345 net_force=-1.6e-19 1.0e-08 -1.0e-08
+VERIFY z2part_Mg2IrH5-Cc_8of8.json a15ym E=-875.76046259 maxF=0.01505204 net_force=-1.0e-08 -1.0e-08 -1.0e-08
+VERIFY z2part_Mg2IrH5-Cc_8of8.json a15yp E=-875.76045829 maxF=0.01573304 net_force=8.5e-21 -1.0e-08 3.0e-08
+VERIFY z2part_Mg2IrH5-Cc_8of8.json a15zm E=-875.76027159 maxF=0.02539065 net_force=-1.0e-08 -1.0e-08 2.0e-08
+VERIFY z2part_Mg2IrH5-Cc_8of8.json a15zp E=-875.76027163 maxF=0.02539083 net_force=1.0e-08 1.0e-08 1.5e-18
+VERIFY eq runs of both local files identical
+VERIFY repro a11xp vs part 2/2 dE=0.00e+00 max_dF=0.00e+00
+VERIFY repro a11xm vs part 2/2 dE=0.00e+00 max_dF=0.00e+00
+VERIFY_DONE OK (0 problems)

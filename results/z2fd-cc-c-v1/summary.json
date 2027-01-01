@@ -1,0 +1,112 @@
+{
+ "contract": "mv2-compete-result-v1",
+ "name": "z2fd-cc-c-v1",
+ "id": "b530130b3528",
+ "field": "science",
+ "run": "20261215T132352Z-science",
+ "kind": "compete",
+ "status": "ok",
+ "reason": "",
+ "host": "blade",
+ "image": "python:3.12",
+ "started_at": "2026-12-16T21:08:17.354624+00:00",
+ "finished_at": "2026-12-16T21:53:04.733351+00:00",
+ "duration_seconds": 2687,
+ "limits": {
+  "cpu": 1.0,
+  "memory_gb": 2.5,
+  "timeout_minutes": 720
+ },
+ "peak_memory_gb": 0.31,
+ "network": {
+  "setup": true,
+  "run": true
+ },
+ "steps": [
+  {
+   "step": "setup-01-apt-get",
+   "cmd": "apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends quantum-espresso > /tmp/apt.log 2>&1; rc=$?; tail -n 5 /tmp/apt.log; which pw.x; exit $rc",
+   "exit": 0,
+   "seconds": 16
+  },
+  {
+   "step": "run-01-cd",
+   "cmd": "cd /work && date +%s > /out/t0.txt && python getcode.py > /out/getcode.txt 2>&1; rc=$?; cut -c1-300 /out/getcode.txt | tail -n 8; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-02-cd",
+   "cmd": "cd /work && python check_order_z2.py > /out/order.txt 2>&1; rc=$?; cut -c1-300 /out/order.txt | tail -n 12; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-03-cd",
+   "cmd": "cd /work && python z2fd.py fetch > /out/fetch.txt 2>&1; rc=$?; cut -c1-400 /out/fetch.txt; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-04-cd",
+   "cmd": "cd /work && python -m unittest -v test_z2fd > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|FAILED|skipped' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 60 /out/tests.txt; fi; if grep -q 'skipped' /out/tests.txt; then echo 'a test did not run'; exit 5; fi; exit $rc",
+   "exit": 0,
+   "seconds": 1
+  },
+  {
+   "step": "run-05-cd",
+   "cmd": "cd /work && sha256sum z2fd.py test_z2fd.py check_order_z2.py getcode.py dftr1.py dftzpe_core.py mlorder_core.py frozen/*.json | tee /out/sha256.txt; (dpkg -s quantum-espresso | grep -E '^Version'; which pw.x) > /out/versions.txt 2>&1; cat /out/versions.txt",
+   "exit": 0,
+   "seconds": 0
+  },
+  {
+   "step": "run-06-cd",
+   "cmd": "cd /work && python z2fd.py prep --pseudo-root /work/pseudo --out /out > /out/prep.txt 2>&1; rc=$?; cut -c1-300 /out/prep.txt; exit $rc",
+   "exit": 0,
+   "seconds": 6
+  },
+  {
+   "step": "run-07-cd",
+   "cmd": "cd /work && export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMPI_ALLOW_RUN_AS_ROOT=1 OMPI_ALLOW_RUN_AS_ROOT_CONFIRM=1 OMPI_MCA_btl_vader_single_copy_mechanism=none && python z2fd.py run --struct Mg2IrH5-Cc --part 6/8 --pseudo-root /work/pseudo --out /out --budget-s 41000 --t0-file /out/t0.txt --job-minutes 720 > /out/run.txt 2>&1; rc=$?; cut -c1-300 /out/run.txt | tail -n 30; exi",
+   "exit": 0,
+   "seconds": 2097
+  }
+ ],
+ "out_files": [
+  "fetch.txt",
+  "getcode.txt",
+  "order.txt",
+  "prep.txt",
+  "pseudo_info.json",
+  "qe/Mg2IrH5-Cc/a11xm/pw.in",
+  "qe/Mg2IrH5-Cc/a11xm/pw.out",
+  "qe/Mg2IrH5-Cc/a11xp/pw.in",
+  "qe/Mg2IrH5-Cc/a11xp/pw.out",
+  "qe/Mg2IrH5-Cc/a11ym/pw.in",
+  "qe/Mg2IrH5-Cc/a11ym/pw.out",
+  "qe/Mg2IrH5-Cc/a11yp/pw.in",
+  "qe/Mg2IrH5-Cc/a11yp/pw.out",
+  "qe/Mg2IrH5-Cc/a11zm/pw.in",
+  "qe/Mg2IrH5-Cc/a11zm/pw.out",
+  "qe/Mg2IrH5-Cc/a11zp/pw.in",
+  "qe/Mg2IrH5-Cc/a11zp/pw.out",
+  "qe/Mg2IrH5-Cc/eq/pw.in",
+  "qe/Mg2IrH5-Cc/eq/pw.out",
+  "run.txt",
+  "sha256.txt",
+  "t0.txt",
+  "tests.txt",
+  "versions.txt",
+  "z2part_Mg2IrH5-Cc_6of8.json"
+ ],
+ "out_files_total": 25,
+ "out_skipped": [],
+ "upload_skipped": [],
+ "summary_tail": "[run-07-cd stdout] Z2FD_PLAN Mg2IrH5-Cc part 6/8 nat=16 ops=2 (expected 2) orbits=[[0, 1], [2, 3], [4, 5], [6, 7], [8, 9], [10, 11], [12, 13], [14, 15]] reps=[0, 2, 4, 6, 8, 10, 12, 14] this_part=[10]\nZ2FD_SCF Mg2IrH5-Cc eq rc=0 s=255 ok=True E=-875.76075117 Ry sym=2 nk=8 maxF=8.506e-05\nZ2FD_SCF Mg2IrH5-Cc a11xp rc=0 s=299 ok=True E=-875.76069288 Ry sym=1 nk=10 maxF=0.00307481\nZ2FD_SCF Mg2IrH5-Cc a11xm rc=0 s=297 ok=True E=-875.76069348 Ry sym=1 nk=10 maxF=0.00306243\nZ2FD_SCF Mg2IrH5-Cc a11yp rc=0 s=297 ok=True E=-875.76069825 Ry sym=1 nk=10 maxF=0.00280253\nZ2FD_SCF Mg2IrH5-Cc a11ym rc=0 s=307 ok=True E=-875.76069814 Ry sym=1 nk=10 maxF=0.00280536\nZ2FD_SCF Mg2IrH5-Cc a11zp rc=0 s=331 ok=True E=-875.76067596 Ry sym=1 nk=10 maxF=0.00397983\nZ2FD_SCF Mg2IrH5-Cc a11zm rc=0 s=311 ok=True E=-875.76067595 Ry sym=1 nk=10 maxF=0.00398042\nZ2FD_RUN_DONE Mg2IrH5-Cc part 6/8 status=done ok=6 of 6\n",
+ "paths": {
+  "workdir": "/work (copy of E:\\MV2-Pursuit\\work\\20261215T132352Z-science\\z2fdc)",
+  "out": "/out -> out/",
+  "data": "/data (docker volume mv2c-data-dftr1, kept for later jobs)"
+ },
+ "note": ""
+}

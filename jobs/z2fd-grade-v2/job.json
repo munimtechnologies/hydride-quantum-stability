@@ -1,0 +1,25 @@
+{
+  "name": "z2fd-grade-v2",
+  "kind": "compete",
+  "host": "blade",
+  "workdir": "E:/MV2-Pursuit/work/20270101T020956Z-science/z2fdg2",
+  "image": "python:3.12",
+  "setup": ["apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y -qq --no-install-recommends quantum-espresso > /tmp/apt.log 2>&1; rc=$?; tail -n 5 /tmp/apt.log; which pw.x; exit $rc"],
+  "run": [
+    "cd /work && date +%s > /out/t0.txt && python getcode_g2.py > /out/getcode.txt 2>&1; rc=$?; cut -c1-300 /out/getcode.txt | tail -n 12; exit $rc",
+    "cd /work && python check_order_z2.py > /out/order.txt 2>&1; rc=$?; cut -c1-300 /out/order.txt | tail -n 12; exit $rc",
+    "cd /work && python z2fd.py fetch > /out/fetch.txt 2>&1; rc=$?; cut -c1-400 /out/fetch.txt; exit $rc",
+    "cd /work && python -m unittest -v test_z2fd > /out/tests.txt 2>&1; rc=$?; grep -E '^Ran |^OK|^FAILED' /out/tests.txt; if [ $rc -ne 0 ]; then tail -n 60 /out/tests.txt; fi; if grep -qE '[.][.][.] skipped|skipped=[0-9]' /out/tests.txt; then echo 'a test did not run'; exit 5; fi; exit $rc",
+    "cd /work && python z2fd.py getparts --paths results/z2fd-fm3m-v1/z2part_Mg2IrH6-Fm-3m_1of1.json results/z2fd-r3m-v1/z2part_Mg2IrH7-R-3m_1of1.json results/z2fd-cc-a-v1/z2part_Mg2IrH5-Cc_1of2.json results/z2fd-cc-b-v1/z2part_Mg2IrH5-Cc_2of2.json --dest parts > /out/getparts.txt 2>&1; rc=$?; cp local/z2part_Mg2IrH5-Cc_6of8.json local/z2part_Mg2IrH5-Cc_8of8.json parts/ && echo 'LOCAL copied 6of8 and 8of8 into parts/' >> /out/getparts.txt || rc=4; cat /out/getparts.txt; exit $rc",
+    "cd /work && python verify_parts.py --local parts/z2part_Mg2IrH5-Cc_6of8.json parts/z2part_Mg2IrH5-Cc_8of8.json --ref parts/z2part_Mg2IrH5-Cc_1of2.json --ccb parts/z2part_Mg2IrH5-Cc_2of2.json > /out/verify.txt 2>&1; rc=$?; grep -E 'PROBLEM|repro|identical|VERIFY_DONE|sha256' /out/verify.txt | cut -c1-300; exit $rc",
+    "cd /work && python z2fd.py assemble --struct Mg2IrH6-Fm-3m --parts parts/z2part_Mg2IrH6-Fm-3m_1of1.json --out /out > /out/assemble.txt 2>&1; r1=$?; python z2fd.py assemble --struct Mg2IrH7-R-3m --parts parts/z2part_Mg2IrH7-R-3m_1of1.json --out /out >> /out/assemble.txt 2>&1; r2=$?; python z2fd.py assemble --struct Mg2IrH5-Cc --parts parts/z2part_Mg2IrH5-Cc_1of2.json parts/z2part_Mg2IrH5-Cc_2of2.json parts/z2part_Mg2IrH5-Cc_6of8.json parts/z2part_Mg2IrH5-Cc_8of8.json --out /out >> /out/assemble.txt 2>&1; r3=$?; cut -c1-900 /out/assemble.txt; exit $(( r1 | r2 | r3 ))",
+    "cd /work && python z2fd.py grade --z2 /out/z2_Mg2IrH6-Fm-3m.json /out/z2_Mg2IrH7-R-3m.json /out/z2_Mg2IrH5-Cc.json --out /out > /out/grade.txt 2>&1; rc=$?; cut -c1-900 /out/grade.txt; exit $rc",
+    "cd /work && cp parts/*.json /out/ 2>/dev/null; sha256sum getcode_g2.py verify_parts.py z2fd.py test_z2fd.py check_order_z2.py dftr1.py dftzpe_core.py mlorder_core.py frozen/*.json parts/*.json local/*.json | tee /out/sha256.txt; (python --version; dpkg -s quantum-espresso | grep -E '^Version') > /out/versions.txt 2>&1; cat /out/versions.txt; exit 0"
+  ],
+  "network": true,
+  "data_urls": [],
+  "data_key": "z2fd-grade2",
+  "cpu": 1,
+  "memory_gb": 1,
+  "timeout_minutes": 120
+}

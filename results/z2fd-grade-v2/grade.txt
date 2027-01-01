@@ -1,0 +1,2 @@
+Z2GRADE Z2=NO RESCUE dZPE_T=-12.66 meV/atom reference dT=60.66 sum=48.00 own dT=60.27 sum=47.61 left_out=[]
+Z2GRADE label=pseudopotential gate: rule 1d, post hoc for GBRV

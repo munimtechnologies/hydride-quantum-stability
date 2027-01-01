@@ -1,0 +1,5 @@
+Z2FD_GETPART OK results/z2fd-fm3m-v1/z2part_Mg2IrH6-Fm-3m_1of1.json sha256_lf=adff828bb83c43d2860f584d3dfe7167e7065eed5912f83059d8535a013176f0
+Z2FD_GETPART OK results/z2fd-r3m-v1/z2part_Mg2IrH7-R-3m_1of1.json sha256_lf=6f6aa9651521e9e6a4910c001641f9ae9ede60c386674dca56f2af263ef20d93
+Z2FD_GETPART OK results/z2fd-cc-a-v1/z2part_Mg2IrH5-Cc_1of2.json sha256_lf=d4f5a0bdbe48e3a9c5cba0be4bc1862533971986ca1c93115905f24a66713880
+Z2FD_GETPART OK results/z2fd-cc-b-v1/z2part_Mg2IrH5-Cc_2of2.json sha256_lf=831e68f460389626717b7c1b0a1d8a25fc3a3a1b1ec3f1396e6660f6f9dc6e4a
+LOCAL copied 6of8 and 8of8 into parts/

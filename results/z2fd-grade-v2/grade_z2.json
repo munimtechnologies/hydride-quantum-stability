@@ -1,0 +1,33 @@
+{
+ "Z2": "NO RESCUE",
+ "amendment": "AMENDMENT-HPIMD-0.9.3",
+ "dT_qe_gbrv80": 60.273375488577585,
+ "dT_qe_plus_dZPE": 47.610435090437605,
+ "dT_reference": 60.66111111108007,
+ "dT_reference_plus_dZPE": 47.998170712940095,
+ "dZPE_T_meV_per_atom": -12.662940398139977,
+ "label": "pseudopotential gate: rule 1d, post hoc for GBRV",
+ "left_out": [],
+ "n_imag_over_50cm": {
+  "Mg2IrH5-Cc": 0,
+  "Mg2IrH6-Fm-3m": 0,
+  "Mg2IrH7-R-3m": 0
+ },
+ "predictions": {
+  "-25 < dZPE_T < +5 meV/atom (65 %)": true,
+  "NO RESCUE (95 %)": true,
+  "dZPE_T < 0 (55 %)": true,
+  "|dZPE_T| < 20 meV/atom (80 %)": true
+ },
+ "relax_converged": {
+  "Mg2IrH5-Cc": true,
+  "Mg2IrH6-Fm-3m": true,
+  "Mg2IrH7-R-3m": true
+ },
+ "z2fd": "0.1.0",
+ "zpe_fu_ev": {
+  "Mg2IrH5-Cc": 1.088089992296161,
+  "Mg2IrH6-Fm-3m": 1.166643683162195,
+  "Mg2IrH7-R-3m": 1.4731303011947485
+ }
+}
